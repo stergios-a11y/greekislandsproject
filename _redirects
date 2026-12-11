@@ -1,3 +1,7 @@
 # Euboea was split into three regional guides; the old URL is a permanent redirect.
 /island/euboea/     /island/evia-central/      301
 /el/island/euboea/  /el/island/evia-central/   301
+
+# Googlebot probes the bare /island/ folder (no index page there); send it home.
+/island/     /      301
+/el/island/  /el/   301
