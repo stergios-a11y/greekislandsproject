@@ -8350,3 +8350,104 @@ html.dark .cv-pb .cv-score { background: #8A6308; }
 .planner-result .aff-note { margin: 8px 0 0; text-align: center; }
 @media (max-width: 600px) { #planner-book { margin-top: -10px; } }
 .qz-comp-hop { margin-bottom: 0; }
+
+/* ============================================================
+   ISLAND OVERVIEW (Dec 2026) — only under html.ov-new (preview switch in script.js)
+   Uses the pieces the compare and quiz pages already have.
+============================================================ */
+.iov { grid-column: 1 / -1; min-width: 0; }
+.iov-facts { display: grid; grid-template-columns: 1.25fr 1.2fr .85fr .95fr; gap: 12px; margin: 0 0 14px; }
+.iov-f { text-align: left; min-width: 0; border: 0; border-radius: 16px; background: #E8F7FB; padding: 13px 16px; cursor: pointer; color: #1A2332; transition: background .15s; }
+.iov-f:hover { background: #D8F0F7; }
+.iov-f em { display: block; font: 800 13px var(--font-ui); color: #4F5D6B; }
+.iov-f b { display: block; margin: 3px 0 4px; font: 800 21px/1.2 var(--font-display); overflow-wrap: break-word; }
+.iov-f small { font: 700 13px var(--font-ui); color: var(--primary-dark, #076880); }
+.iov-mon { display: flex; gap: 2px; max-width: 290px; }
+.iov-mon i { flex: 1; min-width: 0; text-align: center; font: 800 10.5px/1 var(--font-ui); padding: 4px 0; border-radius: 4px; background: #B8DCE5; color: #1A4554; }
+.iov-mon .m0 { background: #E9E0D4; color: #756650; }
+.iov-mon .m2 { background: #0A7D98; color: #fff; }
+.iov-mon .m3 { background: #065A6F; color: #fff; }
+.iov-mid { display: grid; grid-template-columns: 1.08fr 1fr; gap: 14px; }
+.iov-mid.solo { grid-template-columns: 1fr; }
+.iov-good { background: #fff; border: 1px solid #EAE4DC; border-radius: 18px; padding: 18px 20px; box-shadow: 0 6px 22px rgba(26,35,50,.06); min-width: 0; display: flex; flex-direction: column; }
+.iov-good h2 { margin: 0 0 12px; font: 800 24px/1.15 var(--font-display); color: #1A2332; border: 0; padding: 0; }
+.iov-good ul { list-style: none; margin: 0 0 4px; padding: 0; }
+.iov-good li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; margin: 0 0 13px; }
+.iov-good li > span { font-size: 27px; line-height: 1.15; text-align: center; }
+.iov-good li p { margin: 0; font: 400 14.5px/1.48 var(--font-body); color: #4F5D6B; }
+.iov-good li b { display: block; font: 800 16px/1.3 var(--font-ui); color: #1A2332; }
+.iov-mid.solo ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 22px; }
+.iov-skip { margin-top: auto; background: #FFF4E0; border-radius: 12px; padding: 11px 14px; font: 400 14.5px/1.5 var(--font-body); color: #4A3A1E; }
+.iov-skip b { font: 800 14.5px var(--font-ui); color: #855000; }
+.iov-skip details { display: inline; }
+.iov-skip summary { display: inline; cursor: pointer; font: 800 13.5px var(--font-ui); color: var(--primary-dark, #076880); list-style: none; }
+.iov-skip summary::-webkit-details-marker { display: none; }
+.iov-skip details p { margin: 7px 0 0; font-size: 14px; }
+.iov-pics { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(190px, 1.35fr) minmax(140px, 1fr); gap: 12px; min-width: 0; }
+.iov-pics figure { position: relative; margin: 0; border-radius: 16px; overflow: hidden; background: linear-gradient(140deg, #1f7f98, #9fd4dc 60%, #efdcb6); min-height: 0; }
+.iov-pics figure:first-child { grid-column: 1 / -1; }
+.iov-pics.n1 { grid-template-rows: minmax(300px, 1fr); }
+.iov-pics.n2 { grid-template-rows: 1fr 1fr; }
+.iov-pics.n2 figure { grid-column: 1 / -1; min-height: 160px; }
+.iov-pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+.iov-pics figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 14px 10px; color: #fff; font: 800 18px/1.15 var(--font-display); background: linear-gradient(to top, rgba(0,0,0,.66), transparent); pointer-events: none; }
+.iov-pics small { display: block; margin-top: 2px; font: 700 12.5px var(--font-ui); color: #fff; opacity: .94; }
+/* what the block replaces */
+html.ov-new #view-detail .isl-hero-chips, html.ov-new #view-detail .itin-suited { display: none; }
+html.ov-new #view-detail .isl-hero { margin-bottom: 0; }
+html.ov-new #view-detail .detail-hero-wrap { margin-bottom: -6px; }
+html.ov-new #sidebar-stats .stat-line:nth-child(n+3), html.ov-new #rating-item-car { display: none; }
+/* trip cost first, partner links quieter */
+html.ov-new .detail-actionbar { margin: -4px 0 6px; }
+html.ov-new .detail-actionbar .cost-btn { order: -1; background: #D94A22; border-radius: 12px; padding: 11px 17px; box-shadow: 0 3px 10px rgba(232,82,42,.25); }
+html.ov-new .detail-actionbar .cost-btn:hover { background: #BE3D19; }
+html.ov-new .detail-actionbar .ferry-btn, html.ov-new .detail-actionbar .car-btn { background: #fff; color: var(--primary-dark, #076880) !important; border: 1.5px solid #C8E6EC; border-radius: 12px; padding: 9px 15px; box-shadow: none; margin: 0; }
+html.ov-new .detail-actionbar .ferry-btn:hover, html.ov-new .detail-actionbar .car-btn:hover { background: #E8F7FB; }
+.ov-menu, .ov-lang { display: none !important; }
+@media (max-width: 1080px) and (min-width: 841px) { html.ov-new .seo-nav-links { gap: 14px; } html.ov-new .seo-nav-links a { font-size: 13px; } }
+@media (max-width: 840px) {
+  .iov-facts { grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+  .iov-f { padding: 11px 13px; }
+  .iov-f b { font-size: 18px; }
+  .iov-f:nth-child(-n+2) { grid-column: 1 / -1; }
+  .iov-mon { max-width: none; }
+  .iov-mid, .iov-mid.solo { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .iov-mid.solo ul { display: block; }
+  .iov-pics { order: -1; grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr 1fr; height: 214px; gap: 8px; }
+  .iov-pics figure:first-child { grid-column: 1; grid-row: 1 / 3; }
+  .iov-pics.n1 { grid-template-columns: 1fr; height: 190px; grid-template-rows: 1fr; }
+  .iov-pics.n1 figure:first-child { grid-row: 1; }
+  .iov-pics.n2 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; height: 160px; }
+  .iov-pics.n2 figure, .iov-pics.n2 figure:first-child { grid-column: auto; grid-row: 1; min-height: 0; }
+  .iov-pics figcaption { font-size: 15.5px; padding: 26px 11px 8px; }
+  .iov-pics small { font-size: 11.5px; }
+  .iov-pics figure:not(:first-child) figcaption { font-size: 13.5px; padding: 18px 9px 7px; }
+  .iov-pics figure:not(:first-child) small { display: none; }
+  .iov-good { padding: 15px; }
+  .iov-good h2 { font-size: 21px; }
+  html.ov-new .detail-actionbar { gap: 8px; }
+  html.ov-new .detail-actionbar .cost-btn { flex: 1 1 100%; justify-content: center; }
+  html.ov-new .detail-actionbar .ferry-btn, html.ov-new .detail-actionbar .car-btn { flex: 1 1 0; text-align: center; justify-content: center; white-space: nowrap; padding: 10px 6px; font-size: 13px; }
+  html.ov-new .seo-nav-inner { flex-direction: row; flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
+  html.ov-new .seo-nav-brand { margin-right: auto; font-size: 17px; gap: 9px; }
+  html.ov-new .seo-nav-brand img { width: 32px; height: 32px; }
+  html.ov-new .ov-menu, html.ov-new .ov-lang { display: inline-flex !important; }
+  html.ov-new .ov-menu { flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 36px; padding: 0 9px; border: 0; background: none; cursor: pointer; }
+  .ov-menu span { display: block; height: 2px; border-radius: 2px; background: #fff; }
+  html.ov-new .seo-nav-links { display: none; }
+  html.ov-new .seo-nav.ov-open .seo-nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 0; flex-basis: 100%; }
+  html.ov-new .ov-open .seo-nav-links a { padding: 11px 4px; font-size: 15px; border-top: 1px solid rgba(255,255,255,.18); }
+  html.ov-new .ov-open .seo-nav-links .seo-nav-lang { display: none; }
+  html.ov-new .ov-open .seo-nav-links .dm-static { align-self: flex-start; margin: 8px 0 2px; }
+}
+html.dark .iov-f { background: #0A2A35; color: #EEF2F5; }
+html.dark .iov-f:hover { background: #0E3644; }
+html.dark .iov-f em { color: #A9B8C4; }
+html.dark .iov-f small, html.dark .iov-skip summary { color: #60D8F0; }
+html.dark .iov-good { background: #1F2530; border-color: #2E3644; }
+html.dark .iov-good h2, html.dark .iov-good li b { color: #EEF2F5; }
+html.dark .iov-good li p { color: #B8C4CE; }
+html.dark .iov-skip { background: #3A2E17; color: #E9DCC4; }
+html.dark .iov-skip b { color: #F5B651; }
+html.dark.ov-new .detail-actionbar .ferry-btn, html.dark.ov-new .detail-actionbar .car-btn { background: #1F2530; border-color: #2E5A68; color: #60D8F0 !important; }
+@media print { .iov-pics, .ov-menu { display: none !important; } }

@@ -2481,7 +2481,7 @@ async function renderIslandPage(key) {
   }
   document.getElementById('stat-area').textContent = `${fmtNum(island.area)} km²`;
   document.getElementById('stat-pop').textContent = fmtNum(island.pop);
-  document.getElementById('stat-group').textContent = regionName(island.key);
+  document.getElementById('stat-group').textContent = regionName(key);
   const statDays = document.getElementById('stat-days');
   if (statDays) statDays.textContent = island.days ? `${island.days} ${t('common.days')}` : '—';
 
@@ -2615,6 +2615,7 @@ async function renderIslandPage(key) {
         if (box && !box.querySelector('img') && p && p.url) box.insertAdjacentHTML('afterbegin', `<img src="${thumbUrl(p.url)}" alt="" loading="lazy">`);
       })).catch(() => {});
       relocateHeroToSlot(key);
+      try { islandOverview(key, data); } catch (e) { console.warn('overview', e); }
       { const vd = document.getElementById('view-detail'); if (vd) vd.dataset.ready = key; }
       // Build after layout settles: the bar measures section heights to decide
       // which ones are real, and a 0-height section would be skipped.
@@ -2741,6 +2742,148 @@ function relocateHeroToSlot(key) {
     const tag = meta.subtitle ? `<p class="isl-hero-tag">${meta.subtitle}</p>` : '';
     slot.innerHTML = `<div class="itin-hero"><h2 class="itin-title">${islandName(key)}</h2>${tag}</div>`;
   }
+}
+
+/* ============================================================
+   ISLAND OVERVIEW (Dec 2026) — PREVIEW, OFF BY DEFAULT
+   One block under the hero: four facts, who it suits, three photos.
+   See it with ?look=new on any island page (stays on for the browser tab;
+   ?look=old turns it off). To launch it for everyone: ISLAND_OVERVIEW_ON = true.
+============================================================ */
+const ISLAND_OVERVIEW_ON = false;
+function overviewOn() {
+  try {
+    const q = new URLSearchParams(location.search).get('look');
+    if (q === 'new' || q === 'old') sessionStorage.setItem('ov-look', q);
+    const v = q || sessionStorage.getItem('ov-look');
+    if (v === 'new') return true;
+    if (v === 'old') return false;
+  } catch (_) {}
+  return ISLAND_OVERVIEW_ON;
+}
+// English text decides the icon in both languages (the lists run in parallel).
+const OV_ICONS = [
+  ['👨‍👩‍👧', /famil|child|kids?\b/i], ['🤿', /\bdiv(e|ers|ing)|snorkel/i], ['🏄', /surf|kite/i], ['🧗', /climbers|rock.climb/i],
+  ['🥾', /walk|hik|trail|climb|ridge/i], ['⛵', /sail|yacht/i], ['🎶', /nightlife|party|parties|\bbars?\b|clubb/i], ['💞', /couple|honeymoon|romant/i],
+  ['♨️', /thermal|hot spring|\bspas?\b/i], ['🏛', /histor|ancient|antiquit|marble|archaeo|castle|medieval|temple|museum|byzantin|myth|ruin/i],
+  ['🍷', /\bfood|\beat|wine|tavern|cheese|\bcook/i], ['🏖', /beach|swim|\bsand/i], ['⛪', /pilgrim|church|monaster/i],
+  ['🏘', /village|chora|\btown|harbour|mansion|tradition/i], ['🌲', /forest|nature|\bbird|\bpine|turtle|\bseal|landscape|\bcave/i],
+  ['🚶', /car-free|without a car|without wheels|on foot/i], ['🚗', /\bdriv/i], ['💶', /budget|cheap|afford/i],
+  ['🌿', /quiet|slow|nothing|peace|empt|silen|crowd|remote|alone|solitude|entertained|off-season|disappear/i],
+  ['⛴', /day.trip|short|weekend|first|hopp|ferry|flight|athens/i],
+];
+function ovIcon(lead, full, used) {
+  for (const tx of [lead, full]) for (const [ic, re] of OV_ICONS) if (!used.has(ic) && re.test(tx)) { used.add(ic); return ic; }
+  return '✨';
+}
+function ovSplit(x) {
+  const m = String(x || '').match(/^(.*?)(?: — |: |; )(.+)$/s);
+  if (!m) return [String(x || ''), ''];
+  return [m[1], m[2].charAt(0).toUpperCase() + m[2].slice(1).replace(/([^.!?…])$/, '$1.')];
+}
+/* Three photos that show different sides of the island: its best beach first,
+   then a village / castle / nature stop. Each opens in the lightbox with its credit. */
+function ovPhotos(data) {
+  const out = [], seen = new Set([String(data.hero_photo || '').split('/').pop()]), kinds = new Set(), nm = new Set();
+  const isEl = CURRENT_LANG === 'el';
+  const add = (o, kind, sub) => {
+    const id = String(o.photo || '').split('/').pop(), name = pickLang(o, 'name');
+    if (!o.photo || seen.has(id) || nm.has(name)) return false;
+    seen.add(id); nm.add(name); kinds.add(kind); out.push({ o, name, sub }); return true;
+  };
+  const beaches = (data.beaches || []).filter(b => b.photo);
+  const stops = ((data.itinerary || {}).days || []).flatMap(d => d.stops || []).filter(x => x.photo && !/departure|arrival/i.test(x.type || '') && !/departure|arrival|dinner|lunch|breakfast|ferry/i.test(x.name || ''));
+  const beachSub = b => [pickLang(b, 'type'), /^[~\d.,–\- ]+k?m$/.test(b.length || '') ? b.length : ''].filter(x => x && String(x).length < 28).join(' · ');
+  // of two villages, show the one the guide itself talks about
+  const talk = [data.intro, data.subtitle, ...((data.suited_for || {}).good || [])].join(' ').toLowerCase();
+  const said = x => { const w = String(x.name || '').replace(/^(the|old|agios|agia|panagia|cape|mount)\s+/i, '').split(/[\s,(]+/)[0].toLowerCase(); return w.length > 3 && talk.includes(w) ? 1 : 0; };
+  stops.sort((a, b) => said(b) - said(a));
+  if (beaches[0]) add(beaches[0], 'beach', beachSub(beaches[0]));
+  for (const k of ['village', 'castle', 'monastery', 'ruin', 'nature', 'museum', 'city', 'harbour', 'church', 'viewpoint', 'spa', 'waterfall', 'winery', 'distillery', 'sight']) {
+    if (out.length >= 3) break;
+    const x = stops.find(q => q.type === k); if (x) add(x, k, '');
+  }
+  for (const x of stops) { if (out.length >= 3) break; add(x, x.type, ''); }
+  for (const b of beaches.slice(1)) { if (out.length >= 3) break; add(b, 'beach', beachSub(b)); }
+  return out;
+}
+function ovMonths(key) {
+  const g = WTV_TAGS[key] || [], mo = t('months.short').split(','), mx = Math.max(0, ...g);
+  if (mx < 2) return null;
+  const best = g.map((v, i) => (v === mx ? i : -1)).filter(i => i >= 0), runs = [];
+  best.forEach(i => { const r = runs[runs.length - 1]; if (r && r[1] === i - 1) r[1] = i; else runs.push([i, i]); });
+  const txt = runs.map(([a, b]) => (b - a >= 2 ? mo[a] + '–' + mo[b] : b > a ? mo[a] + ', ' + mo[b] : mo[a])).join(', ');
+  const strip = g.map((v, i) => `<i class="m${v}" title="${mo[i]}">${mo[i].charAt(0)}</i>`).join('');
+  return { txt, strip };
+}
+function islandOverview(key, data) {
+  document.querySelectorAll('.iov').forEach(e => e.remove());
+  const on = overviewOn(), view = document.getElementById('view-detail');
+  document.documentElement.classList.toggle('ov-new', on);
+  if (!on || !view) return;
+  const isEl = CURRENT_LANG === 'el', L = (en, el) => (isEl ? el : en);
+  const esc = x => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const D = ISLANDS_DATA[key] || {}, sf = data.suited_for || {}, gt = data.getting_there || {};
+
+  // --- facts
+  const pills = ((isEl && gt.pills_el && gt.pills_el.length) ? gt.pills_el : gt.pills) || [];
+  const strip = x => String(x).replace(/^[^\p{L}\p{N}€]+/u, '').trim();
+  const way = pills.find(p => !/^✈/.test(p) && !/^€/.test(p)), price = pills.find(p => /^€/.test(p));
+  const carW = ['', t('car.none'), t('car.helpful'), t('car.useful'), t('car.recommended'), t('car.essential')];
+  const cn = Math.round(D.car_need || 0), m = ovMonths(key), d = D.days || 0;
+  const fact = (to, label, big, small) => `<button type="button" class="iov-f" data-to="${to}"><em>${label}</em><b>${big}</b>${small || ''}</button>`;
+  const facts = [
+    m ? fact('.wtv-section', '☀️ ' + L('Best months', 'Καλύτεροι μήνες'), m.txt, `<span class="iov-mon" aria-hidden="true">${m.strip}</span>`) : '',
+    way ? fact('.itin-getting-there', (/^🚗/.test(way) ? '🚗 ' : '⛴ ') + L('Getting there', 'Πώς πας'), esc(strip(way)),
+      `<small>${[price ? esc(price) : '', D.has_airport ? L('or fly', 'ή με αεροπλάνο') : ''].filter(Boolean).join(', ') || L('see how', 'δες πώς')}</small>`) : '',
+    d ? fact('.itin-route-head, .itin-days', '🗓 ' + L('Stay', 'Διαμονή'), d + ' ' + (d === 1 ? L('day', 'μέρα') : t('common.days')), `<small>${L('see the plan', 'δες το πρόγραμμα')}</small>`) : '',
+    cn ? fact('', '🚗 ' + L('Need a car?', 'Αυτοκίνητο;'), carW[cn], `<small>${cn <= 2 ? L('easy on foot or by bus', 'με τα πόδια ή λεωφορείο') : L('rent one', 'νοίκιασε')}</small>`) : '',
+  ].join('');
+
+  // --- good for / maybe skip
+  const goodL = (isEl ? sf.good_el : sf.good) || [], goodEn = sf.good || [], used = new Set();
+  const good = goodL.map((x, i) => {
+    const [a, b] = ovSplit(x), [ea] = ovSplit(goodEn[i] || x);
+    return `<li><span aria-hidden="true">${ovIcon(ea, goodEn[i] || x, used)}</span><p><b>${esc(a)}</b>${esc(b)}</p></li>`;
+  }).join('');
+  const skipL = ((isEl ? sf.skip_el : sf.skip) || []).map(x => ovSplit(String(x).replace(/^(If|Αν)\s+/, '')));
+  const why = skipL.filter(x => x[1]);
+  const skip = skipL.length ? `<div class="iov-skip"><b>${L('Maybe skip it if', 'Σκέψου αλλιώς αν')}</b> ${skipL.map(x => esc(x[0])).join(L(', or if ', ', ή αν '))}.${why.length
+    ? ` <details><summary>${L('Why?', 'Γιατί;')}</summary>${why.map(x => `<p>${esc(x[1])}</p>`).join('')}</details>` : ''}</div>` : '';
+
+  // --- photos
+  const ph = ovPhotos(data);
+  const pics = ph.length ? `<div class="iov-pics n${ph.length}">` + ph.map(x => `<figure>${buildLightboxImg(thumbUrl(x.o.photo).replace('w_500,h_300', 'w_800,h_520').replace(/\/500px-/, '/960px-'), x.name, x.o.photo_credit, 'iov-img', 'onerror="this.parentElement.remove()"')}`
+    + `<figcaption>${esc(x.name.replace(/\s*\([^)]*\)\s*$/, ''))}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</figcaption></figure>`).join('') + '</div>' : '';
+
+  const box = document.createElement('section');
+  box.className = 'iov'; box.setAttribute('aria-label', L('Overview', 'Επισκόπηση'));
+  box.innerHTML = `<div class="iov-facts">${facts}</div><div class="iov-mid${pics ? '' : ' solo'}"><div class="iov-good"><h2>${L('Good for', 'Ιδανικό για')}</h2><ul>${good}</ul>${skip}</div>${pics}</div>`;
+  view.querySelector('.detail-hero-wrap').insertAdjacentElement('afterend', box);
+  view.querySelectorAll('.itin-suited').forEach(e => { e.hidden = true; });
+  box.querySelectorAll('.iov-f').forEach(b => b.addEventListener('click', () => {
+    if (!b.dataset.to) { const c = document.getElementById(cn > 2 ? 'detail-car-btn' : 'rating-item-car'); if (cn > 2 && c && c.href) window.open(c.href, '_blank', 'noopener'); else if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    const el = [...view.querySelectorAll(b.dataset.to)].find(secnavIsVisible); if (!el) return;
+    el.style.scrollMarginTop = (secnavOffset() + 10) + 'px'; el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { track('overview_fact', { island: key, to: b.dataset.to }); } catch (_) {}
+  }));
+  ovHeader(isEl);
+}
+/* Island pages carry a shorter, older header: add the missing links and a menu button on phones. */
+function ovHeader(isEl) {
+  const nav = document.querySelector('nav.seo-nav'), links = nav && nav.querySelector('.seo-nav-links');
+  if (!links || nav.dataset.ov) return;
+  nav.dataset.ov = '1';
+  const base = isEl ? '/el' : '', fest = [...links.querySelectorAll('a')].find(a => /festivals/.test(a.getAttribute('href')));
+  if (fest) fest.insertAdjacentHTML('beforebegin', `<a href="${base}/#hopping">${isEl ? 'Πλοία & Νησοπορία' : 'Ferries & Hopping'}</a>`);
+  if (fest) fest.insertAdjacentHTML('afterend', `<a href="${base}/#shortlist">⭐ ${isEl ? 'Η Λίστα μου' : 'My Shortlist'}</a>`);
+  const lang = links.querySelector('.seo-nav-lang'), inner = nav.querySelector('.seo-nav-inner');
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'ov-menu'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', isEl ? 'Μενού' : 'Menu');
+  btn.innerHTML = '<span></span><span></span><span></span>';
+  btn.addEventListener('click', () => { const o = nav.classList.toggle('ov-open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  if (lang) { const c = lang.cloneNode(true); c.classList.add('ov-lang'); inner.appendChild(c); }
+  inner.appendChild(btn);
 }
 
 /* Short qualitative label for the overall score, shown beside the Blueprint
