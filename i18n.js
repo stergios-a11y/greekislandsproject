@@ -137,10 +137,9 @@ const UI_TEXT = {
   'group.saronic':   { en: 'Saronic',      el: 'Σαρωνικός' },
   'group.sporades':  { en: 'Sporades',     el: 'Σποράδες' },
   'group.ionian':    { en: 'Ionian',       el: 'Ιόνιο' },
-  'group.neaegean':  { en: 'NE Aegean',    el: 'Β.Α. Αιγαίο' },
+  'group.northaegean': { en: 'North Aegean', el: 'Βόρειο Αιγαίο' },
   'group.crete':     { en: 'Crete',        el: 'Κρήτη' },
   'group.evia':      { en: 'Evia',         el: 'Εύβοια' },
-  'group.other':     { en: 'Other',        el: 'Άλλα νησιά' },
   'detail.copied': { en: '✓ Copied!', el: '✓ Αντιγράφτηκε!' },
 
   // Generic fallback (ghost islands / failed JSON fetch)
@@ -700,11 +699,10 @@ const GROUP_NAMES_EL = {
   'Dodecanese': 'Δωδεκάνησα',
   'Ionian': 'Ιόνιο',
   'Sporades': 'Σποράδες',
-  'NE Aegean': 'Β.Α. Αιγαίο',
+  'North Aegean': 'Βόρειο Αιγαίο',
   'Saronic': 'Σαρωνικός',
   'Crete': 'Κρήτη',
   'Evia': 'Εύβοια',
-  'Other': 'Άλλα νησιά',
 };
 
 // Translation helper functions
@@ -837,6 +835,13 @@ function islandName(key) {
 function groupName(group) {
   if (CURRENT_LANG === 'el' && GROUP_NAMES_EL[group]) return GROUP_NAMES_EL[group];
   return group;
+}
+// Region line for one island. Kythira, Antikythera and Elafonisos sit in the Ionian
+// group but nowhere near Corfu, so they say where they are.
+function regionName(key) {
+  const d = ISLANDS_DATA[key]; if (!d) return '';
+  const note = CURRENT_LANG === 'el' ? d.region_note_el : d.region_note;
+  return groupName(d.island_group) + (note ? ' · ' + note : '');
 }
 
 // Apply translations to static UI elements on page load.

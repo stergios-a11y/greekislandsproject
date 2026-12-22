@@ -729,6 +729,8 @@ function nmFare(km){{const nm=km/1.852;
 // for what is a 15-minute, €3.50 crossing from Tripiti. Typical economy
 // passenger fares, one way, per person.
 const LOCAL_PORTS={{
+  'elafonisos':  {{f:[1,2],   en:'Pounta (Laconia)',               el:'Πούντα (Λακωνία)'}},
+  'kythira':     {{f:[12,18], en:'Neapoli (Laconia)',              el:'Νεάπολη (Λακωνία)'}},
   'ammouliani':  {{f:[3,5],   en:'Tripiti (Halkidiki)',            el:'Τρυπητή (Χαλκιδική)'}},
   'thasos':      {{f:[4,7],   en:'Keramoti (Kavala)',              el:'Κεραμωτή (Καβάλα)'}},
   'samothrace':  {{f:[12,18], en:'Alexandroupoli',                 el:'Αλεξανδρούπολη'}},
@@ -743,6 +745,10 @@ const LOCAL_PORTS={{
 // fuel for the nights there.
 const isRoad=f=>!!f&&f[1]===0;
 const NO_CAR={{hydra:1,spetses:1}};
+// Grouped with a region for browsing, but without a ferry network to the rest of it.
+const LOOSE=new Set(['thasos','samothrace','ammouliani','elafonisos','kythira','antikythera']);
+const sameArea=(a,b)=>ISL[a].g===ISL[b].g&&((!LOOSE.has(a)&&!LOOSE.has(b))||haversine(ISL[a],ISL[b])<=130);
+const GNAME={json.dumps({'Cyclades': 'Κυκλάδες', 'Dodecanese': 'Δωδεκάνησα', 'Saronic': 'Σαρωνικός', 'Sporades': 'Σποράδες', 'Ionian': 'Ιόνιο', 'North Aegean': 'Βόρειο Αιγαίο', 'Crete': 'Κρήτη', 'Evia': 'Εύβοια'} if lang == 'el' else {}, ensure_ascii=False)};
 function gateOf(k){{const g=ISL[k].g;
   if(g==='Sporades')return GATES.Volos;
   if(g==='Ionian')return null; // local mainland port, priced flat
@@ -777,7 +783,7 @@ function legInfo(a,b){{
   const gf=graphFare(a,b);
   if(gf)return{{f:gf.f,label:gf.via?T.via+' '+gf.via:null,fly:!!(ISL[a].air&&ISL[b].air&&gf.f[1]>=60)}};
   // No modelled route: distance-based estimate, labelled as such.
-  if(ISL[a].g===ISL[b].g){{return{{f:nmFare(haversine(ISL[a],ISL[b])),label:T.est_fare,fly:false}};}}
+  if(sameArea(a,b)){{return{{f:nmFare(haversine(ISL[a],ISL[b])),label:T.est_fare,fly:false}};}}
   // cross-group: via mainland = two legs
   const ga=gateOf(a),gb=gateOf(b);
   const fa=LOCAL_PORTS[a]?LOCAL_PORTS[a].f:(ga?nmFare(haversine(ga,ISL[a])):[15,40]);
@@ -797,8 +803,7 @@ function pairOK(a,b){{
   if((ga==='Saronic')!==(gb==='Saronic'))return false;              // Saronic only with Saronic
   const es=g=>g==='Sporades'||g==='Evia';
   if(es(ga)!==es(gb))return false;                                  // Evia+Sporades: closed cluster
-  const sameGroup=ga===gb&&ga!=='Other';                            // 'Other' is not a real group
-  return sameGroup||haversine(ISL[a],ISL[b])<=130;
+  return sameArea(a,b)||haversine(ISL[a],ISL[b])<=130;
 }}
 function nearTrip(k){{if(!state.trip.length)return true;return state.trip.every(t=>pairOK(t.k,k));}}
 function flightFare(k){{const nm=haversine(GATES.Piraeus,ISL[k])/1.852;return Math.min(120,Math.max(55,Math.round(55+0.15*nm)));}}
@@ -1181,7 +1186,7 @@ function renderSug(){{
   hits=q
     ?hits.sort((a,b)=>((norm(iname(a)).startsWith(q)?0:1)-(norm(iname(b)).startsWith(q)?0:1))||distTo(a)-distTo(b))
     :hits.sort((a,b)=>distTo(a)-distTo(b)||iname(a).localeCompare(iname(b), LANG));
-  let html=hits.map(k=>`<button type="button" data-k="${{k}}">${{iname(k)}} <small style="color:var(--ink-4,#A0ADB8)">${{ISL[k].g}}</small></button>`).join('');
+  let html=hits.map(k=>`<button type="button" data-k="${{k}}">${{iname(k)}} <small style="color:var(--ink-4,#A0ADB8)">${{GNAME[ISL[k].g]||ISL[k].g}}</small></button>`).join('');
   if(raw.length&&!hits.length)html=`<div style="cursor:default;color:var(--ink-4,#A0ADB8);font-weight:600;font-size:12px">${{T.add_far}}</div>`;
   sUl.innerHTML=html;
   sUl.style.display=html?'block':'none';

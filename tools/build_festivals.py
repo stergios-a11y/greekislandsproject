@@ -56,8 +56,8 @@ TYPE_ICON = {'panigiri': '💃', 'religious': '⛪', 'food': '🍷', 'music': '�
 MON_TAB_EN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
 MON_TAB_EL = ['ΙΑΝ', 'ΦΕΒ', 'ΜΑΡ', 'ΑΠΡ', 'ΜΑΪ', 'ΙΟΥΝ', 'ΙΟΥΛ', 'ΑΥΓ', 'ΣΕΠ', 'ΟΚΤ', 'ΝΟΕ', 'ΔΕΚ']
 MON_SHORT_EL = ['Ιαν', 'Φεβ', 'Μαρ', 'Απρ', 'Μάι', 'Ιούν', 'Ιούλ', 'Αύγ', 'Σεπ', 'Οκτ', 'Νοέ', 'Δεκ']
-GROUPS = [('Cyclades', 'Κυκλάδες'), ('Dodecanese', 'Δωδεκάνησα'), ('Ionian', 'Ιόνιο'), ('NE Aegean', 'Βορειοανατολικό Αιγαίο'),
-          ('Saronic', 'Σαρωνικός'), ('Sporades', 'Σποράδες'), ('Crete', 'Κρήτη'), ('Evia', 'Εύβοια'), ('Other', 'Άλλα νησιά')]
+GROUPS = [('Cyclades', 'Κυκλάδες'), ('Dodecanese', 'Δωδεκάνησα'), ('Ionian', 'Ιόνιο'), ('North Aegean', 'Βόρειο Αιγαίο'),
+          ('Saronic', 'Σαρωνικός'), ('Sporades', 'Σποράδες'), ('Crete', 'Κρήτη'), ('Evia', 'Εύβοια')]
 FLAG_COLORS = ['#1f5fa8', '#f2c230', '#d9452b', '#ffffff', '#2a9d6f']
 
 

@@ -1976,7 +1976,7 @@ function renderMapMarkers() {
         <div class="island-tooltip-inner">
           <div class="itt-media"><img class="itt-photo" alt="" decoding="async"></div>
           <div class="itt-name">${islandName(island.key)}</div>
-          <div class="itt-meta">${groupName(island.island_group)} · ${fmtNum(island.area)} km²</div>
+          <div class="itt-meta">${regionName(island.key)} · ${fmtNum(island.area)} km²</div>
           <div class="itt-overall">${t('tooltip.overall')}: <strong style="color:${scoreToColor(island.total)}">${fmt(island.total)}</strong></div>
           <div class="itt-ratings">
             <div class="itt-rating-row"><span class="itt-rating-label">🏖️ ${t('dim.beach')}</span><span class="itt-rating-bar"><span class="itt-rating-fill itt-fill-beach" style="width:${(island.beach/5)*100}%"></span></span><span class="itt-rating-val">${fmt(island.beach)}</span></div>
@@ -2481,7 +2481,7 @@ async function renderIslandPage(key) {
   }
   document.getElementById('stat-area').textContent = `${fmtNum(island.area)} km²`;
   document.getElementById('stat-pop').textContent = fmtNum(island.pop);
-  document.getElementById('stat-group').textContent = groupName(island.island_group);
+  document.getElementById('stat-group').textContent = regionName(island.key);
   const statDays = document.getElementById('stat-days');
   if (statDays) statDays.textContent = island.days ? `${island.days} ${t('common.days')}` : '—';
 
@@ -3202,7 +3202,7 @@ function buildIslandPage(data, key) {
   const _meta = (typeof ISLANDS_DATA !== 'undefined' && ISLANDS_DATA[key]) || {};
   const _tag = pickLang(data, 'subtitle') || '';
   const _scoreTxt = (typeof _meta.total === 'number') ? _meta.total.toFixed(1) : '';
-  const _grp = _meta.island_group ? groupName(_meta.island_group) : '';
+  const _grp = _meta.island_group ? regionName(key) : '';
   const _carW = ['', t('car.none'), t('car.helpful'), t('car.useful'), t('car.recommended'), t('car.essential')];
   const _carLbl = _carW[Math.round(_meta.car_need || 0)] || '';
   const _chips = [
@@ -5156,7 +5156,7 @@ function cmpBeachSummary(island, json) {
         // 'Meltemi-exposed' only makes sense in the Aegean — the Ionian's
         // summer wind is the NW maistros, not the meltemi. The more specific
         // label replaces the generic one rather than sitting beside it.
-        facings.add(island.island_group === 'Ionian' ? 'NW-breeze exposed' : 'Meltemi-exposed');
+        facings.add(island.island_group === 'Ionian' && island.key !== 'elafonisos' ? 'NW-breeze exposed' : 'Meltemi-exposed');
       } else if (f.includes('shelter') || negated) {
         facings.add('sheltered');
       } else if (windy) {
@@ -5214,7 +5214,7 @@ function renderCompareCards(iA, iB) {
     return `<a class="cv-photo ${cls}${hero.url ? '' : ' cv-nophoto'}" href="${base}/island/${island.key}/">`
       + (hero.url ? `<img src="${cmpPhotoUrl(hero.url)}" alt="${full}" onerror="this.remove()">` : '')
       + `<span class="cv-score" title="${L('Overall score', 'Συνολική βαθμολογία')}">${fmt(island.total)}<small>/5</small></span>`
-      + `<h2>${m ? m[2] : full}<small>${m ? m[1] : groupName(island.island_group)}</small></h2></a>`;
+      + `<h2>${m ? m[2] : full}<small>${m ? m[1] : regionName(island.key)}</small></h2></a>`;
   };
   const names = { beach: t('dim.beach'), hist: t('dim.culture'), night: t('dim.night'), access: t('dim.access'), afford: t('dim.afford') };
   // a gap under 0.3 is a tie: both sides stay solid
@@ -6791,8 +6791,10 @@ const QZ_TIER = ['budget', 'mid', 'comfort', 'comfort'];
 const QZ_MONTH = ['may', 'jul', 'sep', 'oct'];
 const QZ_LANDMASS = { chania: 'crete', rethymno: 'crete', heraklion: 'crete', lasithi: 'crete',
   'evia-north': 'evia', 'evia-central': 'evia', 'evia-south': 'evia' };   // keep in step with market.json landmasses
-const QZ_LOCAL = { ammouliani: [3, 5], thasos: [4, 7], samothrace: [12, 18], 'evia-north': [3, 5],
+const QZ_LOCAL = { elafonisos: [1, 2], kythira: [12, 18], ammouliani: [3, 5], thasos: [4, 7], samothrace: [12, 18], 'evia-north': [3, 5],
   'evia-central': [0, 0, 9], 'evia-south': [8, 12], lefkada: [0, 0, 37] };  // LOCAL_PORTS in build_trip_cost.py: [lo, hi, bus]
+// grouped for browsing only: no ferry network with the rest of their group (LOOSE in build_trip_cost.py)
+const QZ_LOOSE = { thasos: 1, samothrace: 1, ammouliani: 1, elafonisos: 1, kythira: 1, antikythera: 1 };
 const QZ_NO_CAR = { hydra: 1, spetses: 1 };
 const QZ_GATES = { Piraeus: { lat: 37.942, lng: 23.646 }, Volos: { lat: 39.362, lng: 22.942 } };
 const qzL = (en, el) => (typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG === 'el') ? el : en;
@@ -6832,7 +6834,7 @@ function qzLeg(a, b) {
   if (QZ_LANDMASS[a] && QZ_LANDMASS[a] === QZ_LANDMASS[b]) return { f: [0, 0], road: true, bus: Math.max(5, Math.round(qzHav(D[a], D[b]) * 1.3 * 0.09)) };
   const gf = qzGraphFare(a, b);
   if (gf) return { f: gf };
-  if (D[a].island_group === D[b].island_group) return { f: qzNm(qzHav(D[a], D[b])) };
+  if (D[a].island_group === D[b].island_group && ((!QZ_LOOSE[a] && !QZ_LOOSE[b]) || qzHav(D[a], D[b]) <= 130)) return { f: qzNm(qzHav(D[a], D[b])) };
   const side = k => QZ_LOCAL[k] ? [QZ_LOCAL[k][0], QZ_LOCAL[k][1]] : (qzGate(k) ? qzNm(qzHav(qzGate(k), D[k])) : [15, 40]);
   const fa = side(a), fb = side(b); return { f: [fa[0] + fb[0], fa[1] + fb[1]] };
 }

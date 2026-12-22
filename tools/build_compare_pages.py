@@ -54,7 +54,7 @@ ROOT = _resolve_root()
 SITE_URL = _market.config()['brand']['site_url']
 # All three asset versions are read from index.html so every generator asks
 # for the same ?v= as the homepage. (Compare pages used to hard-code 102/41 and
-# drifted: Sep 2026 audit found i18n.js?v=62 on 166 pages vs 42 elsewhere.)
+# drifted: Sep 2026 audit found i18n.js?v=63 on 166 pages vs 42 elsewhere.)
 def _asset_v(name, default=1):
     try:
         return int(re.search(name + r'\?v=(\d+)', (ROOT / 'index.html').read_text(encoding='utf-8')).group(1))
@@ -1245,7 +1245,7 @@ def render_hub_page(lang, valid_pairs):
 
     # Region display order (most comparisons / highest interest first)
     region_order = ['Cyclades', 'Crete', 'Ionian', 'Dodecanese',
-                    'Saronic', 'NE Aegean', 'Sporades', 'Evia', 'Other']
+                    'Saronic', 'North Aegean', 'Sporades', 'Evia']
 
     # Labels per language
     if lang == 'el':
@@ -1262,8 +1262,8 @@ def render_hub_page(lang, valid_pairs):
         region_labels = {
             'Cyclades': 'Κυκλάδες', 'Crete': 'Κρήτη', 'Ionian': 'Ιόνιο',
             'Dodecanese': 'Δωδεκάνησα', 'Saronic': 'Σαρωνικός',
-            'NE Aegean': 'ΒΑ Αιγαίο', 'Sporades': 'Σποράδες',
-            'Evia': 'Εύβοια', 'Other': 'Άλλα',
+            'North Aegean': 'Βόρειο Αιγαίο', 'Sporades': 'Σποράδες',
+            'Evia': 'Εύβοια',
         }
         sep = 'ή'
         href_prefix = '/el/compare/'
@@ -1285,8 +1285,8 @@ def render_hub_page(lang, valid_pairs):
         region_labels = {
             'Cyclades': 'Cyclades', 'Crete': 'Crete', 'Ionian': 'Ionian',
             'Dodecanese': 'Dodecanese', 'Saronic': 'Saronic',
-            'NE Aegean': 'North-East Aegean', 'Sporades': 'Sporades',
-            'Evia': 'Evia', 'Other': 'Other',
+            'North Aegean': 'North Aegean', 'Sporades': 'Sporades',
+            'Evia': 'Evia',
         }
         sep = 'vs'
         href_prefix = '/compare/'

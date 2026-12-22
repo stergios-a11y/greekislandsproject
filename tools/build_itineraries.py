@@ -350,7 +350,7 @@ def render(key, data, meta, lang):
 <main class="it-page">
 <div class="it-crumb"><a href="{'/el/' if is_el else '/'}">{L(lang, 'Home', 'Αρχική')}</a> › <a href="{guide}">{esc(name)}</a> › <b>{esc(h1)}</b></div>
 <div class="it-hero"{f' style="background-image:url({esc(hero_url)})"' if hero_url else ''}><div class="it-scrim"></div><div class="it-hbody">
-  <div class="it-eyebrow">{esc((PR.GROUP_NAMES_EL.get(meta.get('group'), meta.get('group')) if is_el else meta.get('group')) or '')} · {L(lang, 'Day-by-day plan', 'Πρόγραμμα μέρα με τη μέρα')}</div>
+  <div class="it-eyebrow">{esc(PR.region_name(meta, lang))} · {L(lang, 'Day-by-day plan', 'Πρόγραμμα μέρα με τη μέρα')}</div>
   <h1>{esc(h1)}</h1>
   {f'<p class="it-sub">{esc(sub)}</p>' if sub else ''}
   <div class="it-facts">{chips_html}</div>

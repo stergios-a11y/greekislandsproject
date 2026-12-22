@@ -304,6 +304,7 @@ def load_island_meta():
             'car_need': num('car_need'), 'days': num('days'), 'area': num('area'),
             'pop': num('pop'), 'lat': num('lat'), 'lng': num('lng'),
             'group': d.get('island_group', ''),
+            'region_note': d.get('region_note', ''), 'region_note_el': d.get('region_note_el', ''),
             'has_airport': d.get('has_airport') is True,
             'drama': d.get('drama') is True, 'hiking': d.get('hiking') is True,
             'springs': d.get('springs') is True, 'chora': d.get('chora') is True,
@@ -363,7 +364,7 @@ GREEK_GROUPS = {
     'Dodecanese': 'Δωδεκάνησα',
     'Ionian': 'Ιόνιο',
     'Sporades': 'Σποράδες',
-    'NE Aegean': 'Β.Α. Αιγαίο',
+    'North Aegean': 'Βόρειο Αιγαίο',
     'Saronic': 'Σαρωνικός',
     'Crete': 'Κρήτη',
 }
@@ -909,9 +910,16 @@ def hero_src_1280(url):
 # Localized island-group names — mirrors groupName()/i18n group.* in the SPA.
 GROUP_NAMES_EL = {
     'Cyclades': 'Κυκλάδες', 'Dodecanese': 'Δωδεκάνησα', 'Saronic': 'Σαρωνικός',
-    'Sporades': 'Σποράδες', 'Ionian': 'Ιόνιο', 'NE Aegean': 'Β.Α. Αιγαίο',
-    'Crete': 'Κρήτη', 'Evia': 'Εύβοια', 'Other': 'Άλλα νησιά',
+    'Sporades': 'Σποράδες', 'Ionian': 'Ιόνιο', 'North Aegean': 'Βόρειο Αιγαίο',
+    'Crete': 'Κρήτη', 'Evia': 'Εύβοια',
 }
+
+
+def region_name(meta, lang):
+    """Mirrors regionName() in i18n.js."""
+    g = (meta or {}).get('group') or ''
+    note = (meta or {}).get('region_note_el' if lang == 'el' else 'region_note') or ''
+    return (GROUP_NAMES_EL.get(g, g) if lang == 'el' else g) + (f' · {note}' if note else '')
 
 # Car-reliance chip labels — mirrors car.* i18n keys (index 1-5 = rounded car_need).
 CAR_LABELS = {
@@ -1879,7 +1887,7 @@ def render_body(key, data, meta, lang='en'):
             # meltemi sentence follows it so the fallback loses nothing.
             _rule = beach_wind_rule(b, lang)
             _old = interpret_facing(pick(b, 'facing', lang), lang,
-                                    ionian=(meta.get('group') == 'Ionian'))
+                                    ionian=(meta.get('group') == 'Ionian' and key != 'elafonisos'))
             bfacing = esc(_rule + ('. ' if _rule and _old else '') + _old)
             bfac = esc(pick(b, 'facilities', lang))
             bimg = seo_photo_html(b.get('photo'), pick(b, 'name', lang),
@@ -1937,8 +1945,7 @@ def render_body(key, data, meta, lang='en'):
         # flash). Real <img> (.isl-hero-img) instead of a CSS background so
         # crawlers get an indexable image with alt text; same 1280 rendition
         # the SPA requests, so hydration is a cache hit.
-        grp_raw = meta.get('group') or ''
-        grp = (GROUP_NAMES_EL.get(grp_raw, grp_raw) if lang == 'el' else grp_raw)
+        grp = region_name(meta, lang)
         hero_tag = pick(data, 'subtitle', lang) or ''
         score_html = (f'<span class="isl-hero-score">{meta["total"]:.1f}<small>/5</small></span>'
                       if meta.get('total') else '')
@@ -2042,7 +2049,7 @@ def _costs():
 _GATES = {'Piraeus': (37.942, 23.646), 'Volos': (39.362, 22.942)}
 # Islands with their own mainland port (no Piraeus/Volos sailing) — keep in
 # step with LOCAL_PORTS in tools/build_trip_cost.py.
-_LOCAL_PORT_FARES = {'ammouliani': (3, 5), 'thasos': (4, 7), 'samothrace': (12, 18),
+_LOCAL_PORT_FARES = {'elafonisos': (1, 2), 'kythira': (12, 18), 'ammouliani': (3, 5), 'thasos': (4, 7), 'samothrace': (12, 18),
                      'evia-north': (3, 5), 'evia-central': (0, 0), 'evia-south': (8, 12),
                      'lefkada': (0, 0)}   # causeway: by road, no ferry
 
@@ -2527,8 +2534,8 @@ def render_page(key, data, meta, lang='en'):
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="{asset_prefix}market-data.js?v={_market.version()}"></script>
-<script src="{asset_prefix}i18n.js?v=62"></script>
-<script src="{asset_prefix}script.js?v=211"></script>
+<script src="{asset_prefix}i18n.js?v=63"></script>
+<script src="{asset_prefix}script.js?v=212"></script>
 <script>
   // Static-page hydration handoff: once script.js loads and renderIslandPage
   // populates view-detail, hide the SEO fallback and show view-detail.
