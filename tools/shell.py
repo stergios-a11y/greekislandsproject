@@ -140,11 +140,12 @@ def seo_nav(lang, alt_href):
     b = brand()
     home = M.lang_prefix(lang) + '/'
     links = '\n'.join(render('partials/seo_nav_link.html', href=home + i['href'], label=label(i['label'], lang))
-                      for i in M.config().get('seo_nav', [])
+                      for i in M.config()['nav']
                       if not i.get('feature') or M.feature(i['feature']))
     others = [c for c in M.langs() if c != lang]
     ll = render('partials/seo_nav_lang.html', href=alt_href, label=others[0].upper()) if others else ''
-    return render('seo_nav.html', home=home, logo=b['logo'], site_name=b['site_name'], links=links, lang_link=ll)
+    return render('seo_nav.html', home=home, logo=b['logo'], site_name=b['site_name'], links=links, lang_link=ll,
+                  lang_phone=ll.replace('seo-nav-lang"', 'seo-nav-lang ov-lang"'), menu_label='Μενού' if lang == 'el' else 'Menu')
 
 
 def app_footer(lang, year):

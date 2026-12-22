@@ -2745,12 +2745,12 @@ function relocateHeroToSlot(key) {
 }
 
 /* ============================================================
-   ISLAND OVERVIEW (Dec 2026) — PREVIEW, OFF BY DEFAULT
-   One block under the hero: four facts, who it suits, three photos.
-   See it with ?look=new on any island page (stays on for the browser tab;
-   ?look=old turns it off). To launch it for everyone: ISLAND_OVERVIEW_ON = true.
+   ISLAND OVERVIEW (Dec 2026)
+   One block under the hero: four facts, who it suits, up to three photos.
+   Launched 22 Dec 2026. ?look=old shows the previous layout for the browser tab;
+   to roll back for everyone: ISLAND_OVERVIEW_ON = false, and OV_HEAD in tools/prerender.py.
 ============================================================ */
-const ISLAND_OVERVIEW_ON = false;
+const ISLAND_OVERVIEW_ON = true;
 function overviewOn() {
   try {
     const q = new URLSearchParams(location.search).get('look');
@@ -2867,25 +2867,7 @@ function islandOverview(key, data) {
     el.style.scrollMarginTop = (secnavOffset() + 10) + 'px'; el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     try { track('overview_fact', { island: key, to: b.dataset.to }); } catch (_) {}
   }));
-  ovHeader(isEl);
 }
-/* Island pages carry a shorter, older header: add the missing links and a menu button on phones. */
-function ovHeader(isEl) {
-  const nav = document.querySelector('nav.seo-nav'), links = nav && nav.querySelector('.seo-nav-links');
-  if (!links || nav.dataset.ov) return;
-  nav.dataset.ov = '1';
-  const base = isEl ? '/el' : '', fest = [...links.querySelectorAll('a')].find(a => /festivals/.test(a.getAttribute('href')));
-  if (fest) fest.insertAdjacentHTML('beforebegin', `<a href="${base}/#hopping">${isEl ? 'Πλοία & Νησοπορία' : 'Ferries & Hopping'}</a>`);
-  if (fest) fest.insertAdjacentHTML('afterend', `<a href="${base}/#shortlist">⭐ ${isEl ? 'Η Λίστα μου' : 'My Shortlist'}</a>`);
-  const lang = links.querySelector('.seo-nav-lang'), inner = nav.querySelector('.seo-nav-inner');
-  const btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'ov-menu'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', isEl ? 'Μενού' : 'Menu');
-  btn.innerHTML = '<span></span><span></span><span></span>';
-  btn.addEventListener('click', () => { const o = nav.classList.toggle('ov-open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
-  if (lang) { const c = lang.cloneNode(true); c.classList.add('ov-lang'); inner.appendChild(c); }
-  inner.appendChild(btn);
-}
-
 /* Short qualitative label for the overall score, shown beside the Blueprint
    score ring (e.g. 3.8 → "Very good"). EN/EL. */
 /* Provenance stamp: "2025-06" -> "Visited by the author · June 2025".

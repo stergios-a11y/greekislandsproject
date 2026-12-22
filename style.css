@@ -8352,7 +8352,7 @@ html.dark .cv-pb .cv-score { background: #8A6308; }
 .qz-comp-hop { margin-bottom: 0; }
 
 /* ============================================================
-   ISLAND OVERVIEW (Dec 2026) — only under html.ov-new (preview switch in script.js)
+   ISLAND OVERVIEW (Dec 2026) — under html.ov-new (switch: ISLAND_OVERVIEW_ON in script.js)
    Uses the pieces the compare and quiz pages already have.
 ============================================================ */
 .iov { grid-column: 1 / -1; min-width: 0; }
@@ -8404,7 +8404,9 @@ html.ov-new .detail-actionbar .cost-btn:hover { background: #BE3D19; }
 html.ov-new .detail-actionbar .ferry-btn, html.ov-new .detail-actionbar .car-btn { background: #fff; color: var(--primary-dark, #076880) !important; border: 1.5px solid #C8E6EC; border-radius: 12px; padding: 9px 15px; box-shadow: none; margin: 0; }
 html.ov-new .detail-actionbar .ferry-btn:hover, html.ov-new .detail-actionbar .car-btn:hover { background: #E8F7FB; }
 .ov-menu, .ov-lang { display: none !important; }
-@media (max-width: 1080px) and (min-width: 841px) { html.ov-new .seo-nav-links { gap: 14px; } html.ov-new .seo-nav-links a { font-size: 13px; } }
+@media (min-width: 841px) { html.ov-new .seo-nav-links { gap: 18px; } html.ov-new .seo-nav-links a { font-size: 13.5px; white-space: nowrap; } html.ov-new .seo-nav-lang { margin-left: 0; } }
+@media (max-width: 1240px) and (min-width: 841px) { html.ov-new .seo-nav-links { gap: 11px; } html.ov-new .seo-nav-links a { font-size: 12px; } html.ov-new .seo-nav-brand { font-size: 16px; gap: 8px; } html.ov-new .seo-nav-inner { padding: 14px 14px; } }
+@media (max-width: 1000px) and (min-width: 841px) { html.ov-new .seo-nav-brand span { display: none; } }
 @media (max-width: 840px) {
   .iov-facts { grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
   .iov-f { padding: 11px 13px; }

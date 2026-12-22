@@ -2173,7 +2173,10 @@ def render_page(key, data, meta, lang='en'):
 
     _alt_path = f'/el/island/{key}/' if lang == 'en' else f'/island/{key}/'
     # Hero preload stays near the top of <head> (LCP image).
-    _early = (f'<meta property="article:author" content="{esc(shell.brand()["author"])}">\n'
+    # Island overview look (script.js: ISLAND_OVERVIEW_ON); set before first paint so nothing jumps.
+    OV_HEAD = ("<script>try{var l=new URLSearchParams(location.search).get('look')||sessionStorage.getItem('ov-look')}catch(e){}"
+               "if(l!=='old')document.documentElement.classList.add('ov-new')</script>\n")
+    _early = (OV_HEAD + f'<meta property="article:author" content="{esc(shell.brand()["author"])}">\n'
               f'<meta property="article:modified_time" content="{modified_date}">'
               + (f'\n<link rel="preload" as="image" href="{esc(hero_src_1280(_hero_url))}" fetchpriority="high">' if _hero_url else ''))
     _extra = f'<script type="application/ld+json">{schema_json}</script>'
@@ -2535,7 +2538,7 @@ def render_page(key, data, meta, lang='en'):
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="{asset_prefix}market-data.js?v={_market.version()}"></script>
 <script src="{asset_prefix}i18n.js?v=63"></script>
-<script src="{asset_prefix}script.js?v=213"></script>
+<script src="{asset_prefix}script.js?v=214"></script>
 <script>
   // Static-page hydration handoff: once script.js loads and renderIslandPage
   // populates view-detail, hide the SEO fallback and show view-detail.
