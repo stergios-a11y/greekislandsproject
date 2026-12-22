@@ -54,7 +54,6 @@ let compareSelection = (typeof window !== 'undefined'
   && window.__INITIAL_COMPARE_PAIR.length === 2)
   ? [window.__INITIAL_COMPARE_PAIR[0], window.__INITIAL_COMPARE_PAIR[1]]
   : ['mykonos', 'santorini'];
-let radarChartInstance = null;
 let sortState = { col: 'total', asc: false };
 let itinActiveDay = 'all';
 let itinRouteLayers = {};
@@ -1061,7 +1060,6 @@ function setupDarkMode() {
   function apply(isDark) {
     root.classList.toggle('dark', isDark);
     paint();
-    try { if (radarChartInstance) renderRadarChart(); } catch (_) {}
     try { swapAllTiles(); } catch (_) {}
     try { if (ferryMapInstance) renderFerryMap(); } catch (_) {}
   }
@@ -4981,8 +4979,12 @@ async function renderCompareVerdict(iA, iB, seq) {
     ).join('');
     faqHtml = `<div class="compare-faq"><h3 class="compare-faq-heading">${faqHeading}</h3>${items}</div>`;
   }
+  // keep the prerendered 'Related comparisons' links: re-rendering used to wipe them
+  const init = window.__INITIAL_COMPARE_PAIR, related = init && init.slice().sort().join('__') === pairKey ? el.querySelector('.compare-related') : null;
   el.innerHTML = `<h3 class="compare-verdict-heading">${heading}</h3>${html}${faqHtml}`;
+  if (related) el.appendChild(related);
   el.style.display = '';
+  renderCompareShort(el, entry && entry.en, iA, iB);
 }
 
 async function renderCompareView() {
@@ -4995,7 +4997,6 @@ async function renderCompareView() {
   if (!iA || !iB) {
     if (placeholder) placeholder.style.display = '';
     if (content) content.style.display = 'none';
-    if (radarChartInstance) { radarChartInstance.destroy(); radarChartInstance = null; }
     return;
   }
   if (placeholder) placeholder.style.display = 'none';
@@ -5003,7 +5004,6 @@ async function renderCompareView() {
   // Each render takes a ticket; whatever resolves after a newer pair was chosen is
   // dropped, so a slow response can't paint the wrong islands (review AB-05).
   const seq = ++_compareRenderSeq;
-  renderRadarChart(iA, iB);
   renderCompareCards(iA, iB);
   renderCompareVerdict(iA, iB, seq);  // editorial paragraph for curated pairs
 
@@ -5122,30 +5122,6 @@ function renderCompareWTV(iA, iB, jsonA, jsonB) {
 /* Card details shared by the compare cards. These used to live inside a
    separate "Character & practicalities" section that repeated both island
    names underneath the cards; they are now rows inside the cards themselves. */
-function cmpBestFor(island) {
-  const dims = [
-    { k: 'beach',  l: t('dim.beach'),   v: island.beach  },
-    { k: 'hist',   l: t('dim.culture'), v: island.hist   },
-    { k: 'night',  l: t('dim.night'),   v: island.night  },
-    { k: 'access', l: t('dim.access'),  v: island.access },
-    { k: 'afford', l: t('dim.afford'),  v: island.afford },
-  ];
-  const top = dims.sort((a, b) => b.v - a.v)[0];
-  return `${top.l} (${fmt(top.v)})`;
-}
-
-function cmpCharTags(island) {
-  const tags = [];
-  if (island.car_need <= 1.5) tags.push({ icon: '🚶', label: t('vibe.carfree') });
-  if (island.drama)   tags.push({ icon: '🌋', label: t('vibe.drama') });
-  if (island.hiking)  tags.push({ icon: '🥾', label: t('vibe.hiking') });
-  if (island.springs) tags.push({ icon: '♨️', label: t('vibe.springs') });
-  if (island.chora)   tags.push({ icon: '🏛', label: t('vibe.chora') });
-  if (island.sailing) tags.push({ icon: '⛵', label: t('vibe.sailing') });
-  if (island.has_airport) tags.push({ icon: '✈️', label: t('vibe.airport') });
-  return tags.map(tg => `<span class="cmp-char-tag">${tg.icon} ${tg.label}</span>`).join('');
-}
-
 function cmpBeachSummary(island, json) {
   if (!json || !json.beaches || !json.beaches.length) return '';
   const types = new Set();
@@ -5187,121 +5163,111 @@ function cmpBeachSummary(island, json) {
   return parts.length ? `<div class="cmp-beach-summary">🏖 ${parts.join(' · ')}</div>` : '';
 }
 
-function cmpTransportPills(island, json) {
-  const gt = (json && json.getting_there) || {};
-  const pills = ((typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG === 'el' && gt.pills_el && gt.pills_el.length) ? gt.pills_el : gt.pills) || [];
-  if (!pills.length) return '';
-  return `<div class="cmp-transport">${pills.map(p => `<span class="cmp-transport-pill">${p}</span>`).join('')}</div>`;
+/* Compare v2 (Dec 2026): photo | mirrored score bars | photo, then a short
+   "Choose X if…" pair, then one aligned table. Replaces the radar chart and the
+   two info cards. Beach and transport cells land later, from the island JSONs. */
+const CMP_ICONS = { beach: '🏖', hist: '🏛', night: '🍷', access: '⛴', afford: '💸' };
+const cmpStrip = s => String(s).replace(/^[^\p{L}\p{N}€]+/u, '').trim();
+function cmpPhotoUrl(url) {
+  const u = thumbUrl(url) || '';
+  return u.replace('w_500,h_300', 'w_720,h_640').replace(/\/500px-/, '/960px-');
 }
-
-/* The cards render straight away; beach type and transport pills come from a
-   per-island JSON fetch that lands later. Filling a slot inside the existing
-   card avoids re-rendering it, which would make the hero photos flash. */
+function cmpRow(id, label, a, b) {
+  const same = a && a === b;
+  return `<tr${id ? ` id="cv-row-${id}"` : ''}${same ? ' class="cv-same"' : ''}><td>${a || '&nbsp;'}</td><th scope="row">${label}</th><td>${b || '&nbsp;'}</td></tr>`;
+}
 function fillCompareCardDetails(iA, iB, jsonA, jsonB) {
-  [[iA, jsonA], [iB, jsonB]].forEach(([island, json]) => {
-    const slot = document.querySelector(`.cmp-json-slot[data-key="${island.key}"]`);
-    if (!slot) return;
-    slot.innerHTML = cmpBeachSummary(island, json) + cmpTransportPills(island, json);
-  });
-}
-
-function renderRadarChart(iA, iB) {
-  if (!iA) { const kA = compareSelection[0]; const kB = compareSelection[1]; iA = kA && ISLANDS_DATA[kA] ? { key: kA, ...ISLANDS_DATA[kA] } : null; iB = kB && ISLANDS_DATA[kB] ? { key: kB, ...ISLANDS_DATA[kB] } : null; }
-  if (!iA || !iB) return;
-  const canvas = document.getElementById('compare-radar-chart');
-  if (!canvas) return;
-  if (radarChartInstance) radarChartInstance.destroy();
-  const isDark = document.documentElement.classList.contains('dark');
-  const gridColor = isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)';
-  const labelColor = isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.7)';
-  const tickBg = 'transparent';
-  radarChartInstance = new Chart(canvas, {
-    type: 'radar',
-    data: {
-      labels: COMPARE_DIMS.map(d => {
-        const labels = { beach: t('dim.beach'), hist: t('dim.culture'), night: t('dim.night'), access: t('dim.access'), afford: t('dim.afford') };
-        return labels[d];
-      }),
-      datasets: [
-        { label: islandName(iA.key), data: COMPARE_DIMS.map(d => iA[d]), backgroundColor: isDark ? 'rgba(77,190,255,0.15)' : 'rgba(27,79,138,0.12)', borderColor: isDark ? '#4DBEFF' : '#1B4F8A', pointBackgroundColor: isDark ? '#4DBEFF' : '#1B4F8A', pointRadius: 4 },
-        { label: islandName(iB.key), data: COMPARE_DIMS.map(d => iB[d]), backgroundColor: isDark ? 'rgba(255,203,82,0.15)' : 'rgba(196,150,42,0.12)', borderColor: isDark ? '#FFCB52' : '#C4962A', pointBackgroundColor: isDark ? '#FFCB52' : '#C4962A', pointRadius: 4 },
-      ],
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      scales: {
-        r: {
-          min: 0, max: 5,
-          ticks: {
-            stepSize: 1,
-            font: { size: 10 },
-            color: labelColor,
-            backdropColor: tickBg,
-            showLabelBackdrop: false
-          },
-          pointLabels: {
-            font: { size: 12 },
-            color: labelColor
-          },
-          grid: { color: gridColor },
-          angleLines: { color: gridColor }
-        }
-      },
-      plugins: {
-        legend: {
-          position: 'bottom',
-          labels: {
-            font: { size: 12 },
-            boxWidth: 14,
-            color: labelColor
-          }
-        }
-      },
-    },
-  });
+  const L = (en, el) => (CURRENT_LANG === 'el' ? el : en);
+  const pills = j => { const g = (j && j.getting_there) || {}; return ((CURRENT_LANG === 'el' && g.pills_el && g.pills_el.length) ? g.pills_el : g.pills) || []; };
+  const isAir = p => p.indexOf('✈') === 0;
+  const travel = j => pills(j).filter(p => !isAir(p)).map(cmpStrip).join(' · ');
+  const air = (i, j) => { if (i.has_airport) return t('common.yes'); const p = pills(j).find(isAir); return p ? cmpStrip(p) : L('No', 'Όχι'); };
+  const beach = (i, j) => { const d = document.createElement('div'); d.innerHTML = cmpBeachSummary(i, j); return cmpStrip(d.textContent); };
+  const put = (id, label, a, b) => {
+    const row = document.getElementById('cv-row-' + id);
+    if (!row) return;
+    if (!a && !b) { row.remove(); return; }
+    row.outerHTML = cmpRow(id, label, a || '—', b || '—');
+  };
+  put('travel', '⛴ ' + L('Getting there', 'Πώς πας'), travel(jsonA), travel(jsonB));
+  put('air', '✈ ' + t('tooltip.hasairport'), air(iA, jsonA), air(iB, jsonB));
+  put('beach', '🏖 ' + L('Beaches', 'Παραλίες'), beach(iA, jsonA), beach(iB, jsonB));
 }
 
 function renderCompareCards(iA, iB) {
   const container = document.getElementById('compare-cards');
   if (!container) return;
-
-  const carWords = ['', t('car.none'), t('car.helpful'), t('car.useful'), t('car.recommended'), t('car.essential')];
-
-  // Per-dimension scores are intentionally omitted from the cards — the radar
-  // chart above shows the same data more clearly. The cards summarize each
-  // island (overall total + practical info) rather than re-listing the bars.
-  const card = (island) => {
-    const carLabel = carWords[Math.round(island.car_need || 0)] || '—';
-    const airportRow = island.has_airport ? `<div class="cmp-info-row"><span class="cmp-info-label">✈ ${t('tooltip.hasairport')}</span><span class="cmp-info-val">${t('common.yes')}</span></div>` : '';
-    const daysRow = island.days ? `<div class="cmp-info-row"><span class="cmp-info-label">⏱ ${t('tooltip.suggesteddays')}</span><span class="cmp-info-val">${island.days} ${t('common.days')}</span></div>` : '';
-
-    const nm = islandName(island.key);
-    const hero = HERO_PHOTOS[island.key] || {};
-    const media = `<div class="cmp-media${hero.url ? '' : ' cmp-nophoto'}" data-initial="${nm.charAt(0)}">${hero.url ? `<img class="cmp-photo" src="${thumbUrl(hero.url)}" alt="${nm}" loading="lazy" onerror="this.closest('.cmp-media').classList.add('cmp-nophoto')">` : ''}</div>`;
-    return `<div class="compare-card">
-      ${media}
-      <div class="cmp-body">
-        <div class="compare-card-head">
-          <h2>${nm}</h2>
-          <div class="compare-total" style="color:${scoreToColor(island.total)}">${fmt(island.total)}<span>/5</span></div>
-        </div>
-        <div class="compare-meta">${groupName(island.island_group)} · ${fmtNum(island.area)} km² · ${t('compare.pop')}. ${fmtNum(island.pop)}</div>
-        <div class="cmp-info-panel">
-          <div class="cmp-info-row"><span class="cmp-info-label">🚗 ${t('dim.carneed')}</span><span class="cmp-info-val"><strong>${carLabel}</strong></span></div>
-          ${airportRow}
-          ${daysRow}
-        </div>
-        <div class="cmp-character">
-          <div class="cmp-bestfor"><strong>${t('compare.best_for')}:</strong> ${cmpBestFor(island)}</div>
-          <div class="cmp-char-tags">${cmpCharTags(island)}</div>
-          <div class="cmp-json-slot" data-key="${island.key}"></div>
-        </div>
-      </div>
-    </div>`;
+  const L = (en, el) => (CURRENT_LANG === 'el' ? el : en);
+  const base = CURRENT_LANG === 'el' ? '/el' : '';
+  const side = (island, cls) => {
+    const full = islandName(island.key), hero = HERO_PHOTOS[island.key] || {};
+    const m = island.island_group === 'Crete' && full.match(/^(.*?)\s*\((.+)\)$/);   // 'Crete (Chania)' → Chania / Crete
+    return `<a class="cv-photo ${cls}${hero.url ? '' : ' cv-nophoto'}" href="${base}/island/${island.key}/">`
+      + (hero.url ? `<img src="${cmpPhotoUrl(hero.url)}" alt="${full}" onerror="this.remove()">` : '')
+      + `<span class="cv-score" title="${L('Overall score', 'Συνολική βαθμολογία')}">${fmt(island.total)}<small>/5</small></span>`
+      + `<h2>${m ? m[2] : full}<small>${m ? m[1] : groupName(island.island_group)}</small></h2></a>`;
   };
-
-  container.innerHTML = card(iA) + card(iB)
+  const names = { beach: t('dim.beach'), hist: t('dim.culture'), night: t('dim.night'), access: t('dim.access'), afford: t('dim.afford') };
+  // a gap under 0.3 is a tie: both sides stay solid
+  const bars = COMPARE_DIMS.map(d => {
+    const a = iA[d] || 0, b = iB[d] || 0, gap = Math.round((a - b) * 10) / 10;
+    const ca = gap >= 0.3 ? ' win' : gap <= -0.3 ? ' lose' : '', cb = gap <= -0.3 ? ' win' : gap >= 0.3 ? ' lose' : '';
+    return `<div class="cv-bar"><em>${CMP_ICONS[d]} ${names[d]}</em><b class="cv-a${ca}">${fmt(a)}</b><span class="cv-tr cv-tl${ca}"><i style="width:${a * 20}%"></i></span>`
+      + `<span class="cv-tr cv-trr${cb}"><i style="width:${b * 20}%"></i></span><b class="cv-b${cb}">${fmt(b)}</b></div>`;
+  }).join('');
+  const carWords = ['', t('car.none'), t('car.helpful'), t('car.useful'), t('car.recommended'), t('car.essential')];
+  const car = i => carWords[Math.round(i.car_need || 0)] || '—';
+  const days = i => (i.days ? i.days + ' ' + (i.days === 1 ? L('day', 'μέρα') : t('common.days')) : '—');
+  const mo = t('months.short').split(',');
+  const best = i => { const g = WTV_TAGS[i.key] || [], mx = Math.max(0, ...g); return mx < 2 ? '—' : mo.filter((_, x) => g[x] === mx).join(', '); };
+  const tags = i => [i.hiking && t('vibe.hiking'), i.chora && t('vibe.chora'), i.sailing && t('vibe.sailing'), i.springs && t('vibe.springs'), i.drama && t('vibe.drama')].filter(Boolean).join(' · ');
+  const size = i => `${fmtNum(i.area)} km² · ${fmtNum(i.pop)} ${L('people', 'κάτοικοι')}`;
+  const tA = tags(iA), tB = tags(iB);
+  container.innerHTML = `<div class="cv-hero">${side(iA, 'cv-pa')}<div class="cv-mid">${bars}</div>${side(iB, 'cv-pb')}</div>
+    <div id="cv-short"></div>
+    <table class="cv-rows"><tbody>
+      ${cmpRow('', '🚗 ' + t('dim.carneed'), car(iA), car(iB))}
+      ${cmpRow('', '🗓 ' + t('tooltip.suggesteddays'), days(iA), days(iB))}
+      ${cmpRow('travel', '⛴ ' + L('Getting there', 'Πώς πας'), '', '')}
+      ${cmpRow('air', '✈ ' + t('tooltip.hasairport'), '', '')}
+      ${cmpRow('', '☀️ ' + L('Best months', 'Καλύτεροι μήνες'), best(iA), best(iB))}
+      ${cmpRow('beach', '🏖 ' + L('Beaches', 'Παραλίες'), '', '')}
+      ${tA || tB ? cmpRow('', '⭐ ' + L('Known for', 'Ξεχωρίζει για'), tA || '—', tB || '—') : ''}
+      ${cmpRow('', '📐 ' + L('Size', 'Μέγεθος'), size(iA), size(iB))}
+    </tbody></table>`
     + planTripBtn([iA.key, iB.key], 'compare', 'Plan these 2 as one trip', 'Κόστισε τα 2 ως ένα ταξίδι');
+}
+
+/* The verdict's "Choose X if…" columns, put on the same side as each island's
+   photo, plus a short version (each bullet's opening sentence) under the bars.
+   Column order is read from the English headings: Greek ones are inflected. */
+function cmpColsSwapped(enHtml, iA, iB) {
+  const m = [...String(enHtml || '').matchAll(/<h4[^>]*>\s*(Choose [^<]*)<\/h4>/g)].map(x => x[1].toLowerCase());
+  if (m.length < 2) return false;
+  const words = i => { const n = ISLANDS_DATA[i.key].name.toLowerCase(), p = n.match(/\((.+)\)/); return p ? p[1] : n; };
+  const a = words(iA), b = words(iB);
+  return !m[0].includes(a) && (m[0].includes(b) || m[1].includes(a));
+}
+function cmpLead(li) {
+  return li.textContent.trim().split(/(?<=[.;!])\s| — |: /)[0].replace(/[.;,:]+$/, '').trim();
+}
+function renderCompareShort(el, enHtml, iA, iB) {
+  const cols = el.querySelector('.compare-verdict-cols'), box = document.getElementById('cv-short');
+  if (box) box.innerHTML = '';
+  if (!cols || cols.children.length !== 2) return;
+  if (cmpColsSwapped(enHtml, iA, iB)) cols.appendChild(cols.children[0]);
+  if (!box) return;
+  const col = (c, cls) => {
+    const all = [...c.querySelectorAll('li')].map(cmpLead).filter(Boolean);
+    let pick = all.filter(x => x.length <= 75); if (pick.length < 2) pick = all.filter(x => x.length <= 95);
+    if (pick.length < 2) return '';
+    const ul = document.createElement('ul'); pick.slice(0, 3).forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
+    return `<div class="cv-v ${cls}"><h3>${c.querySelector('h4').innerHTML}</h3>${ul.outerHTML}</div>`;
+  };
+  const a = col(cols.children[0], 'cv-va'), b = col(cols.children[1], 'cv-vb');
+  if (!a || !b) return;
+  box.innerHTML = `<div class="cv-verd">${a}${b}</div><button type="button" class="cv-full">${CURRENT_LANG === 'el' ? 'Διάβασε όλη την ετυμηγορία' : 'Read the full verdict'} ↓</button>`;
+  box.querySelector('.cv-full').addEventListener('click', () => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 }
 
 /* ============================================================

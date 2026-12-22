@@ -1103,9 +1103,6 @@ def render_page(pair_key, lang):
   <div id="compare-container">
     <div id="compare-placeholder" class="compare-placeholder" style="display:none;" data-i18n="compare.placeholder">Select two islands above to start comparing.</div>
     <div id="compare-content">
-      <div class="compare-radar-wrap">
-        <canvas id="compare-radar-chart" role="img" aria-label="Radar chart comparing two islands"></canvas>
-      </div>
       <div class="compare-cards" id="compare-cards"></div>
       <div class="compare-section-label" data-i18n="compare.wtv_title">When to visit — overlap</div>
       <div id="compare-wtv" class="compare-wtv"></div>
@@ -1120,7 +1117,6 @@ def render_page(pair_key, lang):
 window.__INITIAL_COMPARE_PAIR = {init_pair};
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="/market-data.js?v={MARKET_V}"></script>
 <script src="/i18n.js?v={I18N_V}"></script>
 <script src="/script.js?v={ASSET_V}"></script>
