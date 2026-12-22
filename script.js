@@ -1937,6 +1937,7 @@ function makeMarkerIcon(score, dimmed) {
   });
 }
 
+const MAP_MODE_LABEL = { beach: 'dim.beach', hist: 'dim.culture', night: 'dim.night', access: 'dim.access', afford: 'dim.afford', car_need: 'dim.car' };
 function renderMapMarkers() {
   drawClusterSpokes();
   Object.values(mapMarkers).forEach(m => mapInstance.removeLayer(m));
@@ -1991,6 +1992,12 @@ function renderMapMarkers() {
           <div class="itt-cta">${t('tooltip.click')}</div>
         </div>
       `, { sticky: false, opacity: 1, className: 'island-tooltip' });
+    // Screen readers used to hear only '4.0'. Say the island and which score it is.
+    const pin = marker.getElement();
+    if (pin) {
+      pin.setAttribute('aria-label', `${islandName(island.key)}: ${t(MAP_MODE_LABEL[currentMapMode] || 'tooltip.overall')} ${fmt(score)}`);
+      if (!vibeMatch && !(_gates.length && clusterHasMatch(island.key, _gates))) pin.setAttribute('tabindex', '-1');   // filtered out
+    }
     marker.on('click', () => navigateTo('island', island.key));
     // Lazy island photo in the hover tooltip: only load after the pointer
     // settles (~80ms) so sweeping across markers costs nothing. Reuses the
@@ -4452,6 +4459,7 @@ async function initItineraryMap(days, beaches = []) {
       marker._poiType = iconType;
       marker._poiColor = day.color;
       marker._poiDay = stopNum;
+      { const pe = marker.getElement(); if (pe) pe.setAttribute('aria-label', `${dayWord} ${day.day}, ${stopWord} ${stopNum}: ${stopName}`); }
       marker._poiName = stopName; marker._poiDayKey = day.day; marker._poiDayColor = day.color;
       // Bind direct click handler on lightbox images inside this popup once it opens.
       // Document-level delegation can be intercepted by Leaflet's internal handlers,
@@ -4494,6 +4502,7 @@ async function initItineraryMap(days, beaches = []) {
       .bindPopup(popupHtml);
     marker._poiType = 'beach';
     marker._poiColor = BEACH_COLOR;
+    { const pe = marker.getElement(); if (pe) pe.setAttribute('aria-label', String(name).replace(/<[^>]+>/g, '')); }
     marker._poiName = name; marker._isBeach = true;
     itinBeachMarkers.push(marker);
   });
@@ -5478,6 +5487,7 @@ function renderFerryPlanner() {
     plannerState.to = '';
     refreshDestinationDropdown();
     document.getElementById('planner-result').innerHTML = '';
+    document.getElementById('planner-book')?.classList.remove('has-route');
   });
   document.getElementById('planner-to').addEventListener('change', (e) => {
     plannerState.to = e.target.value;
@@ -5534,6 +5544,9 @@ const plannerState = { from: '', to: '' };
 function runPlannerSearch() {
   const result = document.getElementById('planner-result');
   if (!result) return;
+  // once a route is found its own booking link takes over from the generic buttons
+  const bookRow = document.getElementById('planner-book');
+  if (bookRow) bookRow.classList.remove('has-route');
   if (!plannerState.from || !plannerState.to) {
     result.innerHTML = `<div class="planner-msg">${t('planner.pickboth')}</div>`;
     return;
@@ -5595,7 +5608,9 @@ function runPlannerSearch() {
         🚢 ${t('planner.book')}
       </a>
     </div>
+    <p class="aff-note">${t('affiliate.note')}</p>
     <div class="planner-disclaimer">${t('planner.disclaimer')}</div>`;
+  if (bookRow) bookRow.classList.add('has-route');
 }
 
 
@@ -7113,7 +7128,7 @@ function computeQuizResults() {
     else if (transportPref === 3 && D.has_airport) ok.push(qzL('Has an airport', 'Έχει αεροδρόμιο'));
     else if ((transportPref === 1 || transportPref === 2) && !road && m !== undefined) {
       if (m <= 180) ok.push(qzL(`Only ${qzDur(m)} from the mainland`, `Μόνο ${qzDur(m)} από την ηπειρωτική`));
-      else if (m > 300) bad.push({ sev: 2, txt: qzL(`the trip there, about ${qzDur(m)} by ferry`, `η διαδρομή, περίπου ${qzDur(m)} με το πλοίο`),
+      else if (m > 300) bad.push({ far: 1, sev: 2, txt: qzL(`the trip there, about ${qzDur(m)} by ferry`, `η διαδρομή, περίπου ${qzDur(m)} με το πλοίο`),
         sub: D.has_airport ? qzL('Or fly in: it has an airport.', 'Ή πέτα: έχει αεροδρόμιο.') : qzL('That is most of a day each way.', 'Σχεδόν μία μέρα για να πας και μία για να γυρίσεις.'),
         short: qzL(`${qzDur(m)} ferry`, `${qzDur(m)} πλοίο`), need: qzL('Shorter trip there?', 'Πιο σύντομη διαδρομή;'),
         test: s => QUIZ_ROAD_LINKED.has(s.key) || (fmMap[s.key] !== undefined && fmMap[s.key] <= 300) });
@@ -7121,7 +7136,7 @@ function computeQuizResults() {
     const nts = S.nights, dd = D.days || isl.days;
     if (nts && dd) {
       if (dd <= nts) ok.push(t('quiz.why.fits').replace('{n}', dd));
-      else if (dd >= nts + 2) bad.push({ sev: 1, txt: qzL(`it deserves ${dd} days; you have ${nts} nights`, `θέλει ${dd} μέρες· έχεις ${nts} νύχτες`),
+      else if (dd >= nts + 2) bad.push({ stay: 1, sev: 1, txt: qzL(`it deserves ${dd} days; you have ${nts} nights`, `θέλει ${dd} μέρες· έχεις ${nts} νύχτες`),
         sub: qzL('Pick one area and skip the far side.', 'Διάλεξε μία περιοχή και άφησε την άλλη άκρη.'), short: qzL(`best with ${dd} days`, `ιδανικά ${dd} μέρες`),
         need: qzL(`Fits ${nts} nights?`, `Για ${nts} νύχτες;`), test: s => (ISLANDS_DATA[s.key].days || 9) <= nts + 1 });
     }
@@ -7190,9 +7205,16 @@ function computeQuizResults() {
     }).join('');
     const names = chain.trip.map(t => islandName(t.k));
     const whys = chain.islands.map(i => `<li><b>${islandName(i.key)}</b> · ${whyText(i)}</li>`).join('');
+    // worst mismatch per island (nights are split across the hop, so the stay check doesn't apply)
+    // A long crossing only counts if every island in the hop is far: otherwise you start from the near one.
+    const hopChk = chain.islands.map(i => ({ n: islandName(i.key), bad: qzChecks(i).bad.filter(x => !x.stay && x.sev >= 2) }));
+    const allFar = hopChk.every(h => h.bad.some(x => x.far));
+    const hopBad = hopChk.map(h => ({ n: h.n, b: h.bad.find(x => allFar || !x.far) })).filter(x => x.b);
+    const hopBy = {}; hopBad.forEach(x => { (hopBy[x.b.short] = hopBy[x.b.short] || []).push(x.n); });
+    const hopComp = hopBad.length ? `<div class="qz-comp qz-comp-hop"><b>⚠ ${qzL('Main compromise', 'Το βασικό μειονέκτημα')}</b>${Object.keys(hopBy).map(k => `${hopBy[k].join(qzL(' and ', ' και '))}: ${k}`).join(' · ')}</div>` : '';
     cards += `<div class="qz-pick qz-hop">
       <div class="qz-img qz-img2">${chain.trip.slice(0, 2).map(t => `<span>${photo(t.k, 'qz-ph')}</span>`).join('')}<span class="qz-badge hop">⛴ ${qzL('Best island-hop', 'Το καλύτερο island hopping')}</span><h3>${names.join(' + ')}<small>${chain.legs.every(l => l.road) ? qzL('one island, two bases, by road', 'ένα νησί, δύο βάσεις, οδικώς') : qzL('direct boats between them', 'απευθείας πλοία μεταξύ τους')}</small></h3></div>
-      <div class="qz-in"><div class="qz-chain">${stops}</div><ul class="qz-whys">${whys}</ul>${costBox(chain.trip, diffTxt)}</div></div>`;
+      <div class="qz-in"><div class="qz-chain">${stops}</div><ul class="qz-whys">${whys}</ul>${hopComp}${costBox(chain.trip, diffTxt)}</div></div>`;
   }
   const runRow = (isl, idx) => {
     const d = qzTotal(isl.key), c = qzChecks(isl), b = c.bad[0];

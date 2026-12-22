@@ -109,7 +109,7 @@
    },
    "eve": false,
    "duration_days": 1,
-   "type": "carnival",
+   "type": "religious",
    "desc": "On Easter Sunday evening (6.30 pm) the fishing village of Perdika revives the burning of Judas: a procession from the primary school down to the harbour, where the effigy goes up in flames, the Vathy cultural association dances and the tavernas and locals hand out treats. Perdika's quay is the best place on Aegina for an Easter Sunday fish dinner anyway.",
    "desc_el": "Το βράδυ της Κυριακής του Πάσχα (6.30) το ψαροχώρι της Πέρδικας αναβιώνει το κάψιμο του Ιούδα: πομπή από το δημοτικό σχολείο ως το λιμανάκι, όπου το ομοίωμα παίρνει φωτιά, χορεύει ο σύλλογος του Βαθέος και οι ταβέρνες και οι ντόπιοι κερνούν. Ο μόλος της Πέρδικας είναι έτσι κι αλλιώς το καλύτερο μέρος της Αίγινας για ψάρι το Πάσχα.",
    "source": "https://www.aeginaportal.gr/eidiseis/programmatismenes-ekdiloseis/42148-anaviosis-tou-paradosiakoy-ethimou-to-kapsimo-tou-ioyda-apo-to-dimotiko-sxoleio-perdikas-2.html",
@@ -1295,7 +1295,7 @@
     "offset": -49
    },
    "eve": false,
-   "duration_days": 3,
+   "duration_days": 1,
    "type": "carnival",
    "desc": "Chios's famous carnival custom, listed in the national intangible-heritage register: on Carnival Sunday (the last Sunday before Clean Monday) Thymiana, just south of Chios town, re-enacts the villagers' victory over pirates with the 'talimi' sword dance and a procession of masked 'Mostres', now combined with a float parade. Run by the MEOTH association over the last carnival weekend, with thousands attending including visitors from Turkey. Go early, the village roads are closed.",
    "desc_el": "Το ξακουστό αποκριάτικο έθιμο της Χίου, καταγεγραμμένο στο εθνικό ευρετήριο άυλης κληρονομιάς: την Κυριακή της Αποκριάς τα Θυμιανά, λίγο νότια της Χώρας, αναπαριστούν τη νίκη των χωρικών επί των πειρατών με το «ταλίμι» και πομπή μασκαρεμένων, πλέον μαζί με παρέλαση αρμάτων. Το οργανώνει ο ΜΕΟΘ το τελευταίο τριήμερο της Αποκριάς, με χιλιάδες κόσμο. Πήγαινε νωρίς, οι δρόμοι του χωριού κλείνουν.",
@@ -1712,6 +1712,42 @@
    "verified": false,
    "when_el": "ένα Σάββατο στο δεύτερο μισό του Σεπτεμβρίου",
    "when": "a Saturday in the second half of September"
+  },
+  {
+   "name": "Petegoletsia: gossip from the windows",
+   "name_el": "Πετεγολέτσια: κουτσομπολιό από τα παράθυρα",
+   "village": "Corfu Town",
+   "village_el": "Πόλη της Κέρκυρας",
+   "date": {
+    "movable": "easter",
+    "offset": -52
+   },
+   "eve": false,
+   "duration_days": 1,
+   "type": "carnival",
+   "desc": "On the last Thursday of carnival, actors lean out of old-town windows and trade the year's gossip across the square in Corfiot dialect. It is street theatre, free and very local; you will enjoy the noise even if you miss the jokes. In 2026 it was at 20:00 in the small square by Agios Spyridon (Plakada).",
+   "desc_el": "Την τελευταία Πέμπτη της Αποκριάς ηθοποιοί βγαίνουν στα παράθυρα της παλιάς πόλης και ανταλλάσσουν τα κουτσομπολιά της χρονιάς στην κερκυραϊκή ντοπιολαλιά. Θέατρο δρόμου, δωρεάν και πολύ ντόπιο. Το 2026 έγινε στις 20:00 στην Πλακάδα του Αγίου Σπυρίδωνα.",
+   "source": "https://www.enimerosi.com/news/103851/corfu-carnival-programme-of-events",
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "name": "Corfu Carnival: grand parade and the will of Sior Karnavalos",
+   "name_el": "Κερκυραϊκό Καρναβάλι: μεγάλη παρέλαση και η διαθήκη του Σιορ Καρνάβαλου",
+   "village": "Corfu Town",
+   "village_el": "Πόλη της Κέρκυρας",
+   "date": {
+    "movable": "easter",
+    "offset": -49
+   },
+   "eve": false,
+   "duration_days": 1,
+   "type": "carnival",
+   "desc": "Corfu does carnival the Venetian way, with masks and costumed walks through the old town for weeks. On the last Sunday the floats parade (15:00 in 2026, and also on the Sunday before), then Sior Karnavalos, blamed for everything that went wrong this year, is tried, has his will read out (19:00 in 2026) and is burned.",
+   "desc_el": "Η Κέρκυρα κάνει αποκριά αλά βενετσιάνικα, με μάσκες και περιπάτους με κοστούμια στην παλιά πόλη για εβδομάδες. Την τελευταία Κυριακή παρελαύνουν τα άρματα (15:00 το 2026, όπως και την προηγούμενη Κυριακή) και μετά ο Σιορ Καρνάβαλος, που φταίει για όλα τα στραβά της χρονιάς, δικάζεται, ακούγεται η διαθήκη του (19:00 το 2026) και καίγεται.",
+   "source": "https://www.enimerosi.com/news/103851/corfu-carnival-programme-of-events",
+   "confidence": "medium",
+   "verified": false
   }
  ],
  "donousa": [
@@ -1994,7 +2030,7 @@
    },
    "eve": true,
    "duration_days": 1,
-   "type": "carnival",
+   "type": "cultural",
    "desc": "On 23 June the Elymnians light the St John's bonfire on the harbour of Limni and revive the klidonas: girls' tokens drawn from a jug of 'silent water', couplets, jumping the flames, then music on the quay. It is in the municipal summer programme every year and free; the seafront tavernas are the place to sit and watch.",
    "desc_el": "Στις 23 Ιουνίου οι Ελυμνιώτες ανάβουν τη φωτιά τ' Άι-Γιαννιού στο λιμάνι της Λίμνης και αναβιώνουν τον κλήδονα: ριζικάρια από τη στάμνα με το αμίλητο νερό, δίστιχα, πήδημα της φωτιάς και μετά μουσική στην προκυμαία. Είναι κάθε χρόνο στο καλοκαιρινό πρόγραμμα του Δήμου και δωρεάν· οι ταβέρνες της παραλίας είναι το καλύτερο σημείο για να κάτσεις και να δεις.",
    "source": "https://www.malian.gov.gr/index.php/enimerosi/nea/politistikes-ekdiloseis-kalokairioy-2026",
@@ -2736,6 +2772,24 @@
    "confidence": "high",
    "verified": false,
    "source2": "https://www.saint.gr/4443/saint.aspx"
+  },
+  {
+   "name": "Kastrino Carnival grand parade",
+   "name_el": "Καστρινό Καρναβάλι: μεγάλη παρέλαση",
+   "village": "Heraklion",
+   "village_el": "Ηράκλειο",
+   "date": {
+    "movable": "easter",
+    "offset": -56
+   },
+   "eve": false,
+   "duration_days": 1,
+   "type": "carnival",
+   "desc": "Heraklion's carnival holds its grand parade a week before the finale (Sunday 15 February in 2026), so you can see this one and Rethymno's the Sunday after. A treasure hunt for teams runs the Sunday before. Groups sign up online, and visitors just turn up in the city centre.",
+   "desc_el": "Το καρναβάλι του Ηρακλείου κάνει τη μεγάλη παρέλαση μία εβδομάδα πριν το φινάλε (Κυριακή 15 Φεβρουαρίου το 2026), οπότε προλαβαίνεις αυτή και του Ρεθύμνου την επόμενη Κυριακή. Την προηγούμενη Κυριακή γίνεται κυνήγι θησαυρού για ομάδες. Οι ομάδες δηλώνουν συμμετοχή online, οι θεατές απλώς έρχονται στο κέντρο.",
+   "source": "https://www.argophilia.com/news/heraklion-carnival-2026/247392/",
+   "confidence": "medium",
+   "verified": false
   }
  ],
  "hydra": [
@@ -3861,7 +3915,7 @@
    },
    "eve": false,
    "duration_days": 2,
-   "type": "carnival",
+   "type": "religious",
    "desc": "Kalymnos does Easter louder than anywhere in Greece. Rival groups, each 'owning' one of the two mountains above Pothia, hurl homemade dynamite sticks across the harbour all through the Resurrection liturgy — a deafening barrage that rattles windows in the town below. A sponge-diver's tradition rooted in the island's resistance streak. Watch from a distance: this is genuinely loud and genuinely explosive.",
    "desc_el": "Η Κάλυμνος κάνει το πιο θορυβώδες Πάσχα της Ελλάδας. Αντίπαλες παρέες, που η καθεμιά «κατέχει» ένα από τα δύο βουνά πάνω από την Πόθια, ρίχνουν αυτοσχέδιους δυναμίτες πάνω από το λιμάνι σε όλη τη λειτουργία της Ανάστασης — ένα εκκωφαντικό μπαράζ που τραντάζει τα τζάμια στην πόλη. Παράδοση των σφουγγαράδων, ριζωμένη στο αντιστασιακό πνεύμα του νησιού. Παρακολούθησε από απόσταση: είναι πραγματικά δυνατό και πραγματικά εκρηκτικό.",
    "source": "https://aegeanews.gr/news/en-dodekaniso/619360/astrapsan-kai-vrontiksan-ypsomata-tis-kalymnou-apo-dynamites-vrady-kyriakis-pascha-ekriktikes-omovronties-kai-paradosiakoi-choroi-video/",
@@ -6239,7 +6293,7 @@
    "village_el": "Αγιάσος",
    "date": {
     "movable": "easter",
-    "offset": -48
+    "offset": -50
    },
    "eve": false,
    "duration_days": 3,
@@ -7029,6 +7083,24 @@
    "source2": "https://mynaxos.gr/2018/05/ta-panigyria-toy-apollona",
    "when": "28–29 August",
    "when_el": "28–29 Αυγούστου"
+  },
+  {
+   "name": "Naxos Carnival: torchlight parade, Kordelatoi and Koudounatoi",
+   "name_el": "Ναξιώτικη Αποκριά: λαμπαδηφορία, Κορδελάτοι και Κουδουνάτοι",
+   "village": "Chora and the villages",
+   "village_el": "Χώρα και χωριά",
+   "date": {
+    "movable": "easter",
+    "offset": -50
+   },
+   "eve": false,
+   "duration_days": 3,
+   "type": "carnival",
+   "desc": "Three days, a different custom in every village. In 2026: Saturday night, the torchlight parade in Chora (21:00), people in white sheets with painted faces walking from the Kastro down to the seafront. Sunday, the beribboned Kordelatoi dance in Agersani, Glinado and Tripodes from midday, floats parade in Chora at 14:00, and the bell-wearing Koudounatoi come out in Apeiranthos at 16:00. Clean Monday, food, a mock wedding and music in Filoti, Koronos and Komiaki. You need a car for the villages.",
+   "desc_el": "Τρεις μέρες, άλλο έθιμο σε κάθε χωριό. Το 2026: Σάββατο βράδυ λαμπαδηφορία στη Χώρα (21:00), με λευκά σεντόνια και βαμμένα πρόσωπα, από το Κάστρο ως την παραλία. Κυριακή, οι Κορδελάτοι χορεύουν σε Αγερσανί, Γλινάδο και Τρίποδες από το μεσημέρι, παρέλαση αρμάτων στη Χώρα στις 14:00, και οι Κουδουνάτοι βγαίνουν στην Απείρανθο στις 16:00. Καθαρά Δευτέρα, φαγητό, ψεύτικος γάμος και μουσική σε Φιλότι, Κόρωνο και Κωμιακή. Για τα χωριά θέλεις αυτοκίνητο.",
+   "source": "https://www.naxos.gr/",
+   "confidence": "medium",
+   "verified": false
   }
  ],
  "nisyros": [
@@ -7677,7 +7749,7 @@
    },
    "eve": true,
    "duration_days": 1,
-   "type": "carnival",
+   "type": "cultural",
    "desc": "On the night of 23 June the neighbourhoods of Poros town light St John's fires and jump them, with mezes, music and dancing in the lanes below the clock tower. Informal and free; the seafront is the place to see the fires from.",
    "desc_el": "Τη νύχτα της 23ης Ιουνίου οι γειτονιές του Πόρου ανάβουν τις φωτιές τ' Άι-Γιαννιού και τις πηδούν, με μεζέδες, μουσική και χορό στα σοκάκια κάτω από το Ρολόι. Άτυπο και δωρεάν· από την παραλία βλέπεις τις φωτιές.",
    "source": "https://www.greeka.com/saronic/poros/festivals/",
@@ -7909,8 +7981,8 @@
    "eve": false,
    "duration_days": 1,
    "type": "carnival",
-   "desc": "Crete's biggest carnival, running the whole Triodion with a treasure hunt, a night parade and a children's parade, and peaking on Cheese Sunday (the day before Clean Monday) with the grand parade along the waterfront: in 2026, 28 floats and about 11,000 participants, ending in fireworks. Hotels in the old town book out for that weekend; the parade starts mid-afternoon and the streets around the harbour close from midday.",
-   "desc_el": "Το μεγαλύτερο καρναβάλι της Κρήτης, με εκδηλώσεις σε όλο το Τριώδιο (κυνήγι θησαυρού, νυχτερινή παρέλαση, παιδική παρέλαση) και κορύφωση την Κυριακή της Τυρινής, παραμονή της Καθαράς Δευτέρας, με τη μεγάλη παρέλαση στην παραλιακή: το 2026 28 άρματα και περίπου 11.000 καρναβαλιστές, με πυροτεχνήματα στο τέλος. Τα ξενοδοχεία της παλιάς πόλης γεμίζουν εκείνο το Σαββατοκύριακο· η παρέλαση ξεκινά νωρίς το απόγευμα και οι δρόμοι γύρω από το λιμάνι κλείνουν από το μεσημέρι.",
+   "desc": "Crete's biggest carnival runs through the whole Triodion with a treasure hunt, a night parade and a children's parade, and peaks on the Sunday before Clean Monday with the grand parade: in 2026, about 28 floats and more than 10,000 people in costume, with fireworks on the seafront at the end. The 2026 parade set off at 13:00 and traffic into town was stopped around midday, so come in the morning.",
+   "desc_el": "Το μεγαλύτερο καρναβάλι της Κρήτης, με εκδηλώσεις σε όλο το Τριώδιο (κυνήγι θησαυρού, νυχτερινή παρέλαση, παιδική παρέλαση) και κορύφωση την Κυριακή της Τυρινής με τη μεγάλη παρέλαση: το 2026 περίπου 28 άρματα και πάνω από 10.000 μασκαράδες, με πυροτεχνήματα στην παραλία στο τέλος. Το 2026 ξεκίνησε στις 13:00 και η είσοδος στην πόλη έκλεισε γύρω στο μεσημέρι, οπότε έλα πρωί.",
    "source": "https://rethymnocarnival.gr/programma-2026/",
    "source2": "https://www.rethymno.gr/information-services/press-release/dt4-19022026.html",
    "confidence": "high",
@@ -9415,7 +9487,7 @@
    },
    "eve": true,
    "duration_days": 1,
-   "type": "carnival",
+   "type": "cultural",
    "desc": "On the evening of 23 June the old neighbourhoods of the Chora (Plakes, Agios Nikolaos, around the church of Ai-Giannis) light bonfires, burn the May Day wreaths and children jump the flames three times for luck. There is violin-and-lute music, teasing couplets, oregano (the saint is 'Riganas' here) and wine poured for anyone standing nearby. It is a neighbourhood custom, not a ticketed event, so just walk up from the old port after 9 pm and follow the smoke.",
    "desc_el": "Το βράδυ της 23ης Ιουνίου οι παλιές γειτονιές της Χώρας (Πλακές, Άγιος Νικόλαος, γύρω από τον Άι-Γιάννη) ανάβουν φωτιές, καίνε τα πρωτομαγιάτικα στεφάνια και τα παιδιά πηδούν τρεις φορές τη φλόγα για το καλό. Έχει βιολί και λαούτο, πειραχτικά δίστιχα, ρίγανη (ο άγιος εδώ είναι ο «Ριγανάς») και κρασί για όποιον στέκεται δίπλα. Είναι έθιμο γειτονιάς, όχι εκδήλωση με εισιτήριο: ανέβα από το παλιό λιμάνι μετά τις 9 και ακολούθησε τον καπνό.",
    "source": "https://skiathoslife.gr/230689/eikones-Anapsane-fwties-stis-geitonies-Anabiwsan-to-ethimo-toy-Klhdona-kai-tis-fwties-toy-Ah-Giannioy-sth-Skiatho.html",
@@ -9694,7 +9766,8 @@
    "desc_el": "Από τις πιο ξεχωριστές απόκριες της Ελλάδας — η μορφή του «Γέρου» ντυμένου με κατσικίσιες προβιές και κουδούνια χορεύει στους δρόμους του χωριού. Κορυφώνεται το τελευταίο Σάββατο-Κυριακή της Αποκριάς και την Καθαρά Δευτέρα, όταν ο Γέρος χορεύει στην πλατεία όλη μέρα. Προχριστιανικές ρίζες, βαθιά σκυριανές.",
    "verified": true,
    "source2": "https://www.skyros.gr/activities/carnival/",
-   "confidence": "high"
+   "confidence": "high",
+   "source": "https://www.skyros.gr/activities/carnival/"
   },
   {
    "name": "Panigiri of Agios Ermolaos, Molos (boat procession to the islet)",
@@ -10723,6 +10796,24 @@
    "verified": false,
    "when_el": "πρώτη Κυριακή μετά τις 29 Αυγούστου",
    "when": "first Sunday after 29 August"
+  },
+  {
+   "name": "Povero: the funeral of the Mask",
+   "name_el": "Πόβερο: η κηδεία της Μάσκας",
+   "village": "Zakynthos Town",
+   "village_el": "Πόλη της Ζακύνθου",
+   "date": {
+    "movable": "easter",
+    "offset": -49
+   },
+   "eve": false,
+   "duration_days": 1,
+   "type": "carnival",
+   "desc": "Zakynthos ends carnival with a funeral. On the last Sunday mock mourners carry the Mask through town in a coffin, wailing and joking, and burn it in the central square. During carnival the town also stages a Venetian wedding procession in period costume. The details here come from 2023 reports, so check this year's programme with the municipality.",
+   "desc_el": "Η Ζάκυνθος κλείνει την Αποκριά με κηδεία. Την τελευταία Κυριακή ψεύτικοι τεθλιμμένοι περιφέρουν τη Μάσκα σε φέρετρο, με θρήνους και πειράγματα, και την καίνε στην κεντρική πλατεία. Μέσα στην Αποκριά γίνεται και ο «Βενετσιάνικος γάμος» με κοστούμια εποχής. Τα στοιχεία είναι από ρεπορτάζ του 2023, οπότε δες το φετινό πρόγραμμα στον Δήμο.",
+   "source": "https://www.skai.gr/news/greece/zakynthos-me-tin-kideia-tis-maskas-peftei-i-aylaia-tou-fetinou-karnavaliou",
+   "confidence": "medium",
+   "verified": false
   }
  ]
 }

@@ -1044,9 +1044,11 @@ html.dark .compare-faq details p { color: #ddd; }
     gap: 8px;
   }
   .planner-arrow {
-    text-align: center;
+    justify-self: center;   /* a full-width box turned 90° used to lie across the Find route button and eat taps */
+    line-height: 1;
     transform: rotate(90deg);
     padding: 0;
+    pointer-events: none;
   }
   .planner-summary { grid-template-columns: 1fr; gap: 8px; }
   .planner-summary-stat { flex-direction: row; justify-content: space-between; align-items: baseline; }
@@ -8340,3 +8342,11 @@ html.dark .cv-rows td, html.dark .cv-rows th { border-color: #2E3644; }
 html.dark .cv-full { color: #60D8F0; }
 html.dark .cv-score { background: #1B4F8A; }
 html.dark .cv-pb .cv-score { background: #8A6308; }
+
+/* Ferry page (Dec 2026): booking buttons sit under the planner; a found route brings its own */
+#planner-book { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: -14px 0 28px; }
+#planner-book .aff-note { flex-basis: 100%; margin: 0; }
+#planner-book.has-route .ferry-btn, #planner-book.has-route .aff-note { display: none; }
+.planner-result .aff-note { margin: 8px 0 0; text-align: center; }
+@media (max-width: 600px) { #planner-book { margin-top: -10px; } }
+.qz-comp-hop { margin-bottom: 0; }

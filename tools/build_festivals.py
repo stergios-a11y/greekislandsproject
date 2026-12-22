@@ -310,6 +310,13 @@ html.dark .fv-pick{background:#0A2A35;border-color:#1E3244}
 .fv-nearby-list a{font-weight:800;color:var(--primary-dark,#076880);text-decoration:none}
 .fv-cal{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 24px}
 .fv-cal td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--border-2,#D8CEC2);vertical-align:top}
+.fv-focus{background:#fff;border:1px solid var(--border,#EAE4DC);border-top:4px solid #E8522A;border-radius:16px;padding:16px 20px 8px;margin:0 0 24px}
+.fv-focus h2{margin:0 0 8px}.fv-focus h2+ul{margin-top:0}
+.fv-focus p,.fv-focus li{font-size:15.5px;line-height:1.6;color:var(--ink,#1A2332)}
+.fv-focus p{margin:0 0 12px}.fv-focus ul{margin:0 0 14px;padding-left:20px}.fv-focus li{margin:4px 0}
+.fv-focus .fv-cal{font-size:15px;margin-bottom:14px}.fv-peak td{background:#FEF2EE}.fv-peak td:first-child{padding-left:8px}
+@media(max-width:600px){.fv-focus{padding:14px 14px 6px}.fv-focus .fv-cal td{display:block;width:auto;border-bottom:0;padding:0}.fv-focus .fv-cal td:first-child{width:auto;padding-top:9px}.fv-focus .fv-cal td:last-child{padding-bottom:9px;border-bottom:1px dashed var(--border-2,#D8CEC2)}.fv-focus .fv-peak td{padding-left:9px!important;padding-right:9px}}
+html.dark .fv-focus{background:#1F2530;border-color:#2E3644;border-top-color:#F07050}html.dark .fv-focus p,html.dark .fv-focus li{color:#E4E9EE}html.dark .fv-peak td{background:#3A2620}
 .fv-cal td:first-child{white-space:nowrap;font-weight:800;color:#C6421F;width:150px}
 .fv-cal a{color:inherit;text-decoration:none;font-weight:700}
 /* panigiri flavour (Oct 2026) */
@@ -574,6 +581,100 @@ def what_panel(lang):
         f'Για όλη την εικόνα, διάβασε <a href="{p}/festivals/ikaria-panigiria/">τα πανηγύρια της Ικαρίας</a>.') + '</p></section>')
 
 
+# --------------------------------------------------------------------------- carnival
+def is_carnival(f):
+    dt = f.get('date') or {}
+    return dt.get('movable') == 'easter' and -75 <= dt.get('offset', 0) <= -48
+
+
+def _off(o):
+    return resolve({'movable': 'easter', 'offset': o}, SEASON_YEAR)['start']
+
+
+def _dm(d, lang, wd=False):
+    s = f'{d.day} {(MONTHS_EL_GEN if lang == "el" else MONTHS_EN)[d.month - 1]}'
+    if wd:
+        s = (['Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σάβ', 'Κυρ'][d.weekday()] if lang == 'el' else d.strftime('%a')) + ' ' + s
+    return s
+
+
+def _span(a, b, lang):
+    mon = MONTHS_EL_GEN if lang == 'el' else MONTHS_EN
+    return f'{a.day}–{b.day} {mon[b.month - 1]}' if a.month == b.month else f'{_dm(a, lang)} – {_dm(b, lang)}'
+
+
+_FOCUS = json.loads((_market.MDIR / 'festival_focus.json').read_text(encoding='utf-8')) if (_market.MDIR / 'festival_focus.json').exists() else {}
+
+
+def focus(k, lang):
+    """Carnival title/section for an island page, until Clean Monday has passed."""
+    c = _FOCUS.get(k)
+    if not c or TODAY > _off(-48):
+        return None
+    v = dict(y=SEASON_YEAR, d=_dm(_off(c['peak']), lang), span=_span(_off(-50), _off(-48), lang))
+    t = {x: c[x][lang].format(**v) for x in ('title', 'desc', 'h1', 'h2', 'intro')}
+    rows = ''.join(f'<tr{" class=fv-peak" if r[0] == c["peak"] else ""}><td>{_dm(_off(r[0]), lang, True)}</td><td>{r[2 if lang == "el" else 1]}</td></tr>' for r in c['rows'])
+    t['html'] = (f'<section class="fv-focus" id="carnival"><h2>🎭 {t["h2"]}</h2><p>{t["intro"]}</p><table class="fv-cal">{rows}</table>'
+                 f'<ul>{"".join(f"<li>{x}</li>" for x in c["tips"][lang])}</ul></section>')
+    return t
+
+
+def carnival_cta(lang):
+    return (f'<a class="fv-cta" href="{"/el" if lang == "el" else ""}/festivals/carnival/">'
+            + L(lang, f'🎭 Carnival {SEASON_YEAR} on the islands →', f'🎭 Αποκριά {SEASON_YEAR} στα νησιά →') + '</a>')
+
+
+def build_carnival(flat, names, heroes):
+    fs = [f for f in flat if is_carnival(f)]
+    en_path, el_path = '/festivals/carnival/', '/el/festivals/carnival/'
+    y, n_isl = SEASON_YEAR, len({f['island'] for f in fs})
+    for lang in _market.langs():
+        is_el = lang == 'el'
+        p = '/el' if is_el else ''
+        last, cm, tri, tsi = _off(-49), _off(-48), _off(-70), _off(-59)
+        if is_el:
+            title = f'Αποκριά {y} στα νησιά: Ρέθυμνο, Σκύρος, Κέρκυρα, Νάξος'
+            desc = f'Πού να πας Αποκριά {y}: {len(fs)} καρναβάλια και έθιμα σε {n_isl} νησιά με ημερομηνίες. Τσικνοπέμπτη {_dm(tsi, lang)}, Καθαρά Δευτέρα {_dm(cm, lang)}.'
+            h1 = f'Αποκριά {y} στα ελληνικά νησιά'
+            lede = f'{len(fs)} καρναβάλια και έθιμα σε {n_isl} νησιά. Τα περισσότερα πέφτουν στο τελευταίο Σαββατοκύριακο, {_span(_off(-50), cm, lang)}.'
+        else:
+            title = f'Greek Island Carnivals {y}: Dates for Rethymno, Skyros, Corfu'
+            desc = f'Where to go for Greek carnival (Apokries) in {y}: {len(fs)} parades and customs on {n_isl} islands, with dates. Smoky Thursday {_dm(tsi, lang)}, Clean Monday {_dm(cm, lang)}.'
+            h1 = f'Greek island carnivals, {y}'
+            lede = f'{len(fs)} carnivals and masked customs on {n_isl} islands. Most fall on the last weekend, {_span(_off(-50), cm, lang)}.'
+        keyd = [(tri, L(lang, 'Carnival season opens (Triodion)', 'Ανοίγει το Τριώδιο')),
+                (tsi, L(lang, 'Tsiknopempti (Smoky Thursday): grills in every street', 'Τσικνοπέμπτη: ψησταριές σε κάθε δρόμο')),
+                (last, L(lang, 'Last carnival Sunday: the big parades', 'Τελευταία Κυριακή της Αποκριάς: οι μεγάλες παρελάσεις')),
+                (cm, L(lang, 'Clean Monday: public holiday, kites, Lenten food, village customs', 'Καθαρά Δευτέρα: αργία, χαρταετοί, νηστίσιμα, έθιμα στα χωριά'))]
+        have = {}
+        for f in fs:
+            have.setdefault(f['island'], f'{f["island"]}-{f["slug"]}')
+        picks = [('rethymno', 'The biggest party', 'Το μεγαλύτερο γλέντι', 'floats, a night parade and more than 10,000 people in costume', 'άρματα, νυχτερινή παρέλαση και πάνω από 10.000 μασκαράδες'),
+                 ('skyros', 'The strangest and oldest', 'Το πιο αρχέγονο', 'goatskins, bells and masks in the lanes of Chora', 'προβιές, κουδούνια και μάσκες στα σοκάκια της Χώρας'),
+                 ('corfu', 'The most elegant', 'Το πιο κομψό', 'Venetian masks in the old town, gossip from the windows', 'βενετσιάνικες μάσκες στην παλιά πόλη, κουτσομπολιό από τα παράθυρα'),
+                 ('naxos', 'Best for village-hopping', 'Για γύρο στα χωριά', 'a different custom in every village over three days', 'άλλο έθιμο σε κάθε χωριό μέσα σε τρεις μέρες'),
+                 ('lesvos', 'The sharpest satire', 'Η πιο δυνατή σάτιρα', 'rhymed verses in the lanes of Agiasos', 'έμμετροι στίχοι στα σοκάκια της Αγιάσου'),
+                 ('hydra', 'Easiest from Athens, no car', 'Πιο εύκολο από Αθήνα, χωρίς αυτοκίνητο', 'a costume walk from the harbour to Kamini', 'μασκαρεμένη βόλτα από το λιμάνι ως το Καμίνι')]
+        pk = ''.join(f'<li><b>{pel if is_el else pen}: <a href="#{have[k]}">{esc(names[k][1 if is_el else 0])}</a></b>, {tel if is_el else ten}.</li>'
+                     for k, pen, pel, ten, tel in picks if k in have)
+        cards = ''.join(card(f, names, lang, heading='h2', id_prefix=f['island'] + '-') for f in fs)
+        rows = ''.join(f'<tr><td>{esc(f["when_el"] if is_el else f["when_en"])}</td><td><a href="#{f["island"]}-{f["slug"]}">{esc(f.get("name_el") if is_el and f.get("name_el") else f["name"])}</a>'
+                       f' <span class="fv-village">· {esc(names[f["island"]][1 if is_el else 0])}</span></td></tr>' for f in fs)
+        body = (f'<main class="fv-page"><h1>{h1}</h1><p class="fv-lede">{lede}</p>'
+                f'<section class="fv-focus"><h2>{L(lang, "Key dates", "Βασικές ημερομηνίες")}</h2><table class="fv-cal">' + ''.join(f'<tr><td>{_dm(d_, lang, True)}</td><td>{t_}</td></tr>' for d_, t_ in keyd) + '</table>'
+                f'<h2>{L(lang, "Which one is for you?", "Ποιο σου ταιριάζει;")}</h2><ul>{pk}</ul>'
+                + '<p>' + L(lang, 'Ferries run less often in winter, so check the boat before you book the room. Programmes are usually published in January; times quoted from 2026 can change.',
+                            'Τον χειμώνα τα πλοία είναι πιο αραιά: δες πρώτα το δρομολόγιο και μετά κλείσε δωμάτιο. Τα προγράμματα βγαίνουν συνήθως τον Ιανουάριο· οι ώρες του 2026 μπορεί να αλλάξουν.') + '</p></section>'
+                f'<table class="fv-cal">{rows}</table><div class="fv-grid">{cards}</div>' + note(lang)
+                + f'<p style="margin-top:18px"><a class="fv-cta" href="{p}/festivals/">{L(lang, "← All island festivals", "← Όλες οι γιορτές των νησιών")}</a></p></main>')
+        html = (page_head(title, desc, en_path, el_path, lang)
+                .replace('</head>', CSS + breadcrumb_jsonld(lang, [(L(lang, 'Home', 'Αρχική'), p + '/'), (L(lang, 'Festivals', 'Γιορτές'), p + '/festivals/'), (L(lang, 'Carnival', 'Αποκριά'), p + '/festivals/carnival/')])
+                         + event_jsonld(fs, names, lang, heroes) + '</head>')
+                + header_nav(lang, en_path if is_el else el_path) + body + footer(lang, en_path, el_path))
+        write(f'{p}/festivals/carnival/', html)
+    return [(en_path, el_path)]
+
+
 # --------------------------------------------------------------------------- pages
 def build_hub(flat, names, heroes):
     pairs = [('/festivals/', '/el/festivals/')]
@@ -590,7 +691,7 @@ def build_hub(flat, names, heroes):
         if is_el:
             title = f'Πανηγύρια Νησιών {SEASON_YEAR}: {n} Γιορτές ανά Χωριό & Ημερομηνία'
             desc = (f'{n} πανηγύρια και γιορτές σε {len(per_island)} ελληνικά νησιά για το {SEASON_YEAR}, με χωριό, ημερομηνία και τι γίνεται. '
-                    'Ανά μήνα, ανά νησί, με προσθήκη στο ημερολόγιό σου.')
+                    'Ανά μήνα, ανά νησί, ανά χωριό.')
             h1 = f'Πανηγύρια & γιορτές στα νησιά, {SEASON_YEAR}'
             hero_t = 'Πού χορεύει το νησί απόψε'
             lede = (f'{n} πανηγύρια, λιτανείες και γιορτές κρασιού, ούζου, φαγητού και μουσικής σε {len(per_island)} νησιά — με το χωριό και την ημερομηνία, '
@@ -598,7 +699,7 @@ def build_hub(flat, names, heroes):
         else:
             title = f'Greek Island Festivals {SEASON_YEAR}: {n} Panigiria by Village & Date'
             desc = (f'{n} panigiria and festivals on {len(per_island)} Greek islands for {SEASON_YEAR} — village, date and what actually happens. '
-                    'By month, by island, with add-to-calendar.')
+                    'By month, by island, by village.')
             h1 = f'Greek island festivals &amp; panigiria, {SEASON_YEAR}'
             hero_t = 'Where the island dances tonight'
             lede = (f'{n} saint\'s-day panigiria, processions, and wine, ouzo, food and music festivals across {len(per_island)} islands — '
@@ -625,7 +726,7 @@ def build_hub(flat, names, heroes):
             dir_items.append(f'<a href="{p}/festivals/{k}/">{nm}<span>{cnt}</span></a>')
         directory = (f'<section class="fv-section" id="islands"><h2>{L(lang, "By island", "Ανά νησί")} <small>{len(per_island)}</small></h2>'
                      f'{island_groups(lang, per_island, names)}</section>')
-        ikaria = (f'<a class="fv-cta" href="{p}/festivals/ikaria-panigiria/">{L(lang, "The panigiria of Ikaria — the long read →", "Τα πανηγύρια της Ικαρίας — το μεγάλο άρθρο →")}</a>'
+        ikaria = (carnival_cta(lang) + f'<a class="fv-cta" href="{p}/festivals/ikaria-panigiria/">{L(lang, "The panigiria of Ikaria — the long read →", "Τα πανηγύρια της Ικαρίας — το μεγάλο άρθρο →")}</a>'
                   f'<a class="fv-cta" href="{p}/festivals/august/">{L(lang, "August: " + str(counts.get(8, 0)) + " feasts →", "Αύγουστος: " + str(counts.get(8, 0)) + " πανηγύρια →")}</a>')
         stats = (f'<div class="fv-stats"><span><b>{n}</b> {L(lang, "festivals", "γιορτές")}</span><span><b>{len(per_island)}</b> {L(lang, "islands", "νησιά")}</span>'
                  f'<span><b>{exact}</b> {L(lang, "with exact dates", "με ακριβή ημερομηνία")}</span><span><b>{sum(1 for f in flat if (f.get("type") or "") == "panigiri")}</b> {L(lang, "village panigiria", "πανηγύρια χωριών")}</span></div>')
@@ -702,6 +803,7 @@ def build_months(flat, names, heroes):
                 parts.append('</div>')
             ics = ''
             body = (f'<main class="fv-page"><h1>{h1}</h1><p class="fv-lede">{lede}</p>'
+                    + (carnival_cta(lang) if any(is_carnival(f) for f in mf) else '')
                     + month_strip(lang, counts, active=m) + ics + controls(lang, mf, names)
                     + ''.join(parts) + note(lang) + '</main>')
             html = (page_head(title, desc, en_path, el_path, lang)
@@ -751,16 +853,19 @@ def build_islands(flat, names, heroes):
                 title = (f'Πανηγύρια {gen} {SEASON_YEAR}: {n} {"γιορτή" if n == 1 else "γιορτές"} με ημερομηνίες & χωριά' if gen
                          else f'Πανηγύρια & γιορτές — {nm} {SEASON_YEAR}: {n} με ημερομηνίες & χωριά')
                 desc = (f'Όλα τα πανηγύρια και οι γιορτές {gen_with_article(k, nm) or ("στο νησί " + nm)} για το {SEASON_YEAR}: {n} καταχωρήσεις με ημερομηνία, '
-                        f'χωριό και τι γίνεται, {span}. Με προσθήκη στο ημερολόγιο.')
+                        f'χωριό και τι γίνεται, {span}.')
                 h1 = f'Πανηγύρια &amp; γιορτές: {esc(nm)} {SEASON_YEAR}'
                 lede = (f'{n} πανηγύρια και γιορτές, {span}' + (f', σε {len(villages)} χωριά' if len(villages) > 1 else '') +
                         f'. Το μεγάλο: {esc(big.get("name_el") or big["name"])} ({esc(big["when_el"])}). Οι ημερομηνίες είναι υπολογισμένες για το {SEASON_YEAR}.')
             else:
                 title = f'{nm} Festivals {SEASON_YEAR}: {n} {"Panigiri" if n == 1 else "Panigiria"} with Dates & Villages'
-                desc = f'Every panigiri and festival on {nm} in {SEASON_YEAR}: {n} entries with date, village and what happens, {span}. Add any of them to your calendar.'
+                desc = f'Every panigiri and festival on {nm} in {SEASON_YEAR}: {n} entries with date, village and what happens, {span}.'
                 h1 = f'{esc(nm)} festivals &amp; panigiria, {SEASON_YEAR}'
                 lede = (f'{n} feasts and festivals, {span}' + (f', across {len(villages)} villages' if len(villages) > 1 else '') +
                         f'. The big one: {esc(big["name"])} ({esc(big["when_en"])}). Dates are computed for {SEASON_YEAR}.')
+            fc = focus(k, lang)
+            if fc:
+                title, desc, h1 = fc['title'], fc['desc'], fc['h1']
             # calendar table (exact only), then full cards
             rows = ''.join(f'<tr><td>{esc(f["when_el"] if is_el else f["when_en"])}</td><td><a href="#{f["slug"]}">{esc((f.get("name_el") if is_el and f.get("name_el") else f["name"]))}</a>'
                            + _tbl_village(f, is_el) + '</td></tr>'
@@ -770,8 +875,10 @@ def build_islands(flat, names, heroes):
                     f'<a class="fv-cta" href="{p}/trip-cost/?i={k}%3A4&m=aug">{L(lang, "What would the trip cost? →", "Πόσο κοστίζει το ταξίδι; →")}</a>')
             if k == 'ikaria':
                 ctas += f'<a class="fv-cta" href="{p}/festivals/ikaria-panigiria/">{L(lang, "How an Ikarian panigiri works →", "Πώς λειτουργεί ένα ικαριώτικο πανηγύρι →")}</a>'
+            if any(is_carnival(f) for f in fs):
+                ctas += carnival_cta(lang)
             cards = ''.join(card(f, names, lang, show_island=False, heading='h2') for f in sorted(fs, key=lambda f: f['sort']))
-            body = (f'<main class="fv-page"><h1>{h1}</h1><p class="fv-lede">{lede}</p>{ctas}{table}'
+            body = (f'<main class="fv-page"><h1>{h1}</h1>{fc["html"] if fc else ""}<p class="fv-lede">{lede}</p>{ctas}{table}'
                     + soon_block(lang) + controls(lang, fs, names, with_island=False)
                     + f'<div class="fv-grid">{cards}</div>' + nearby_block(k, lang, per, names, HOPS) + note(lang)
                     + f'<p style="margin-top:18px"><a class="fv-cta" href="{p}/festivals/">{L(lang, "← All island festivals", "← Όλες οι γιορτές των νησιών")}</a></p></main>')
@@ -883,6 +990,7 @@ def main():
     flat, names, heroes = load()
     pairs = build_hub(flat, names, heroes)
     pairs += build_months(flat, names, heroes)
+    pairs += build_carnival(flat, names, heroes)
     ip, counts = build_islands(flat, names, heroes)
     pairs += ip
     n_ics = 0   # .ics export dropped (Sep 2026): nobody used it and it added 3 MB to every deploy
