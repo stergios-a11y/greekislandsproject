@@ -589,7 +589,7 @@ const UI_TEXT = {
   'quiz.move.plural': { en: 'just moved up.', el: 'μόλις ανέβηκαν.' },
   'quiz.move.none': { en: 'No change — the top five hold their places.', el: 'Καμία αλλαγή — η πεντάδα κρατάει τις θέσεις της.' },
   'quiz.why.scene': { en: 'a real scene', el: 'Έντονη κοσμική ζωή' },
-  'quiz.why.fits': { en: 'fits your {n} days', el: 'Χωράει στις {n} μέρες σου' },
+  'quiz.why.fits': { en: '{n} days are enough', el: 'Φτάνουν {n} μέρες' },
   'home.compare_cta': { en: '⇄  Compare two islands', el: '⇄  Σύγκρινε δύο νησιά' },
   'home.map_jump': { en: 'See all 88 islands, rated', el: 'Δες και τα 88 νησιά με βαθμολογία' },
   'a11y.switch_language': { en: 'Switch language', el: 'Αλλαγή γλώσσας' },

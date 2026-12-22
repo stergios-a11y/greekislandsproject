@@ -3,7 +3,7 @@
 const VERSION = 'v4.0';
 // Map credits without Leaflet's own "Leaflet" prefix (its licence doesn't need it on the map).
 if (typeof L !== 'undefined' && L.Control && L.Control.Attribution) L.Control.Attribution.mergeOptions({ prefix: false });
-const BUILD_DATE = '2026-12-11';   // Updated by tools/prerender.py on each deploy
+const BUILD_DATE = '2026-12-22';   // Updated by tools/prerender.py on each deploy
 
 // Booking.com affiliate config.
 // Replace BOOKING_AID with your real AID once your booking.com affiliate account
@@ -6970,15 +6970,16 @@ function quizChain(scored, nights, S) {
   return { trip, legs, islands: best.map(k => scored.find(s => s.key === k)) };
 }
 /* Practical facts for the single-island card: how far, airport, car, days. */
-function qzFacts(k) {
+function qzFacts(k, skipCar, skipFerry, skipDays) {
   const i = ISLANDS_DATA[k], out = [];
   const m = (typeof ferryMinutesFromMainland === 'function') ? ferryMinutesFromMainland()[k] : undefined;
   if (QZ_LANDMASS[k] === 'evia' || k === 'lefkada') out.push('🚗 ' + qzL('reached by road', 'οδικώς από την ηπειρωτική'));
-  else if (m !== undefined) out.push('⛴ ' + qzDur(m) + qzL(' from the mainland', ' από την ηπειρωτική'));
+  else if (m !== undefined && !skipFerry) out.push('⛴ ' + qzDur(m) + qzL(' from the mainland', ' από την ηπειρωτική'));
   if (i.has_airport) out.push('✈ ' + qzL('airport', 'αεροδρόμιο'));
-  if ((i.car_need || 0) >= 4) out.push('🚗 ' + qzL('a car helps a lot', 'το αυτοκίνητο βοηθά πολύ'));
+  if (skipCar) { /* covered by Why it fits / Main compromise */ }
+  else if ((i.car_need || 0) >= 4) out.push('🚗 ' + qzL('a car helps a lot', 'το αυτοκίνητο βοηθά πολύ'));
   else if ((i.car_need || 0) <= 2) out.push('🚶 ' + qzL('fine without a car', 'άνετα χωρίς αυτοκίνητο'));
-  if (i.days) out.push('🗓 ' + qzL('best with ', 'ιδανικά ') + i.days + qzL(' days', ' μέρες'));
+  if (i.days && !skipDays) out.push('🗓 ' + qzL('best with ', 'ιδανικά ') + i.days + qzL(' days', ' μέρες'));
   return out.map(x => `<span>${x}</span>`).join('');
 }
 const qzDur = m => { const h = Math.floor(m / 60), mm = Math.round(m % 60); return h ? h + 'h' + (mm ? ' ' + mm + 'm' : '') : mm + 'm'; };
@@ -7115,6 +7116,78 @@ function computeQuizResults() {
   // ---- results v2 (Nov 2026): best single island + best island-hop, both costed ----
   const S = quizSettings(A);
   const all = ctx.scored, topI = scored[0];
+  // ---- trade-offs (Dec 2026): every answer checked against the island's data.
+  // ok = "Why it fits" lines; bad = mismatches, worst first. Each bad carries a
+  // test, so the card can name the best-ranked island that passes it.
+  const QZ_SEASON = [['spring', 'την άνοιξη'], ['high summer', 'το κατακαλόκαιρο'], ['early autumn', 'αρχές φθινοπώρου'], ['the off season', 'εκτός σεζόν']];
+  const QZ_PRIO = { beach: ['Beaches', 'Οι παραλίες'], hist: ['History', 'Η ιστορία'], night: ['Nightlife', 'Η νυχτερινή ζωή'], nature: ['Peace and nature', 'Η ηρεμία'] };
+  const fmMap = (typeof ferryMinutesFromMainland === 'function') ? ferryMinutesFromMainland() : {};
+  const qzChecks = (isl) => {
+    const k = isl.key, D = ISLANDS_DATA[k] || {}, ok = [], bad = [];
+    const road = QUIZ_ROAD_LINKED.has(k), m = fmMap[k];
+    if (A.priority !== undefined && isl[priority] !== undefined) {
+      const v = isl[priority], P = QZ_PRIO[priority] || ['It', 'Αυτό'];
+      if (v >= 4.5) ok.push(`${leadPhrase(0)} (${fmt(v)})`);
+      else if (v >= 3.8) ok.push(`${leadPhrase(1)} (${fmt(v)})`);
+      else if (v < 3.5) bad.push({ sev: 2, txt: qzL(`${P[0]} are not its strength (${fmt(v)})`, `${P[1]} δεν είναι το δυνατό του σημείο (${fmt(v)})`),
+        sub: qzL('It made the list on the other answers.', 'Μπήκε στη λίστα χάρη στις άλλες απαντήσεις.'), short: qzL(`${P[0].toLowerCase()} ${fmt(v)}`, `${P[1].replace(/^(Οι|Η) /, '').toLowerCase()} ${fmt(v)}`),
+        need: qzL(`Want the best for ${P[0].toLowerCase()}?`, `Θες το καλύτερο σε αυτό;`), test: s => (s[priority] || 0) >= 4.3 });
+    }
+    if (A.car === 1) {
+      const cn = D.car_need || 0;
+      if (cn <= 2) ok.push(qzL('No car needed', 'Άνετα χωρίς αυτοκίνητο'));
+      else if (cn >= 4) bad.push({ sev: 3, txt: qzL('a car helps a lot here', 'εδώ το αυτοκίνητο βοηθά πολύ'),
+        sub: qzL('Buses cover the main town and a few beaches. We priced a central room so you can walk more.', 'Το λεωφορείο καλύπτει την πόλη και λίγες παραλίες. Υπολογίσαμε δωμάτιο στο κέντρο για να περπατάς περισσότερο.'),
+        short: qzL('car helps a lot', 'θέλει αυτοκίνητο'), need: qzL('Must be car-free?', 'Χωρίς αυτοκίνητο οπωσδήποτε;'), test: s => (ISLANDS_DATA[s.key].car_need || 0) <= 2 });
+      else bad.push({ sev: 1, txt: qzL('a car helps for the far beaches', 'για τις μακρινές παραλίες βοηθά το αυτοκίνητο'),
+        sub: qzL('The town and the nearer beaches work on foot or by bus.', 'Η πόλη και οι κοντινές παραλίες βγαίνουν με τα πόδια ή με λεωφορείο.'),
+        short: qzL('car helps for far beaches', 'αυτοκίνητο για μακρινές παραλίες'), need: qzL('Must be car-free?', 'Χωρίς αυτοκίνητο οπωσδήποτε;'), test: s => (ISLANDS_DATA[s.key].car_need || 0) <= 2 });
+    }
+    if (transportPref === 0 && road) ok.push(t('quiz.why.transport.car'));
+    else if (transportPref === 3 && D.has_airport) ok.push(qzL('Has an airport', 'Έχει αεροδρόμιο'));
+    else if ((transportPref === 1 || transportPref === 2) && !road && m !== undefined) {
+      if (m <= 180) ok.push(qzL(`Only ${qzDur(m)} from the mainland`, `Μόνο ${qzDur(m)} από την ηπειρωτική`));
+      else if (m > 300) bad.push({ sev: 2, txt: qzL(`the trip there, about ${qzDur(m)} by ferry`, `η διαδρομή, περίπου ${qzDur(m)} με το πλοίο`),
+        sub: D.has_airport ? qzL('Or fly in: it has an airport.', 'Ή πέτα: έχει αεροδρόμιο.') : qzL('That is most of a day each way.', 'Σχεδόν μία μέρα για να πας και μία για να γυρίσεις.'),
+        short: qzL(`${qzDur(m)} ferry`, `${qzDur(m)} πλοίο`), need: qzL('Shorter trip there?', 'Πιο σύντομη διαδρομή;'),
+        test: s => QUIZ_ROAD_LINKED.has(s.key) || (fmMap[s.key] !== undefined && fmMap[s.key] <= 300) });
+    }
+    const nts = S.nights, dd = D.days || isl.days;
+    if (nts && dd) {
+      if (dd <= nts) ok.push(t('quiz.why.fits').replace('{n}', dd));
+      else if (dd >= nts + 2) bad.push({ sev: 1, txt: qzL(`it deserves ${dd} days; you have ${nts} nights`, `θέλει ${dd} μέρες· έχεις ${nts} νύχτες`),
+        sub: qzL('Pick one area and skip the far side.', 'Διάλεξε μία περιοχή και άφησε την άλλη άκρη.'), short: qzL(`best with ${dd} days`, `ιδανικά ${dd} μέρες`),
+        need: qzL(`Fits ${nts} nights?`, `Για ${nts} νύχτες;`), test: s => (ISLANDS_DATA[s.key].days || 9) <= nts + 1 });
+    }
+    if (seasonIdx !== undefined && WTV_TAGS[k]) {
+      const ms = seasonMonths[seasonIdx] || [], tg = ms.map(mi => WTV_TAGS[k][mi]), sn = qzL(...QZ_SEASON[seasonIdx]);
+      const seasonOk = kk => { const g = (WTV_TAGS[kk] || []); const v = ms.map(mi => g[mi] || 0); return v.length && v.reduce((a, b) => a + b, 0) / v.length >= 2; };
+      if (tg.length && tg.every(x => x === 3)) ok.push(qzL(`Ideal in ${sn}`, `Ιδανικό ${sn}`));
+      else if (tg.filter(x => x === 0).length > tg.length / 2) bad.push({ sev: 3, txt: qzL(`mostly closed in ${sn}`, `${sn} είναι κυρίως κλειστό`),
+        sub: qzL('Many rooms and tavernas shut, and boats run less often.', 'Πολλά δωμάτια και ταβέρνες κλείνουν, και τα πλοία αραιώνουν.'), short: qzL('mostly closed then', 'κλειστό τότε'),
+        need: qzL(`Better in ${sn}?`, `Καλύτερο ${sn};`), test: s => seasonOk(s.key) });
+      else if (tg.length && tg.every(x => x <= 1)) bad.push({ sev: 2, txt: qzL(`${sn} is past its best here`, `${sn} δεν είναι η καλύτερη εποχή του`),
+        sub: qzL('Open, but quieter and cooler than its peak.', 'Ανοιχτό, αλλά πιο ήσυχο και δροσερό από την καλή του εποχή.'), short: qzL('off-peak then', 'όχι η εποχή του'),
+        need: qzL(`Better in ${sn}?`, `Καλύτερο ${sn};`), test: s => seasonOk(s.key) });
+    }
+    if (scenePref >= 2 && isl.night >= 4.5) bad.push({ sev: 1, txt: qzL('busy, lively evenings in season', 'πολύς κόσμος και ζωντανά βράδια τη σεζόν'),
+      sub: qzL('Stay outside the main town for quiet nights.', 'Μείνε έξω από την πόλη για ήσυχες νύχτες.'), short: qzL('busy in season', 'πολύς κόσμος'),
+      need: qzL('Want it quieter?', 'Θες πιο ήσυχο;'), test: s => s.night < 4 });
+    else if (scenePref >= 2 && isl.pop < 5000) ok.push(t('quiz.why.lowcrowds'));
+    if (scenePref === 0 && isl.night <= 2.5) bad.push({ sev: 2, txt: qzL('quiet evenings, little nightlife', 'ήσυχα βράδια, λίγη νυχτερινή ζωή'),
+      sub: qzL('Tavernas, not bars.', 'Ταβέρνες, όχι μπαρ.'), short: qzL('quiet evenings', 'ήσυχα βράδια'),
+      need: qzL('Want a real scene?', 'Θες έντονη ζωή;'), test: s => s.night >= 4 });
+    else if (scenePref === 0 && isl.night >= 4.5 && priority !== 'night') ok.push(t('quiz.why.scene'));
+    if (A.budget === 0 && isl.afford <= 2) bad.push({ sev: 2, txt: qzL('pricey for a tight budget', 'ακριβό για μικρό budget'),
+      sub: qzL('Rooms here cost well above the Greek average.', 'Τα δωμάτια εδώ είναι αρκετά πάνω από τον μέσο όρο.'), short: qzL('pricey', 'ακριβό'),
+      need: qzL('Need it cheaper?', 'Θες πιο οικονομικό;'), test: s => s.afford >= 3.5 });
+    else if (budgetMod > 0 && isl.afford >= 4 && priority !== 'afford') ok.push(t('quiz.why.affordable'));
+    bad.sort((a, b) => b.sev - a.sev);
+    return { ok, bad };
+  };
+  const qzAlt = (k, b) => ctx.scored.find(s => s.key !== k && b.test(s) && !qzChecks(s).bad.some(x => x.sev >= b.sev));
+  const qzTotal = k => quizTripTotal([{ k, n: S.nights || ISLANDS_DATA[k].days || 3 }], S);
+
   const base = CURRENT_LANG === 'el' ? '/el' : '';
   const photo = (k, cls) => { const h = HERO_PHOTOS[k] || {}; return h.url ? `<img class="${cls}" src="${heroSrc(h.url)}" alt="" loading="lazy">` : ''; };
   const grp = k => (typeof groupName === 'function' && ISLANDS_DATA[k]) ? groupName(ISLANDS_DATA[k].island_group) : '';
@@ -7125,11 +7198,20 @@ function computeQuizResults() {
     return `<div class="qz-cost"><div>${tot ? `<b>≈ ${qzEur(tot)}</b>` : ''}<small>${sub}</small></div>`
       + `<a class="qz-btn" href="${quizCostUrl(trip, S)}" data-src="${trip.length > 1 ? 'quiz_hop' : 'quiz_single'}">🧮 ${qzL('Cost this trip', 'Κόστισε το ταξίδι')}</a></div>`;
   };
+  const topFit = () => {
+    const c = qzChecks(topI), b = c.bad[0];
+    const fit = c.ok.length ? `<div class="qz-lbl qz-lbl-ok">${qzL('Why it fits', 'Γιατί ταιριάζει')}</div><ul class="qz-fit">${c.ok.slice(0, 3).map(x => `<li>${x}</li>`).join('')}</ul>`
+      : `<p class="qz-why">${whyText(topI)}</p>`;
+    if (!b) return fit;
+    const alt = qzAlt(topI.key, b);
+    return fit + `<div class="qz-comp"><b>⚠ ${qzL('Main compromise: ', 'Το βασικό μειονέκτημα: ')}${b.txt}</b>${b.sub}</div>`
+      + (alt ? `<a class="qz-must" href="${base}/island/${alt.key}/" data-key="${alt.key}"><span>${b.need}</span><b>${qzL('Best fit: ', 'Καλύτερη επιλογή: ')}${islandName(alt.key)} →</b></a>` : '');
+  };
   const singleTrip = [{ k: topI.key, n: S.nights || ISLANDS_DATA[topI.key].days || 3 }];
   const chain = quizChain(all, S.nights, S);
   let cards = `<div class="qz-pick">
       <a class="qz-img" href="${base}/island/${topI.key}/" data-key="${topI.key}">${photo(topI.key, 'qz-ph')}<span class="qz-badge">🏆 ${qzL('Best single island', 'Το καλύτερο ένα νησί')}</span><h3>${islandName(topI.key)}<small>${grp(topI.key)}</small></h3></a>
-      <div class="qz-in"><p class="qz-why">${whyText(topI)}</p><div class="qz-facts">${qzFacts(topI.key)}</div>${costBox(singleTrip)}</div></div>`;
+      <div class="qz-in">${topFit()}<div class="qz-facts">${qzFacts(topI.key, A.car !== undefined, A.transport === 1 || A.transport === 2, A.duration !== undefined)}</div>${costBox(singleTrip)}</div></div>`;
   if (chain) {
     const single = quizTripTotal(singleTrip, S), hopTot = quizTripTotal(chain.trip, S);
     const diff = (single && hopTot) ? hopTot - single : null;
@@ -7146,26 +7228,43 @@ function computeQuizResults() {
       <div class="qz-img qz-img2">${chain.trip.slice(0, 2).map(t => `<span>${photo(t.k, 'qz-ph')}</span>`).join('')}<span class="qz-badge hop">⛴ ${qzL('Best island-hop', 'Το καλύτερο island hopping')}</span><h3>${names.join(' + ')}<small>${chain.legs.every(l => l.road) ? qzL('one island, two bases, by road', 'ένα νησί, δύο βάσεις, οδικώς') : qzL('direct boats between them', 'απευθείας πλοία μεταξύ τους')}</small></h3></div>
       <div class="qz-in"><div class="qz-chain">${stops}</div><ul class="qz-whys">${whys}</ul>${costBox(chain.trip, diffTxt)}</div></div>`;
   }
-  const runners = scored.slice(1).map((isl, idx) => {
-    const d = quizDayCost(isl.key, S);
+  const runRow = (isl, idx) => {
+    const d = qzTotal(isl.key), c = qzChecks(isl), b = c.bad[0];
+    const tag = b && b.sev >= 1 ? `<span class="qz-tg am">⚠ ${b.short}</span>` : (() => { const w = whyText(isl), g = c.ok.find(x => !w.includes(x)); return g ? `<span class="qz-tg ok">✓ ${g}</span>` : ''; })();
     return `<div class="qz-rr" data-key="${isl.key}"><span class="qz-rn">${idx + 2}</span>`
       + `<a class="qz-rth" href="${base}/island/${isl.key}/" data-key="${isl.key}">${photo(isl.key, '') || '<i></i>'}</a>`
-      + `<a class="qz-rt" href="${base}/island/${isl.key}/" data-key="${isl.key}"><b>${islandName(isl.key)}</b><small>${whyText(isl)}</small></a>`
-      + `<span class="qz-rd">${d ? `≈ ${qzEur(d)}<small>${qzL('a day ', 'τη μέρα ')}${qzFor(S.pax)}</small>` : ''}</span>`
+      + `<a class="qz-rt" href="${base}/island/${isl.key}/" data-key="${isl.key}"><b>${islandName(isl.key)}</b><small>${whyText(isl)}</small>${tag}</a>`
+      + `<span class="qz-rd">${d ? `≈ ${qzEur(d)}<small>${qzL('trip total', 'σύνολο ταξιδιού')}</small>` : ''}</span>`
       + `<a class="qz-rc" href="${base}/#compare/${topI.key}-vs-${isl.key}" data-pair="${topI.key},${isl.key}" title="${islandName(isl.key)} vs ${islandName(topI.key)}">${qzL('Compare', 'Σύγκρινε')} →</a></div>`;
-  }).join('');
+  };
+  const runPool = carFree => all.filter(s => s.key !== topI.key && (!carFree || (ISLANDS_DATA[s.key].car_need || 0) <= 2)).slice(0, 4);
+  const runners = runPool(false).map(runRow).join('');
+  const carTog = A.car === 1 ? `<button type="button" class="qz-tog" aria-pressed="false">☐ ${qzL('Only islands without a car', 'Μόνο νησιά χωρίς αυτοκίνητο')}</button>` : '';
+  const runBox = `<div class="qz-runners"><div class="qz-rh"><span>${qzL('Also a good match', 'Ταιριάζουν επίσης')}</span>${carTog}</div><div class="qz-rlist">${runners}</div><div class="qz-rnote">${qzL('All prices are trip totals', 'Όλες οι τιμές είναι για όλο το ταξίδι')}: ${qzFor(S.pax)} · ${qzNts(S.nights || 3)}</div></div>`;
   results.innerHTML = `<div class="qz-rhead"><div><div class="quiz-results-title">${t('match.results.title')}</div><div class="qz-chips qz-chips-res">${quizChips(A, false)}</div></div><button class="quiz-retake-btn">↻ ${t('match.retake')}</button></div>
-    <div class="qz-grid${chain ? '' : ' qz-one'}">${cards}</div>
-    <div class="qz-runners"><div class="qz-rh">${qzL('Also a good match', 'Ταιριάζουν επίσης')}</div>${runners}</div>
+    <div class="qz-grid${chain ? '' : ' qz-one'}">${cards}${chain ? '' : runBox}</div>
+    ${chain ? runBox : ''}
     <div class="qz-foot"><button type="button" class="qz-save">⭐ ${qzL('Save all to my shortlist', 'Αποθήκευσέ τα όλα στη λίστα μου')}</button><span>${qzL('Estimates use our typical room, food and fare prices for your month; Trip cost lets you change everything.', 'Οι εκτιμήσεις βασίζονται σε τυπικές τιμές δωματίων, φαγητού και εισιτηρίων για τον μήνα σου· στο Κόστος ταξιδιού αλλάζεις τα πάντα.')}</span></div>`;
-  results.querySelectorAll('[data-key]').forEach(a => { if (a.tagName !== 'A') return; a.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-    e.preventDefault(); navigateTo('island', a.dataset.key);
-  }); });
-  results.querySelectorAll('.qz-rc').forEach(a => a.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-    e.preventDefault(); navigateTo('compare', { pair: a.dataset.pair.split(',') });
-  }));
+  const bindLinks = root => {
+    root.querySelectorAll('[data-key]').forEach(a => { if (a.tagName !== 'A') return; a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault(); navigateTo('island', a.dataset.key);
+    }); });
+    root.querySelectorAll('.qz-rc').forEach(a => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault(); navigateTo('compare', { pair: a.dataset.pair.split(',') });
+    }));
+  };
+  bindLinks(results);
+  const tog = results.querySelector('.qz-tog');
+  if (tog) tog.addEventListener('click', () => {
+    const on = tog.getAttribute('aria-pressed') !== 'true';
+    tog.setAttribute('aria-pressed', on ? 'true' : 'false');
+    tog.textContent = (on ? '☑ ' : '☐ ') + qzL('Only islands without a car', 'Μόνο νησιά χωρίς αυτοκίνητο');
+    const list = results.querySelector('.qz-rlist'); list.innerHTML = runPool(on).map(runRow).join('');
+    bindLinks(list);
+    try { track('quiz_carfree_toggle', { on: on ? 1 : 0 }); } catch (_) {}
+  });
   results.querySelectorAll('.qz-btn').forEach(a => a.addEventListener('click', () => { try { track('plan_trip', { src: a.dataset.src, n: (a.href.match(/i=([^&]*)/) || ['', ''])[1].split(',').length }); } catch (_) {} }));
   results.querySelector('.qz-save').addEventListener('click', (e) => {
     const sl = getShortlist(); scored.forEach(i => { if (!sl.includes(i.key)) sl.push(i.key); }); saveShortlist(sl);

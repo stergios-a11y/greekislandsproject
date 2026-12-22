@@ -8238,3 +8238,41 @@ button, input, select, textarea { font-family: inherit; }
 
 .cw-short { display: none; }
 @media (max-width: 600px) { .cw-full { display: none; } .cw-short { display: inline; } }
+
+/* ============================================================
+   QUIZ TRADE-OFFS (Dec 2026): Why it fits / Main compromise / best alternative
+============================================================ */
+.qz-lbl { font: 900 11px var(--font-ui); letter-spacing: .07em; text-transform: uppercase; margin-bottom: -6px; }
+.qz-lbl-ok { color: #2E7D55; }
+.qz-fit { margin: 0; padding: 0; list-style: none; font-size: 14px; color: #3A4654; }
+.qz-fit li { position: relative; padding-left: 22px; margin: 3px 0; }
+.qz-fit li::before { content: "✓"; position: absolute; left: 2px; color: #2E9E6A; font-weight: 900; }
+.qz-comp { background: #FFF4E0; border-radius: 11px; padding: 10px 12px; font-size: 13.5px; color: #4A3A1E; margin-bottom: -6px; }
+.qz-comp b { display: block; font: 900 13.5px var(--font-ui); color: #9A5B00; margin-bottom: 2px; }
+.qz-comp b::first-letter { text-transform: uppercase; }
+.qz-must { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1.5px dashed #F0C27A; border-radius: 11px; padding: 8px 12px; font-size: 13px; color: #4A3A1E; text-decoration: none; }
+.qz-must b { font: 800 13px var(--font-ui); color: var(--primary-dark, #076880); white-space: nowrap; }
+.qz-must:hover { border-color: #D99A2B; }
+.qz-tg { display: inline-block; margin-top: 3px; font: 800 11px var(--font-ui); border-radius: 6px; padding: 1px 7px; }
+.qz-tg.ok { background: #EAF6EF; color: #2E7D55; }
+.qz-tg.am { background: #FFF4E0; color: #9A5B00; }
+.qz-rh { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.qz-tog { font: 800 12px var(--font-ui); color: var(--primary-dark, #076880); background: #E8F7FB; border: 1.5px solid #C8EEF5; border-radius: 999px; padding: 4px 11px; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.qz-tog[aria-pressed="true"] { background: var(--primary, #0B8FAC); border-color: var(--primary, #0B8FAC); color: #fff; }
+.qz-rnote { font-size: 11.5px; color: #637080; padding: 8px 0 6px; border-top: 1px solid #F1ECE5; }
+@media (min-width: 841px) {
+  .qz-grid.qz-one { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .qz-grid .qz-runners { margin-top: 0; }
+  .qz-grid .qz-rr { grid-template-columns: 22px 58px minmax(0, 1fr) 104px; }
+  .qz-grid .qz-rc { grid-column: 3 / -1; text-align: left; margin-top: -6px; }
+}
+html.dark .qz-fit { color: #C4CDD6; }
+html.dark .qz-lbl-ok, html.dark .qz-tg.ok { color: #6FD39C; }
+html.dark .qz-tg.ok { background: #183327; }
+html.dark .qz-comp { background: #3A2E17; color: #E9DCC4; }
+html.dark .qz-comp b, html.dark .qz-tg.am { color: #F5B651; }
+html.dark .qz-tg.am { background: #3A2E17; }
+html.dark .qz-must { color: #E9DCC4; border-color: #7A5A22; }
+html.dark .qz-must b, html.dark .qz-tog { color: #60D8F0; }
+html.dark .qz-tog { background: #0A2A35; border-color: #154453; }
+html.dark .qz-rnote { border-color: #2E3644; color: #93A1B0; }
