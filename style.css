@@ -8453,3 +8453,22 @@ html.dark .iov-skip { background: #3A2E17; color: #E9DCC4; }
 html.dark .iov-skip b { color: #F5B651; }
 html.dark.ov-new .detail-actionbar .ferry-btn, html.dark.ov-new .detail-actionbar .car-btn { background: #1F2530; border-color: #2E5A68; color: #60D8F0 !important; }
 @media print { .iov-pics, .ov-menu { display: none !important; } }
+
+/* ── Phone polish on island pages (Dec 2026) ── */
+.isl-hero-nrow { align-items: center; }
+.isl-hero-score { margin-bottom: 0; }
+html.dark .isl-hero-score { background: #076880; }   /* sits on a photo: same badge in both modes */
+/* Dark mode turns the two best-month colours pale, so their labels need dark ink. */
+html.dark .wtv-cell.wtv-perfect, html.dark .wtv-cell.wtv-great { color: #0A2A35; }
+@media (max-width: 760px) {
+  /* The section tabs were shifted 14px left and stopped 14px short on the right. */
+  .secnav { margin-left: 0; margin-right: 0; border-radius: 10px; }
+  .secnav-track { padding: 4px; }
+  .secnav-chip { min-height: 40px; display: inline-flex; align-items: center; box-sizing: border-box; }
+  .itin-day-btn { min-height: 36px; }
+  /* Small text buttons keep their look; only the area that answers a tap grows. */
+  .mc-more, .bp-more, .bc-more, .itin-open-all, .itin-gt-toggle, .how-we-score-link { position: relative; }
+  .mc-more::after, .bp-more::after, .bc-more::after, .itin-open-all::after, .itin-gt-toggle::after,
+  .how-we-score-link::after { content: ''; position: absolute; inset: -12px -10px; }
+  .bc-photo .photo-credit-badge:not(.open) { width: 38px; height: 38px; right: -4px; bottom: -4px; border: 10px solid transparent; background-clip: padding-box; }
+}
