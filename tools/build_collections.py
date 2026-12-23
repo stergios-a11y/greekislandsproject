@@ -28,7 +28,7 @@ from build_festival_extras import (  # noqa: E402
     ROOT, SITE_URL, esc, page_head, header_nav, FOOTER, patch_sitemap,
 )
 
-YEAR = date.today().year
+YEAR = _market.travel_year()  # titles only: next summer from October
 
 CSS = '''<style>
 .cx-page{max-width:1000px;margin:0 auto;padding:26px 22px 40px}

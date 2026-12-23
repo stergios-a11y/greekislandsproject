@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_festival_extras import ROOT, SITE_URL, esc, page_head, header_nav, FOOTER, patch_sitemap  # noqa: E402
 
 YEAR = date.today().year
+TITLE_YEAR = _market.travel_year()  # page title: next summer from October
 
 # By-vibe picks — consistent with the site's own scores.
 VIBES = [
@@ -65,7 +66,7 @@ def build(lang, names):
     if is_el:
         # Brand suffix dropped and the payload tightened: 92 chars meant Google
         # truncated the part that sells the click.
-        title = f'Ποιο ελληνικό νησί σού ταιριάζει; Quiz 60 δευτ. ({YEAR})'
+        title = f'Ποιο ελληνικό νησί σού ταιριάζει; Quiz 60 δευτ. ({TITLE_YEAR})'
         desc = 'Οκτώ γρήγορες ερωτήσεις — παραλίες, κόστος, πόσο χρόνο έχεις — και παίρνεις τα νησιά που σού ταιριάζουν, με βαθμολογίες.'
         h1 = 'Ποιο ελληνικό νησί σού ταιριάζει;'
         intro = ('Αυτό το site βαθμολογεί 88 νησιά, και οι περισσότεροι οδηγοί σού λένε «όλα υπέροχα». Εδώ κάθε νησί έχει ειλικρινή βαθμολογία σε παραλίες, πολιτισμό, νυχτερινή ζωή, πρόσβαση και τιμές — '
@@ -79,7 +80,7 @@ def build(lang, names):
                '<p>Οι βαθμολογίες δεν βγαίνουν από αλγόριθμο ούτε από το TripAdvisor — είναι η κρίση ενός ανθρώπου που έχει πάει στα περισσότερα, εξηγημένη δημόσια στη σελίδα <a href="/el/#mission" style="color:#076880">Σχετικά</a>. '
                f'Και όταν διαλέξεις, το <a href="/el/trip-cost/" style="color:#076880">Κόστος</a> σού δείχνει τι θα κοστίσει το ταξίδι — ενημερωμένο για το {YEAR}.</p>')
     else:
-        title = f'Which Greek Island Should You Visit? 60-Second Quiz ({YEAR})'
+        title = f'Which Greek Island Should You Visit? 60-Second Quiz ({TITLE_YEAR})'
         desc = 'Eight quick questions — beaches, budget, how long you have — and you get the islands that actually fit, scored and ranked.'
         h1 = 'Which Greek island should you visit?'
         intro = ('This site scores 88 islands, and most guides call all of them wonderful. Here, every island carries an honest score across beaches, culture, nightlife, access and price — '

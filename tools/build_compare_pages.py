@@ -69,7 +69,8 @@ _mv = re.search(r'market-data\.js\?v=([0-9a-z]+)', (ROOT / 'index.html').read_te
 MARKET_V = _mv.group(1) if _mv else '0'
 
 from datetime import date as _date
-YEAR = _date.today().year
+YEAR = _date.today().year              # copyright
+TITLE_YEAR = _market.travel_year()     # page titles: next summer from October
 TITLE_OVERRIDES = {('chania', 'rethymno'): ('Chania vs Rethymno {y}: Chania Wins on Beaches — Honest Pick', 'Χανιά ή Ρέθυμνο {y}: Τα Χανιά Κερδίζουν στις Παραλίες'), ('corfu', 'zakynthos'): ('Corfu vs Zakynthos {y}: Old Town or Better Beaches?', 'Κέρκυρα ή Ζάκυνθος {y}: Παλιά Πόλη ή Καλύτερες Παραλίες;'), ('mykonos', 'paros'): ('Mykonos vs Paros {y}: Same Nightlife, Half the Price', 'Μύκονος ή Πάρος {y}: Ίδια Νυχτερινή Ζωή, Μισή Τιμή'), ('kos', 'rhodes'): ('Kos vs Rhodes {y}: Rhodes for History, Kos for Easy', 'Κως ή Ρόδος {y}: Ρόδος για Ιστορία, Κως για Ευκολία'), ('corfu', 'rhodes'): ('Corfu vs Rhodes {y}: Two Old Towns, One Clear Winner', 'Κέρκυρα ή Ρόδος {y}: Δύο Παλιές Πόλεις, Ένας Νικητής'), ('kefalonia', 'zakynthos'): ('Kefalonia vs Zakynthos {y}: Quiet Coves or Party Coast?', 'Κεφαλονιά ή Ζάκυνθος {y}: Ήσυχοι Όρμοι ή Πάρτι;'), ('naxos', 'paros'): ('Naxos vs Paros {y}: Which Cyclade Actually Suits You?', 'Νάξος ή Πάρος {y}: Ποια Κυκλάδα σού Ταιριάζει Πραγματικά;'), ('ios', 'santorini'): ('Ios vs Santorini {y}: Caldera Views or Cheaper Nights?', 'Ίος ή Σαντορίνη {y}: Καλντέρα ή Φθηνότερες Νύχτες;'), ('milos', 'naxos'): ('Milos vs Naxos {y}: Strange Coastline or All-Rounder?', 'Μήλος ή Νάξος {y}: Παράξενη Ακτή ή Ολοκληρωμένο Νησί;')}
 DESC_OVERRIDES = {('chania', 'rethymno'): ("Chania scores 4.8 to Rethymno's 3.8 — better beaches, better old town, more to do. But Rethymno is cheaper and quieter. Which one fits your trip, honestly.", 'Τα Χανιά βαθμολογούνται 4.8 έναντι 3.8 του Ρεθύμνου — καλύτερες παραλίες, καλύτερη παλιά πόλη. Το Ρέθυμνο όμως είναι φθηνότερο και πιο ήσυχο. Ειλικρινής σύγκριση.'), ('corfu', 'zakynthos'): ('Zakynthos has the better beaches (4.8 vs 3.9); Corfu has the far better old town (4.8 vs 2.5). Scored side by side on beaches, nightlife, access and price.', 'Η Ζάκυνθος έχει καλύτερες παραλίες (4.8 έναντι 3.9)· η Κέρκυρα πολύ καλύτερη παλιά πόλη (4.8 έναντι 2.5). Αναλυτική σύγκριση με βαθμολογίες.'), ('mykonos', 'paros'): ("Both score 5.0 for nightlife and Paros beats Mykonos on beaches — at a fraction of the cost. When Mykonos is still worth it, and when it isn't.", 'Και τα δύο 5.0 στη νυχτερινή ζωή, και η Πάρος κερδίζει στις παραλίες — με πολύ μικρότερο κόστος. Πότε αξίζει η Μύκονος και πότε όχι.'), ('kos', 'rhodes'): ('Rhodes wins overall (4.4 vs 3.7) on history and old town; Kos is flatter, cheaper and easier to get around by bike. Scored on beaches, nightlife and price.', 'Η Ρόδος κερδίζει συνολικά (4.4 έναντι 3.7) σε ιστορία και παλιά πόλη· η Κως είναι πιο επίπεδη, φθηνότερη και ευκολότερη με ποδήλατο. Με βαθμολογίες.'), ('corfu', 'rhodes'): ('Two UNESCO old towns compared: Rhodes edges it overall (4.4 vs 4.2) with the stronger medieval core, Corfu is greener with better food. Scored side by side.', 'Δύο παλιές πόλεις UNESCO: η Ρόδος υπερτερεί οριακά (4.4 έναντι 4.2) με ισχυρότερο μεσαιωνικό πυρήνα, η Κέρκυρα είναι πιο πράσινη με καλύτερο φαγητό.'), ('kefalonia', 'zakynthos'): ('Dead level overall at 4.1 each — Zakynthos for nightlife and Navagio, Kefalonia for quiet coves and mountains. The honest split, scored.', 'Ισοπαλία στο 4.1 — Ζάκυνθος για νυχτερινή ζωή και Ναυάγιο, Κεφαλονιά για ήσυχους όρμους και βουνά. Η ειλικρινής διαφορά, με βαθμολογίες.')}
 
@@ -597,6 +598,79 @@ TITLE_OVERRIDES.update({
         'Ίος ή Μύκονος {y}: Ποιο Νησί για Πάρτι Αξίζει;'),
 })
 
+# --- Descriptions for the 22 pairs still on the generic line, 23 Dec 2026 ----
+# Same rule as the titles above (Sep 2026 test): show the trade-off with real
+# numbers, never announce the winner. Titles left alone on purpose: 'An Honest,
+# Scored Comparison' was the best-indexed style (122). Compare CTR from Feb 2027.
+DESC_OVERRIDES.update({
+    ('aegina', 'poros'): (
+        'Forty minutes apart, two different weekends. Aegina has the better temple and a real working port, Poros the better swim (3.0 vs 2.5). Scored, with costs.',
+        'Σαράντα λεπτά απόσταση, δύο άλλα σαββατοκύριακα. Η Αίγινα έχει ναό και ζωντανό λιμάνι, ο Πόρος καλύτερο μπάνιο (3.0 έναντι 2.5). Με βαθμολογίες.'),
+    ('alonnisos', 'skopelos'): (
+        'One short ferry hop apart. Alonnisos has the clearest water and a marine park, Skopelos the prettier town and more tavernas. See which calm suits your trip.',
+        'Ένα σύντομο πλοίο απόσταση. Η Αλόννησος έχει πιο καθαρά νερά και θαλάσσιο πάρκο, η Σκόπελος ωραιότερη χώρα και ταβέρνες. Ποια ησυχία σού ταιριάζει;'),
+    ('amorgos', 'naxos'): (
+        'Amorgos is remote, steep and built for walkers. Naxos has an airport, long sandy beaches (4.8 vs 4.0) and more to do. What you gain and give up with each.',
+        'Η Αμοργός είναι απόμακρη και φτιαγμένη για περπάτημα. Η Νάξος έχει αεροδρόμιο και μεγάλες αμμουδιές (4.8 έναντι 4.0). Τι κερδίζεις και τι χάνεις.'),
+    ('andros', 'tinos'): (
+        'Both score 3.7, both are two hours from Rafina. Andros is for walkers and beaches (4.2 vs 3.5), Tinos for villages and food. How to choose between them.',
+        'Και οι δύο 3.7, και οι δύο δύο ώρες από Ραφήνα. Η Άνδρος για μονοπάτια και παραλίες (4.2 έναντι 3.5), η Τήνος για χωριά και φαγητό. Πώς διαλέγεις.'),
+    ('corfu', 'santorini'): (
+        'Three days of caldera or a week of green coast? Corfu has better beaches (3.9 vs 3.2) and far lower prices; Santorini has that view. Scored on what matters.',
+        'Τρεις μέρες καλντέρα ή μία εβδομάδα στο πράσινο; Η Κέρκυρα έχει καλύτερες παραλίες (3.9 έναντι 3.2) και πολύ πιο χαμηλές τιμές, η Σαντορίνη τη θέα.'),
+    ('hydra', 'poros'): (
+        'An hour apart in the Saronic. Hydra has no cars and a famous harbour, at a price; Poros has easier swims and kinder bills. Which weekend is worth it for you?',
+        'Μία ώρα απόσταση στον Σαρωνικό. Η Ύδρα έχει ξακουστό λιμάνι χωρίς αυτοκίνητα, αλλά κοστίζει· ο Πόρος πιο εύκολο μπάνιο και τιμές. Ποιο αξίζει για σένα;'),
+    ('ios', 'santorini'): (
+        '45 minutes apart by fast ferry. Santorini has the caldera, Ios the beaches (4.6 vs 3.2), the nightlife and much lower prices. Or should you just do both?',
+        '45 λεπτά απόσταση με ταχύπλοο. Η Σαντορίνη έχει την καλντέρα, η Ίος τις παραλίες (4.6 έναντι 3.2), τη νύχτα και τις τιμές. Ή μήπως και τα δύο;'),
+    ('karpathos', 'rhodes'): (
+        'Rhodes has the medieval city and direct flights; Karpathos has wilder beaches (4.4 vs 4.2), Olympos and hardly any crowds. What the extra effort buys you.',
+        'Η Ρόδος έχει μεσαιωνική πόλη και απευθείας πτήσεις· η Κάρπαθος πιο άγριες παραλίες (4.4 έναντι 4.2), την Όλυμπο και ησυχία. Αξίζει ο κόπος;'),
+    ('kimolos', 'milos'): (
+        'Thirty minutes apart, twenty years apart. Milos has Sarakiniko, boat trips and the crowds; Kimolos has Prassa and quiet. Base, day trip or both? Scored.',
+        'Μισή ώρα απόσταση, είκοσι χρόνια διαφορά. Η Μήλος έχει Σαρακήνικο, βαρκάδες και κόσμο· η Κίμωλος την Πράσσα και ησυχία. Βάση, εκδρομή ή και τα δύο;'),
+    ('kos', 'mykonos'): (
+        'Both have airports and nightlife (4.0 vs 5.0). The bills are another story: affordability is 3.8 on Kos, 1.0 on Mykonos. What the extra money really buys.',
+        'Και τα δύο έχουν αεροδρόμιο και νυχτερινή ζωή (4.0 έναντι 5.0), αλλά στις τιμές απέχουν πολύ: 3.8 η Κως, 1.0 η Μύκονος. Τι αγοράζεις με τη διαφορά;'),
+    ('kos', 'santorini'): (
+        'Same charter flights, opposite holidays. Kos is flat, cyclable and good value with better beaches (4.0 vs 3.2); Santorini is the caldera. Scored side by side.',
+        'Ίδιες πτήσεις, αντίθετες διακοπές. Η Κως είναι επίπεδη, οικονομική και με καλύτερες παραλίες (4.0 έναντι 3.2)· η Σαντορίνη είναι η καλντέρα. Βαθμολογημένα.'),
+    ('kythnos', 'serifos'): (
+        'Two easy Cycladic escapes from Piraeus, equally affordable (3.8). Kythnos has Kolona and hot springs, Serifos the chora and beaches (4.5 vs 4.2). Your pick?',
+        'Δύο εύκολες αποδράσεις από τον Πειραιά, εξίσου οικονομικές (3.8). Η Κύθνος έχει Κολώνα και ιαματικά, η Σέριφος χώρα και παραλίες (4.5 έναντι 4.2).'),
+    ('lefkada', 'zakynthos'): (
+        'Beaches are a near tie (4.9 vs 4.8), so everything else decides. Lefkada you can drive to; Zakynthos has the nightlife and the turtles. Where they differ.',
+        'Στις παραλίες σχεδόν ισοπαλία (4.9 έναντι 4.8), άρα κρίνουν τα υπόλοιπα. Στη Λευκάδα πας οδικώς· η Ζάκυνθος έχει νυχτερινή ζωή και χελώνες.'),
+    ('milos', 'naxos'): (
+        'Milos has the strange coastline and the boat trips; Naxos has long sandy beaches, mountain villages and lower prices (4.0 vs 2.8). 4.7 against 4.5, explained.',
+        'Η Μήλος έχει την παράξενη ακτή και τις βαρκάδες, η Νάξος μεγάλες αμμουδιές, ορεινά χωριά και καλύτερες τιμές (4.0 έναντι 2.8). 4.7 με 4.5: τι κρύβεται πίσω.'),
+    ('milos', 'paros'): (
+        "Both score 5.0 for beaches, and that's where it ends. Milos is boat trips and quiet nights (3.0), Paros is Naoussa and late ones (5.0). Which trip is yours?",
+        'Και οι δύο 5.0 στις παραλίες, και εκεί τελειώνει η ομοιότητα. Η Μήλος είναι βαρκάδες και ήσυχα βράδια (3.0), η Πάρος Νάουσα και ξενύχτι (5.0).'),
+    ('mykonos', 'naxos'): (
+        'Neighbours with little in common. Mykonos has the nightlife (5.0 vs 3.5), Naxos the beaches (4.8 vs 4.3) and prices you can live with. What each does best.',
+        'Γειτονικά, αλλά με λίγα κοινά. Η Μύκονος έχει τη νυχτερινή ζωή (5.0 έναντι 3.5), η Νάξος παραλίες (4.8 έναντι 4.3) και λογικές τιμές.'),
+    ('naxos', 'paros'): (
+        'The two most similar Cyclades, until you look closer. Naxos is bigger, cheaper and better with kids; Paros has the evenings (5.0 vs 3.5). See what tips it.',
+        'Οι δύο πιο όμοιες Κυκλάδες, μέχρι να κοιτάξεις καλύτερα. Η Νάξος πιο μεγάλη, οικονομική και για παιδιά· η Πάρος έχει τα βράδια (5.0 έναντι 3.5).'),
+    ('naxos', 'rhodes'): (
+        'Two islands big enough to fill a week. Rhodes has the medieval city and direct flights, Naxos better beaches (4.8 vs 4.2) and its own food. What fills yours?',
+        'Δύο νησιά που γεμίζουν εβδομάδα. Η Ρόδος έχει μεσαιωνική πόλη και απευθείας πτήσεις, η Νάξος καλύτερες παραλίες (4.8 έναντι 4.2) και δικά της προϊόντα.'),
+    ('paros', 'rhodes'): (
+        'Paros for beaches (5.0 vs 4.2) and pretty lanes, Rhodes for history, lower prices and a longer season. How trip length and month should decide it for you.',
+        'Η Πάρος για παραλίες (5.0 έναντι 4.2) και σοκάκια, η Ρόδος για ιστορία, καλύτερες τιμές και μεγαλύτερη σεζόν. Πώς κρίνουν οι μέρες και ο μήνας.'),
+    ('rhodes', 'zakynthos'): (
+        'Beaches or history? Zakynthos scores 4.8 for swimming and 2.5 for culture; Rhodes 4.2 and 5.0. Same affordability, very different weeks. Compare them here.',
+        'Παραλίες ή ιστορία; Η Ζάκυνθος παίρνει 4.8 στο μπάνιο και 2.5 στον πολιτισμό, η Ρόδος 4.2 και 5.0. Παρόμοιες τιμές, εντελώς άλλη εβδομάδα.'),
+    ('serifos', 'sifnos'): (
+        'The same 3.9 overall for opposite reasons. Serifos is raw, with better beaches (4.5 vs 3.8); Sifnos has villages, pottery and the food. Which side are you on?',
+        'Ίδιο 3.9 για αντίθετους λόγους. Η Σέριφος είναι άγρια, με καλύτερες παραλίες (4.5 έναντι 3.8)· η Σίφνος έχει χωριά, κεραμική και φαγητό. Εσύ με ποια είσαι;'),
+    ('skiathos', 'skopelos'): (
+        'Forty minutes apart. Skiathos has the airport, sandy beaches and the nightlife (4.7 vs 2.5); Skopelos is greener, cheaper and quieter. Or combine the two?',
+        'Σαράντα λεπτά απόσταση. Η Σκιάθος έχει αεροδρόμιο, αμμουδιές και νυχτερινή ζωή (4.7 έναντι 2.5)· η Σκόπελος πράσινο, ησυχία και καλύτερες τιμές.'),
+})
+
 def _close(text):
     # A description that ends on a dropped ';' clause should end on a full stop.
     return text[:-1].rstrip() + '.' if text.endswith(';') else text
@@ -922,7 +996,7 @@ def render_page(pair_key, lang):
             # and truncating the hook that earns the click. Google already
             # renders the domain beside the title, so the brand was buying
             # nothing and costing the payload.
-            page_title = _ov[0].format(y=YEAR)
+            page_title = _ov[0].format(y=TITLE_YEAR)
         else:
             page_title = f'{name_a} vs {name_b}: An Honest, Scored Comparison'
         # Randomised arm assignment — applies to bespoke and templated titles
@@ -942,7 +1016,7 @@ def render_page(pair_key, lang):
     else:
         _ov = TITLE_OVERRIDES.get((a, b)) or TITLE_OVERRIDES.get((b, a))
         if _ov:
-            page_title = _ov[1].format(y=YEAR)
+            page_title = _ov[1].format(y=TITLE_YEAR)
         else:
             page_title = f'{name_a} ή {name_b}; Ειλικρινής σύγκριση με βαθμολογίες'
         _od = DESC_OVERRIDES.get((a, b)) or DESC_OVERRIDES.get((b, a))

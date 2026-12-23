@@ -29,6 +29,14 @@ def _load(name):
     return _cache[name]
 
 
+def travel_year(today=None):
+    """Year shown in page titles: the trip people are planning, not the calendar.
+    From 1 October that is next summer. Copyright lines keep the real year."""
+    from datetime import date
+    d = today or date.today()
+    return d.year + (1 if d.month >= 10 else 0)
+
+
 def destinations():
     """key -> fields (name, lat, lng, beach, hist, night, access, afford, car_need,
     total, area, pop, days, island_group, has_airport, flags ...). Insertion

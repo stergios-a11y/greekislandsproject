@@ -1270,8 +1270,8 @@ def build_title(key, data, meta, lang='en'):
     Ranked" (concrete promise), "Honest" (the brand differentiator). Most
     important words front-loaded so they survive SERP truncation (~60 chars).
     """
-    from datetime import date as _d
-    year = _d.today().year
+    import market as _mk
+    year = _mk.travel_year()
     name = localized_name(key, data, meta, lang)
     # CTR pass (Jul 2026): tiny islands ranked p6-12 but earned <1.5% CTR with
     # the generic template. Bespoke, expectation-setting titles instead.

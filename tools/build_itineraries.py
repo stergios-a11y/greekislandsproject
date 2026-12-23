@@ -33,7 +33,7 @@ from build_festival_extras import (SITE_URL, page_head, header_nav,      # noqa:
                                    FOOTER, esc)
 from build_compare_pages import fit_description                          # noqa: E402
 
-YEAR = date.today().year
+YEAR = _market.travel_year()  # titles only: next summer from October
 TODAY = date.today().isoformat()
 OVERRIDES = {}
 _ov = _market.MDIR / 'itinerary_overrides.json'
