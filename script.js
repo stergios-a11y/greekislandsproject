@@ -3223,7 +3223,7 @@ function buildIslandPage(data, key) {
     ].filter(c => c[1]).map(c => `<span class="bc-chip" title="${esc(c[2])}"><i>${c[0]}</i>${esc(c[1])}</span>`).join('');
     const lv0 = beachLiveVerdict(b, _beachLive);
     const windRow = w
-      ? `<span class="bc-chip bc-wind${lv0 && lv0.bad ? ' is-bad' : ''}" data-face="${w.deg}" title="${esc(w.tip)}">${beachCompassSvg(w.deg, _beachLive ? _beachLive.deg : undefined, lv0 ? lv0.force : 0)}<span>${esc(w.text)}<small class="bc-wind-now"${_beachLive ? '' : ' hidden'}>${t('beach.wind.arrow')}</small></span></span>`
+      ? `<span class="bc-chip bc-wind${lv0 && lv0.bad ? ' is-bad' : ''}" data-face="${w.deg}" title="${esc(w.tip)}">${beachCompassSvg(w.deg, _beachLive ? _beachLive.deg : undefined, lv0 ? lv0.force : 0)}<span>${esc(w.text)}<small class="bc-wind-now"${lv0 ? '' : ' hidden'}>${esc(beachNowText(lv0))}</small></span></span>`
       : `<span class="bc-chip" title="${esc(pickLang(b, "facing"))}"><i>➤</i>${esc(beachChipShort(pickLang(b, "facing"), 30))}</span>`;
     const facilities = pickLang(b, "facilities");
     const moreHtml = (rest || facilities || (w && w.boat))
@@ -3388,7 +3388,7 @@ function buildIslandPage(data, key) {
    beside the text, the specs become chips, everything past the first
    sentence goes behind "More", and the wind line becomes an instruction:
    a compass with one arrow on the worst direction and the sentence
-   "Avoid visiting when the wind blows from the X to Y at over N Bft".
+   "Avoid visiting when the wind blows from the X to Y at N Bft or more".
 
    The exposed arc is geometry: a beach takes wind from the 90 degrees it
    faces. It is derived from the English `facing` field every beach carries.
@@ -3560,6 +3560,11 @@ function beachLiveVerdict(b, live) {
   const force = beachBft(live.ms);
   return { bad: onshore && force >= w.thr, onshore, force, thr: w.thr, from: beachDirWord(beachDirName(live.deg)) };
 }
+// The live line under the rule: force, direction and what it means for this beach.
+function beachNowText(v) {
+  if (!v) return '';
+  return t(v.bad ? 'beach.now.bad' : (v.onshore ? 'beach.now.on' : 'beach.now.off')).replace('{n}', String(v.force)).replace('{from}', v.from);
+}
 function beachLiveChipHtml(v) {
   if (!v) return '';
   const info = beachBftInfo(v.force);
@@ -3610,7 +3615,7 @@ function renderBeachLive(live, data) {
       if (svg) svg.outerHTML = beachCompassSvg(Number(row.dataset.face), live.deg, f);
       row.classList.toggle('is-bad', !!(v && v.bad));
       const nowNote = row.querySelector('.bc-wind-now');
-      if (nowNote) nowNote.hidden = false;
+      if (nowNote) { nowNote.textContent = beachNowText(v); nowNote.hidden = !v; }
     }
   });
   track('wind_live', { island: currentIslandKey || '', bft: f });

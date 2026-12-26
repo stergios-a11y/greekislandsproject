@@ -466,8 +466,8 @@ def beach_wind_rule(b, lang='en'):
     words = _BEACH_DIR_WORDS['el' if lang == 'el' else 'en']
     lo, hi = words[name(deg - 45)], words[name(deg + 45)]
     if lang == 'el':
-        return f'Απόφυγε την επίσκεψη όταν ο άνεμος φυσάει από {lo} έως {hi} με πάνω από {thr} μποφόρ'
-    return f'Avoid visiting when the wind blows from the {lo} to {hi} at over {thr} Bft'
+        return f'Απόφυγε την επίσκεψη όταν ο άνεμος φυσάει από {lo} έως {hi} με {thr} μποφόρ και πάνω'
+    return f'Avoid visiting when the wind blows from the {lo} to {hi} at {thr} Bft or more'
 
 
 def interpret_facing(raw_facing, lang, ionian=False):
@@ -2537,8 +2537,8 @@ def render_page(key, data, meta, lang='en'):
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="{asset_prefix}market-data.js?v={_market.version()}"></script>
-<script src="{asset_prefix}i18n.js?v=63"></script>
-<script src="{asset_prefix}script.js?v=215"></script>
+<script src="{asset_prefix}i18n.js?v=64"></script>
+<script src="{asset_prefix}script.js?v=216"></script>
 <script>
   // Static-page hydration handoff: once script.js loads and renderIslandPage
   // populates view-detail, hide the SEO fallback and show view-detail.

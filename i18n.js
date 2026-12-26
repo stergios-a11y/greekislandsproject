@@ -227,8 +227,8 @@ const UI_TEXT = {
   'beach.boatnote':    { en: 'Tours generally stop sailing at about 6 Bft from any direction, so check the day before.',
                          el: 'Οι εκδρομές συνήθως δεν βγαίνουν πάνω από 6 μποφόρ, από όποια κατεύθυνση κι αν φυσάει — ρώτα την προηγούμενη μέρα.' },
   // {lo} {hi} = spelled-out compass directions, {n} = Beaufort force
-  'beach.avoid':       { en: 'Avoid visiting when the wind blows from the {lo} to {hi} at over {n} Bft',
-                         el: 'Απόφυγε την επίσκεψη όταν ο άνεμος φυσάει από {lo} έως {hi} με πάνω από {n} μποφόρ' },
+  'beach.avoid':       { en: 'Avoid visiting when the wind blows from the {lo} to {hi} at {n} Bft or more',
+                         el: 'Απόφυγε την επίσκεψη όταν ο άνεμος φυσάει από {lo} έως {hi} με {n} μποφόρ και πάνω' },
   'beach.avoid.tip':   { en: 'Faces {mid}, so wind from the {lo} through {hi} blows straight onto it.',
                          el: 'Βλέπει {mid}, οπότε άνεμος από {lo} έως {hi} τη χτυπάει κατευθείαν.' },
   'beach.live.flat':   { en: '🏊 Flat water now', el: '🏊 Ήρεμα νερά τώρα' },
@@ -248,7 +248,9 @@ const UI_TEXT = {
   'beach.key.bft':     { en: '<i class="w1"></i>0–3 Bft calm · <i class="w2"></i>4–5 breezy · <i class="w3"></i>6+ rough',
                          el: '<i class="w1"></i>0–3 Bft ήρεμα · <i class="w2"></i>4–5 φυσάει · <i class="w3"></i>6+ φουρτούνα' },
   // Shown inside each beach's wind row, only once the live arrow is drawn.
-  'beach.wind.arrow':  { en: 'Blue arrow = the wind right now', el: 'Μπλε βέλος = ο άνεμος τώρα' },
+  'beach.now.bad':     { en: 'Now (blue arrow): {n} Bft from the {from}. Better avoid it.', el: 'Τώρα (μπλε βέλος): {n} μποφόρ από {from}. Καλύτερα απόφυγέ την.' },
+  'beach.now.on':      { en: 'Now (blue arrow): {n} Bft from the {from}. Under the limit.', el: 'Τώρα (μπλε βέλος): {n} μποφόρ από {from}. Κάτω από το όριο.' },
+  'beach.now.off':     { en: 'Now (blue arrow): {n} Bft from the {from}. Not blowing onto this beach.', el: 'Τώρα (μπλε βέλος): {n} μποφόρ από {from}. Δεν τη χτυπάει.' },
   'beach.key.note':    { en: 'Wind limits are our judgement from how each beach sits, not measurements.', el: 'Τα όρια ανέμου είναι δική μας εκτίμηση από το πώς κάθεται κάθε παραλία, όχι μετρήσεις.' },
 
   // Footer

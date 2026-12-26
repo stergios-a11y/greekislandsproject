@@ -2017,9 +2017,10 @@ html.dark .itin-day-btn.active {
 html.dark .bc-chip.bc-wind.is-bad { background: #3A1A12; color: #FFB199; border-color: #5A2A1C; }
 .bc-compass { flex: 0 0 30px; width: 30px; height: 35px; display: block; }
 .bc-chip.bc-wind .bc-compass { flex: 0 0 50px; width: 50px; height: 58px; margin: -3px 0; }
-.bc-wind-now { display: block; margin-top: 3px; font-size: 11px; font-weight: 400; color: var(--ink-4); }
+.bc-wind-now { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--ink-1); }
 .bc-wind-now[hidden] { display: none; }
-.bc-chip.bc-wind.is-bad .bc-wind-now { color: #A8563A; }
+.bc-chip.bc-wind.is-bad .bc-wind-now { color: #B23A17; }
+html.dark .bc-chip.bc-wind.is-bad .bc-wind-now { color: #FFB199; }
 .bc-more {
   align-self: flex-start; background: none; border: none; padding: 2px 0 0; margin: 0;
   cursor: pointer; font-family: var(--font-body); font-size: 12.5px; font-weight: 700; color: var(--primary-dark);
@@ -2051,6 +2052,7 @@ html.dark .bc-chip.bc-wind.is-bad { background: #3A1A12; color: #FFB199; border-
 html.dark .bc-chip.now-bad { background: #3A1A12; color: #FFB199; border-color: #5A2A1C; }
 html.dark .bc-chip.now-ok  { background: #0F2A20; color: #8FD9B8; border-color: #1F4A38; }
 html.dark .bc-compass text { fill: #E8ECF2; }
+html.dark .bc-live-v, html.dark .bc-live-arrow { color: #8FDDF0 !important; }   /* the strong-wind blue vanished on dark */
 @media (max-width: 600px) {
   .beach-card { flex-direction: column; }
   .bc-photo { flex: 0 0 auto; width: 100%; height: 150px; min-height: 0; }
@@ -8211,7 +8213,7 @@ html.dark .vibe-region.active { background: #0B8FAC; border-color: #0B8FAC; colo
 }
 
 /* half star in beach ratings (Nov 2026) */
-.bc-rate .s .half { background: linear-gradient(90deg, currentColor 50%, rgba(255,255,255,.3) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.bc-rate .s .half { background: linear-gradient(90deg, currentColor 50%, rgba(255,255,255,.3) 50%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; }
 
 
 /* VISUAL CONSISTENCY (Nov 2026) */
