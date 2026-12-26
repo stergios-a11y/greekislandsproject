@@ -2005,6 +2005,7 @@ html.dark .itin-day-btn.active {
 .bc-chip i { font-style: normal; opacity: 0.85; font-size: 12px; }
 .bc-chip.now-bad { background: #FDECE6; color: #B23A17; border-color: #F6CDBE; font-weight: 700; }
 .bc-chip.now-ok  { background: var(--secondary-pale); color: #26624E; border-color: #cfe8dd; font-weight: 700; }
+.bc-chip.now-side { background: #FFF1D6; color: #7A4E00; border-color: #F1D9A8; font-weight: 700; }
 .bc-livedot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: 0 0 6px; animation: bc-pulse 2s infinite; }
 @keyframes bc-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
 .bc-chip.bc-wind {
@@ -2050,6 +2051,7 @@ html.dark .bc-chip.bc-wind.is-bad .bc-wind-now { color: #FFB199; }
 .bc-key .bc-compass { display: inline-block; vertical-align: middle; width: 24px; height: 28px; margin-right: 2px; }
 /* dark mode: the hard-coded chip tints go muted */
 html.dark .bc-chip.now-bad { background: #3A1A12; color: #FFB199; border-color: #5A2A1C; }
+html.dark .bc-chip.now-side { background: #3A2E17; color: #F5C97A; border-color: #5A4622; }
 html.dark .bc-chip.now-ok  { background: #0F2A20; color: #8FD9B8; border-color: #1F4A38; }
 html.dark .bc-compass text { fill: #E8ECF2; }
 html.dark .bc-live-v, html.dark .bc-live-arrow { color: #8FDDF0 !important; }   /* the strong-wind blue vanished on dark */

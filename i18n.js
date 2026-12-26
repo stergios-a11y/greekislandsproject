@@ -233,6 +233,9 @@ const UI_TEXT = {
                          el: 'Βλέπει {mid}, οπότε άνεμος από {lo} έως {hi} τη χτυπάει κατευθείαν.' },
   'beach.live.flat':   { en: '🏊 Flat water now', el: '🏊 Ήρεμα νερά τώρα' },
   'beach.live.chop':   { en: '🌊 Choppy now', el: '🌊 Κύμα τώρα' },
+  'beach.live.side':   { en: '💨 Side wind now', el: '💨 Πλάγιος άνεμος τώρα' },
+  'beach.live.tip.side': { en: 'Wind now: {from}, {n} Bft ({word}), along the shore. There may be waves.',
+                           el: 'Άνεμος τώρα: {from}, {n} μποφόρ ({word}), από το πλάι. Μπορεί να έχει κύμα.' },
   'beach.live.tip.bad':  { en: 'Wind now: {from}, {n} Bft ({word}), blowing straight onto this beach. {sea}',
                            el: 'Άνεμος τώρα: {from}, {n} μποφόρ ({word}), κατευθείαν πάνω στην παραλία. {sea}' },
   'beach.live.tip.on':   { en: 'Wind now: {from}, {n} Bft ({word}) onto the beach, but under its {thr} Bft limit. {sea}',
@@ -249,6 +252,7 @@ const UI_TEXT = {
                          el: '<i class="w1"></i>0–3 Bft ήρεμα · <i class="w2"></i>4–5 φυσάει · <i class="w3"></i>6+ φουρτούνα' },
   // Shown inside each beach's wind row, only once the live arrow is drawn.
   'beach.now.bad':     { en: 'Now (blue arrow): {n} Bft from the {from}. Better avoid it.', el: 'Τώρα (μπλε βέλος): {n} μποφόρ από {from}. Καλύτερα απόφυγέ την.' },
+  'beach.now.side':    { en: 'Now (blue arrow): {n} Bft from the {from}. From the side, so there may be waves.', el: 'Τώρα (μπλε βέλος): {n} μποφόρ από {from}. Από το πλάι, μπορεί να έχει κύμα.' },
   'beach.now.on':      { en: 'Now (blue arrow): {n} Bft from the {from}. Under the limit.', el: 'Τώρα (μπλε βέλος): {n} μποφόρ από {from}. Κάτω από το όριο.' },
   'beach.now.off':     { en: 'Now (blue arrow): {n} Bft from the {from}. Not blowing onto this beach.', el: 'Τώρα (μπλε βέλος): {n} μποφόρ από {from}. Δεν τη χτυπάει.' },
   'beach.key.note':    { en: 'Wind limits are our judgement from how each beach sits, not measurements.', el: 'Τα όρια ανέμου είναι δική μας εκτίμηση από το πώς κάθεται κάθε παραλία, όχι μετρήσεις.' },

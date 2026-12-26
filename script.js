@@ -3558,20 +3558,22 @@ function beachLiveVerdict(b, live) {
   const diff = Math.abs((((live.deg - w.deg) % 360) + 540) % 360 - 180);
   const onshore = diff <= 45;
   const force = beachBft(live.ms);
-  return { bad: onshore && force >= w.thr, onshore, force, thr: w.thr, from: beachDirWord(beachDirName(live.deg)) };
+  // 45-90 degrees off: a strong wind along the shore still brings waves round, so don't promise flat water.
+  const side = !onshore && diff <= 90 && force >= w.thr + 1;
+  return { bad: onshore && force >= w.thr, side, onshore, force, thr: w.thr, from: beachDirWord(beachDirName(live.deg)) };
 }
 // The live line under the rule: force, direction and what it means for this beach.
 function beachNowText(v) {
   if (!v) return '';
-  return t(v.bad ? 'beach.now.bad' : (v.onshore ? 'beach.now.on' : 'beach.now.off')).replace('{n}', String(v.force)).replace('{from}', v.from);
+  return t(v.bad ? 'beach.now.bad' : v.side ? 'beach.now.side' : (v.onshore ? 'beach.now.on' : 'beach.now.off')).replace('{n}', String(v.force)).replace('{from}', v.from);
 }
 function beachLiveChipHtml(v) {
   if (!v) return '';
   const info = beachBftInfo(v.force);
   const fill = (s) => s.replace('{from}', v.from).replace('{n}', String(v.force)).replace('{word}', info.word.toLowerCase())
                        .replace('{sea}', info.sea).replace('{thr}', String(v.thr));
-  const tip = v.bad ? fill(t('beach.live.tip.bad')) : (v.onshore ? fill(t('beach.live.tip.on')) : fill(t('beach.live.tip.off')));
-  return `<span class="bc-chip ${v.bad ? 'now-bad' : 'now-ok'}" title="${tip.replace(/"/g, '&quot;')}"><span class="bc-livedot"></span>${v.bad ? t('beach.live.chop') : t('beach.live.flat')}</span>`;
+  const tip = v.bad ? fill(t('beach.live.tip.bad')) : v.side ? fill(t('beach.live.tip.side')) : (v.onshore ? fill(t('beach.live.tip.on')) : fill(t('beach.live.tip.off')));
+  return `<span class="bc-chip ${v.bad ? 'now-bad' : v.side ? 'now-side' : 'now-ok'}" title="${tip.replace(/"/g, '&quot;')}"><span class="bc-livedot"></span>${v.bad ? t('beach.live.chop') : v.side ? t('beach.live.side') : t('beach.live.flat')}</span>`;
 }
 // «στη Μήλο», «στην Αμμουλιανή», «στον Πόρο», «στο Καστελλόριζο», «στους
 // Παξούς», «στις Σπέτσες», «στα Κύθηρα» — article by gender, accusative
