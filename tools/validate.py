@@ -140,6 +140,11 @@ for key, d in dests.items():
                 far.append(f'{key}: {kind} "{s.get("name")}" is {dist:.0f} km from the centre')
         else:
             no_coords.append(f'{key}: {kind} "{s.get("name")}"')
+        # Cards read desc and facing; without them the text and the wind compass vanish silently (Dec 2026).
+        if kind == 'beach':
+            for f in ('desc', 'facing'):
+                if not s.get(f):
+                    err(f'{key}: beach "{s.get("name")}" has no "{f}" (no text / no wind advice on its card)')
         for c in others:
             if s.get('desc') and not s.get(f'desc_{c}'):
                 missing_tr[c] += 1

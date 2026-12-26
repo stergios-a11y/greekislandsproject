@@ -11,7 +11,7 @@
  "intro_el": "Η κεντρική Εύβοια είναι η εργατική ραχοκοκαλιά του νησιού — η Χαλκίδα η πρωτεύουσα, η Δίρφη (1.743μ) και τα αλπικά της χωριά, τα ερείπια της αρχαίας Ερέτριας, και η επιβλητική πόλη της Κύμης στις ανατολικές ακτές. Είναι η πιο ποικίλη περιοχή: σε τρεις μέρες βλέπεις φαινόμενο παλίρροιας (ο Εύριπος αλλάζει κατεύθυνση κάθε 6 ώρες), τρως σε ορεινή ταβέρνα στα 800μ, περπατάς αρχαία θέατρα, και βλέπεις το πλοίο να φεύγει για Σκύρο από πόλη χτισμένη σε γκρεμό. Η βάση είναι η Χαλκίδα — 1 ώρα από Αθήνα, αρκετά μεγάλη για επιλογές ξενοδοχείων, αρκετά μικρή για να νιώθεις Εύβοια.",
  "when_to_visit": {
   "summary": "Central Evia gives you Chalkida's tidal phenomenon (the Euripus reverses 6-8 times a day), Mt Dirfys for hiking and snow, ancient Eretria, and the east coast at Kymi-Mourteri. Drivable from Athens any month. Best for the full mix: May-June and September-October. Mt Dirfys is snow-covered Dec-Mar — different island then.",
-  "summary_el": "Η κεντρική Εύβοια σού δίνει το παλιρροιακό φαινόμενο της Χαλκίδας (ο Εύριπος αλλάζει ροή 6–8 φορές τη μέρα), τη Δίρφυ για πεζοπορία και χιόνι, την αρχαία Ερέτρια και την ανατολική ακτή στο Κύμη–Μούρτερι. Προσβάσιμη με αυτοκίνητο από την Αθήνα όλο τον χρόνο. Καλύτερα για όλα μαζί: Μάιο–Ιούνιο και Σεπτέμβριο–Οκτώβριο. Η Δίρφυς είναι χιονισμένη Δεκέμβριο–Μάρτιο — άλλο νησί τότε.",
+  "summary_el": "Η κεντρική Εύβοια σού δίνει το παλιρροιακό φαινόμενο της Χαλκίδας (ο Εύριπος αλλάζει ροή 6–8 φορές τη μέρα), τη Δίρφυ για πεζοπορία και χιόνι, την αρχαία Ερέτρια και την ανατολική ακτή Κύμη–Μουρτερή. Προσβάσιμη με αυτοκίνητο από την Αθήνα όλο τον χρόνο. Καλύτερα για όλα μαζί: Μάιο–Ιούνιο και Σεπτέμβριο–Οκτώβριο. Η Δίρφυς είναι χιονισμένη Δεκέμβριο–Μάρτιο — άλλο νησί τότε.",
   "months": [
    {
     "tag": "ok",
@@ -99,7 +99,9 @@
       "desc": "1h on the highway. Cross the old bridge into the city — that's the Euripus, where the current changes direction every 6 hours.",
       "name_el": "Διαδρομή Αθήνα → Χαλκίδα",
       "desc_el": "1 ώρα στην εθνική. Πέρασε την παλιά γέφυρα — εκεί είναι ο Εύριπος, όπου το ρεύμα αλλάζει κατεύθυνση κάθε 6 ώρες.",
-      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJEWqN5msXoRQR8fVBHMs3vxY"
+      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJEWqN5msXoRQR8fVBHMs3vxY",
+      "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1798281808/%CF%87%CE%B1%CE%BB%CE%BA%CE%B9%CE%B4%CE%B1_gukk1i.jpg",
+      "photo_credit": null
      },
      {
       "time": "11:00",
@@ -110,7 +112,9 @@
       "desc": "17th-century Ottoman fortress on the mainland side. Free entry, panoramic views over the strait and the city. 30 min, gives you the geography in a glance.",
       "name_el": "Κάστρο Καράμπαμπα",
       "desc_el": "Οθωμανικό φρούριο του 17ου αιώνα στην απέναντι όχθη. Δωρεάν, πανοραμική θέα στον πορθμό και την πόλη. 30 λεπτά, σου δείχνει τη γεωγραφία.",
-      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJGcb6KJ0XoRQRY8TpW9BJWQ8"
+      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJGcb6KJ0XoRQRY8TpW9BJWQ8",
+      "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1798281808/%CE%BA%CE%B1%CF%81%CE%B1%CE%BC%CF%80%CE%B1%CE%BC%CF%80%CE%B1_y4jvsh.jpg",
+      "photo_credit": null
      },
      {
       "time": "15:30",
@@ -121,7 +125,9 @@
       "desc": "45-minute drive up the mountain to Steni — alpine village at 480m, plane trees, mountain springs, the temperature drop is immediate. The trailhead for Mt Dirfys (1,743m) is here.",
       "name_el": "Ανάβαση στη Στενή (Δίρφη)",
       "desc_el": "45 λεπτά ανάβαση στη Στενή — αλπικό χωριό στα 480μ, πλατάνια, ορεινές πηγές, η θερμοκρασία πέφτει άμεσα. Από εδώ ξεκινάει το μονοπάτι για τη Δίρφη (1.743μ).",
-      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJVVVVVQFGoRQRJNVfi_53yvc"
+      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJVVVVVQFGoRQRJNVfi_53yvc",
+      "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1798281808/%CF%83%CF%84%CE%B5%CE%BD%CE%B7_ghhidx.jpg",
+      "photo_credit": null
      }
     ],
     "color": "#1B4F8A",
@@ -164,7 +170,9 @@
       "desc": "20km southeast of Chalkida. Major archaeological site of one of ancient Greece's most powerful city-states. Theatre, gymnasium, House of Mosaics — and the dedicated museum is excellent.",
       "name_el": "Αρχαία Ερέτρια",
       "desc_el": "20 χλμ. ΝΑ Χαλκίδας. Σημαντικός αρχαιολογικός χώρος μιας από τις πιο ισχυρές αρχαίες ελληνικές πόλεις. Θέατρο, γυμνάσιο, Οικία των Ψηφιδωτών — και το ειδικό μουσείο εξαιρετικό.",
-      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJCTukUmproRQRw6OGTvxJuos"
+      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJCTukUmproRQRw6OGTvxJuos",
+      "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1798281809/%CE%B5%CF%81%CE%B5%CF%84%CF%81%CE%B9%CE%B1_jebrqf.jpg",
+      "photo_credit": null
      },
      {
       "time": "15:30",
@@ -175,7 +183,9 @@
       "desc": "If museums: the Folklore Museum (in Chalkida) is small but excellent on Evia's textile traditions. If wine: drive 25min east to Aliveri's wineries (Lykos, Avantis) for tastings — Evia is an underrated wine region.",
       "name_el": "Λαογραφικό Μουσείο Χαλκίδας (ή αμπελώνες Αλιβερίου)",
       "desc_el": "Αν μουσεία: το Λαογραφικό (Χαλκίδα) μικρό αλλά εξαιρετικό για ευβοϊκή υφαντική. Αν κρασί: 25λ ανατολικά στα οινοποιεία Αλιβερίου (Λύκος, Avantis) για γευσιγνωσία — η Εύβοια είναι υποτιμημένη οινική περιοχή.",
-      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJMRfZtE0WoRQRAgtbi0gAnbY"
+      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJMRfZtE0WoRQRAgtbi0gAnbY",
+      "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1798281808/%CE%BB%CE%B1%CE%BF%CE%B3%CF%81%CE%B1%CF%86%CE%B9%CE%BA%CE%BF_zaqtkd.jpg",
+      "photo_credit": null
      }
     ],
     "color": "#C0522A",
@@ -229,7 +239,9 @@
       "type": "village",
       "desc": "Walk the old quarter — neoclassical sea-captain houses, the Folklore Museum, the views down to Paralia Kymis (the port) where the Skyros ferry leaves from.",
       "desc_el": "Περπάτα την παλιά συνοικία — νεοκλασικά αρχοντικά καπεταναίων, το Λαογραφικό, τη θέα κάτω στην Παραλία Κύμης (το λιμάνι) απ' όπου φεύγει το πλοίο για Σκύρο.",
-      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJUZa8mOZVoRQRs0oF3Gt7Zxs"
+      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJUZa8mOZVoRQRs0oF3Gt7Zxs",
+      "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1798281808/%CE%BB%CE%B9%CE%BC%CE%B1%CE%BD%CE%B9_%CE%BA%CF%85%CE%BC%CE%B7_fdwo0a.jpg",
+      "photo_credit": null
      },
      {
       "time": "16:00",
@@ -240,7 +252,9 @@
       "type": "beach",
       "desc": "15 minutes south of Kymi, signposted off the Lepoura road at Orio village. A 4km stretch of fine pebbles and coarse sand facing the open Aegean — long, wide, almost no shade. Wind-and-kite-surfers love it; on a calm day it's a long peaceful swim. The beach bar Bourboulithres serves cold drinks; the village taverna Kyma does fresh fish at lunch.",
       "desc_el": "15 λεπτά νότια της Κύμης, με ταμπέλα στον δρόμο για Λέπουρα στο χωριό Ώριο. Παραλία 4 χλμ. με λεπτό βότσαλο και χοντρή άμμο, ανοιχτή στο Αιγαίο — μακριά, φαρδιά, σχεδόν χωρίς σκιά. Τη λατρεύουν kite- και windsurfers· σε ημέρα νηνεμίας είναι ένα μακρύ ήρεμο μπάνιο. Το beach bar Μπουρμπουλίθρες έχει κρύα ποτά· η ταβέρνα του χωριού Κύμα φρέσκο ψάρι το μεσημέρι.",
-      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJDYt8tmP9oxQRqOqtCwauj-4"
+      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJDYt8tmP9oxQRqOqtCwauj-4",
+      "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1798281808/%CE%BC%CE%BF%CF%85%CF%81%CF%84%CE%B5%CF%81%CE%B7_mwztwh.jpg",
+      "photo_credit": null
      },
      {
       "time": "18:30",
@@ -270,37 +284,83 @@
  },
  "beaches": [
   {
+   "name": "Achladeri Beach (Korasida)",
+   "name_el": "Παραλία Αχλαδερής (Κορασίδα)",
+   "lat": 38.48047,
+   "lng": 24.18767,
+   "type": "White pebbles and coarse sand",
+   "type_el": "Λευκό βότσαλο και χοντρή άμμος",
+   "length": "Over 500 m",
+   "length_el": "Πάνω από 500 μ.",
+   "depth": "Steep — deep a few metres in",
+   "depth_el": "Βαθαίνει απότομα — βαθιά λίγα μέτρα μέσα",
+   "facing": "East-facing — exposed to the open Aegean",
+   "facing_el": "Ανατολικά — εκτεθειμένη στο ανοιχτό Αιγαίο",
+   "facilities": "No sunbeds or umbrellas. Tavernas, a café and rooms just above the beach.",
+   "facilities_el": "Χωρίς ξαπλώστρες και ομπρέλες. Ταβέρνες, καφέ και δωμάτια ακριβώς πάνω από την παραλία.",
+   "desc": "A long white beach of pebbles and coarse sand below the village of Achladeri, with blue-green water. It is wide and undeveloped, with a few trees at the top for shade. About 70 km from Chalkida: head for Kymi, then turn right after Neochori. Go on a calm day, because nothing stops the wind here.",
+   "desc_el": "Μακριά λευκή παραλία με βότσαλο και χοντρή άμμο κάτω από το χωριό Αχλαδερή, με γαλαζοπράσινα νερά. Φαρδιά και ανοργάνωτη, με λίγα δέντρα ψηλά για σκιά. Περίπου 70 χλμ. από τη Χαλκίδα: πας προς Κύμη και στρίβεις δεξιά μετά το Νεοχώρι. Διάλεξε μέρα χωρίς αέρα, γιατί τίποτα δεν τον κόβει εδώ.",
+   "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJs_cZBzHjoxQRwt5taKTs5UI",
+   "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1798281808/%CE%B1%CF%87%CE%BB%CE%B1%CE%B4%CE%B5%CF%81%CE%B7_ndqcns.jpg",
+   "photo_credit": null,
+   "rating": 4.5
+  },
+  {
    "name": "Mourteri Beach",
-   "name_el": "Παραλία Μούρτερη",
-   "summary": "4km of fine pebbles and sand on the east coast, 15 minutes south of Kymi. Wide, exposed, almost shadeless — the Meltemi can whip it into a kite-surf paradise; on a calm day it's one of Evia's biggest, emptiest swims.",
-   "summary_el": "4 χλμ. λεπτό βότσαλο και άμμο στην ανατολική ακτή, 15 λεπτά νότια της Κύμης. Φαρδιά, εκτεθειμένη, σχεδόν χωρίς σκιά — το μελτέμι την κάνει παράδεισο για kite-surf· σε ημέρα νηνεμίας ένα από τα μεγαλύτερα, πιο άδεια μπάνια της Εύβοιας.",
+   "name_el": "Παραλία Μουρτερή",
    "lat": 38.56158,
    "lng": 24.16774,
-   "type": "pebbly",
-   "type_el": "Βότσαλο",
-   "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJDYt8tmP9oxQRqOqtCwauj-4"
+   "type": "Fine pebbles and coarse sand",
+   "type_el": "Λεπτό βότσαλο και χοντρή άμμος",
+   "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJDYt8tmP9oxQRqOqtCwauj-4",
+   "length": "4 km",
+   "length_el": "4 χλμ.",
+   "depth": "Deep, clear water",
+   "depth_el": "Βαθιά, καθαρά νερά",
+   "facing": "Northeast-facing — exposed to the meltemi",
+   "facing_el": "Βορειοανατολικά — εκτεθειμένη στο μελτέμι",
+   "facilities": "A few beach bars with loungers in season, tavernas nearby. Bring an umbrella.",
+   "facilities_el": "Λίγα beach bar με ξαπλώστρες τη σεζόν, ταβέρνες κοντά. Πάρε ομπρέλα.",
+   "desc": "4 km of fine pebbles and sand on the east coast, 15 minutes south of Kymi. Wide, exposed, almost shadeless — the Meltemi can whip it into a kite-surf paradise; on a calm day it's one of Evia's biggest, emptiest swims.",
+   "desc_el": "Τέσσερα χιλιόμετρα λεπτό βότσαλο και άμμος στην ανατολική ακτή, 15 λεπτά νότια της Κύμης. Φαρδιά, εκτεθειμένη, σχεδόν χωρίς σκιά — το μελτέμι την κάνει παράδεισο για kite-surf· σε ημέρα νηνεμίας ένα από τα μεγαλύτερα, πιο άδεια μπάνια της Εύβοιας.",
+   "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1798281808/%CE%BC%CE%BF%CF%85%CF%81%CF%84%CE%B5%CF%81%CE%B7_mwztwh.jpg",
+   "photo_credit": null
   },
   {
    "name": "Kalamos Beach",
-   "summary": "Long sandy beach south of Eretria, family-friendly, well-organised. The closest 'real' beach to Chalkida.",
-   "summary_el": "Μακριά αμμώδης παραλία νότια Ερέτριας, οικογενειακή, οργανωμένη. Η πιο κοντινή 'αληθινή' παραλία στη Χαλκίδα.",
    "lat": 38.4495,
    "lng": 24.184,
-   "type": "sandy",
-   "type_el": "Άμμος",
+   "type": "White pebbles and coarse sand",
+   "type_el": "Λευκό βότσαλο και χοντρή άμμος",
    "name_el": "Παραλία Καλάμου",
-   "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJz6WM6YbhoxQRKW8l06hksqI"
+   "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJz6WM6YbhoxQRKW8l06hksqI",
+   "length": "Two small coves",
+   "length_el": "Δύο μικροί όρμοι",
+   "depth": "Deepens fairly quickly",
+   "depth_el": "Βαθαίνει γρήγορα",
+   "facing": "Southeast-facing — bay sheltered from the meltemi",
+   "facing_el": "Νοτιοανατολικά — όρμος προστατευμένος από το μελτέμι",
+   "facilities": "Seasonal sunbeds, cafés, tavernas and rooms. Paved road and parking.",
+   "facilities_el": "Ξαπλώστρες τη σεζόν, καφέ, ταβέρνες και δωμάτια. Άσφαλτος και πάρκινγκ.",
+   "desc": "Two coves split by a big rock on the Aegean side, just south of Achladeri. The first has the village, tavernas and the calmer water; the second is wilder and quieter. The one to pick on this coast when the meltemi blows. About 66 km from Chalkida, 1h15 by car.",
+   "desc_el": "Δύο όρμοι που τους χωρίζει ένας μεγάλος βράχος, στην πλευρά του Αιγαίου, λίγο νότια της Αχλαδερής. Ο πρώτος έχει τον οικισμό, τις ταβέρνες και τα πιο ήρεμα νερά· ο δεύτερος είναι πιο άγριος και ήσυχος. Αυτή διαλέγεις σε αυτή την ακτή όταν φυσάει μελτέμι. Περίπου 66 χλμ. από τη Χαλκίδα, 1 ώρα και 15 λεπτά με αυτοκίνητο.",
+   "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1798281808/%CE%BA%CE%B1%CE%BB%CE%B1%CE%BC%CE%BF%CF%82_%CF%80%CE%B1%CF%81%CE%B1%CE%BB%CE%B9%CE%B1_dzhgfm.webp",
+   "photo_credit": null
   },
   {
    "name": "Paralia Kymis",
-   "summary": "The Kymi port beach — pebbles, calm water, ferry view. Watch the Skyros ferry pull in for free entertainment.",
-   "summary_el": "Η παραλία του λιμανιού της Κύμης — βότσαλο, ήρεμα νερά, θέα στο πλοίο. Δες το πλοίο για Σκύρο να μπαίνει.",
    "lat": 38.625,
    "lng": 24.117,
-   "type": "pebbly",
+   "type": "Pebbles",
    "type_el": "Βότσαλο",
    "name_el": "Παραλία Κύμης",
-   "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJ916I_uBVoRQRkELDdC-9AAo"
+   "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJ916I_uBVoRQRkELDdC-9AAo",
+   "facing": "East-facing — partly sheltered from the north by the harbour jetties",
+   "facing_el": "Ανατολικά — μερικώς προστατευμένη από τον βορρά χάρη στους μόλους του λιμανιού",
+   "facilities": "Tavernas, cafés and rooms along the harbour front.",
+   "facilities_el": "Ταβέρνες, καφέ και δωμάτια στην παραλιακή του λιμανιού.",
+   "desc": "The Kymi port beach — pebbles, calm water, ferry view. Watch the Skyros ferry pull in for free entertainment.",
+   "desc_el": "Η παραλία του λιμανιού της Κύμης — βότσαλο, ήρεμα νερά, θέα στο πλοίο. Δες το πλοίο για Σκύρο να μπαίνει."
   }
  ],
  "getting_there": {
