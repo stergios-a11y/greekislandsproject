@@ -3,7 +3,7 @@
 const VERSION = 'v4.0';
 // Map credits without Leaflet's own "Leaflet" prefix (its licence doesn't need it on the map).
 if (typeof L !== 'undefined' && L.Control && L.Control.Attribution) L.Control.Attribution.mergeOptions({ prefix: false });
-const BUILD_DATE = '2026-12-23';   // Updated by tools/prerender.py on each deploy
+const BUILD_DATE = '2026-12-26';   // Updated by tools/prerender.py on each deploy
 
 // Booking.com affiliate config.
 // Replace BOOKING_AID with your real AID once your booking.com affiliate account
@@ -1155,17 +1155,17 @@ async function initHomeHero() {
   const sug = document.getElementById('bp-hero-suggest');
   const isElLang = (typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG === 'el');
   const matches = (q) => {
-    q = q.trim().toLowerCase();
+    q = _foldName(q);
     if (!q) return [];
-    const out = [];
+    const first = [], rest = [];
     Object.keys(ISLANDS_DATA).forEach(k => {
-      const en = (ISLANDS_DATA[k].name || '').toLowerCase();
-      const el = (typeof ISLAND_NAMES_EL !== 'undefined' && ISLAND_NAMES_EL[k]) ? ISLAND_NAMES_EL[k].toLowerCase() : '';
-      if (en.startsWith(q) || el.startsWith(q)) out.push(k);
-      else if (en.includes(q) || el.includes(q)) out.push(k);
+      const en = _foldName(ISLANDS_DATA[k].name);
+      const el = (typeof ISLAND_NAMES_EL !== 'undefined' && ISLAND_NAMES_EL[k]) ? _foldName(ISLAND_NAMES_EL[k]) : '';
+      if (en.startsWith(q) || el.startsWith(q)) first.push(k);
+      else if (en.includes(q) || el.includes(q)) rest.push(k);
     });
-    // startsWith hits first, then includes; dedupe preserves first position
-    return [...new Set(out)].slice(0, 6);
+    // names that start with it come first, so "παρος" means Πάρος, not Αντίπαρος
+    return [...first, ...rest].slice(0, 6);
   };
   const closeSug = () => { if (sug) { sug.innerHTML = ''; sug.hidden = true; } };
   const renderSug = () => {
@@ -1889,10 +1889,10 @@ function makeSatelliteIcon(score, dimmed, clusters) {
 function _shownOnMap(key) {
   const isl = (typeof ISLANDS_DATA !== 'undefined') ? ISLANDS_DATA[key] : null;
   if (!isl) return false;
-  const term = ((document.getElementById('islandSearch')?.value || document.getElementById('bp-hero-search')?.value) || '').toLowerCase();
+  const term = _foldName(((document.getElementById('islandSearch')?.value || document.getElementById('bp-hero-search')?.value) || ''));
   if (term) {
-    const en = (isl.name || '').toLowerCase();
-    const el = (typeof ISLAND_NAMES_EL !== 'undefined' && ISLAND_NAMES_EL[key]) ? ISLAND_NAMES_EL[key].toLowerCase() : '';
+    const en = _foldName(isl.name);
+    const el = (typeof ISLAND_NAMES_EL !== 'undefined' && ISLAND_NAMES_EL[key]) ? _foldName(ISLAND_NAMES_EL[key]) : '';
     if (!en.includes(term) && !el.includes(term)) return false;
   }
   return _passesGroupFilter(key);
@@ -1942,11 +1942,11 @@ function renderMapMarkers() {
   drawClusterSpokes();
   Object.values(mapMarkers).forEach(m => mapInstance.removeLayer(m));
   mapMarkers = {};
-  const searchTerm = ((document.getElementById('islandSearch')?.value || document.getElementById('bp-hero-search')?.value) || '').toLowerCase();
+  const searchTerm = _foldName(((document.getElementById('islandSearch')?.value || document.getElementById('bp-hero-search')?.value) || ''));
   ISLANDS.forEach(island => {
     if (searchTerm) {
-        const enName = island.name.toLowerCase();
-        const elName = (typeof ISLAND_NAMES_EL !== 'undefined' && ISLAND_NAMES_EL[island.key]) ? ISLAND_NAMES_EL[island.key].toLowerCase() : '';
+        const enName = _foldName(island.name);
+        const elName = (typeof ISLAND_NAMES_EL !== 'undefined' && ISLAND_NAMES_EL[island.key]) ? _foldName(ISLAND_NAMES_EL[island.key]) : '';
         if (!enName.includes(searchTerm) && !elName.includes(searchTerm)) return;
       }
     if (currentGroupFilter === '__airport_yes__') {
@@ -4975,11 +4975,11 @@ function barStackedHtml(val, max, color) {
 }
 
 function renderTable() {
-  const query = (document.getElementById('tableSearchInput')?.value || '').toLowerCase();
+  const query = _foldName(document.getElementById('tableSearchInput')?.value);
   let list = ISLANDS.filter(i => {
     if (!query) return true;
-    const enName = i.name.toLowerCase();
-    const elName = (typeof ISLAND_NAMES_EL !== 'undefined' && ISLAND_NAMES_EL[i.key]) ? ISLAND_NAMES_EL[i.key].toLowerCase() : '';
+    const enName = _foldName(i.name);
+    const elName = (typeof ISLAND_NAMES_EL !== 'undefined' && ISLAND_NAMES_EL[i.key]) ? _foldName(ISLAND_NAMES_EL[i.key]) : '';
     return enName.includes(query) || elName.includes(query) || i.island_group.toLowerCase().includes(query);
   });
   const col = sortState.col, asc = sortState.asc;
@@ -7733,7 +7733,9 @@ function buildSectionNav() {
    where the thumb is. Search opens a full-screen island list grouped by
    region — the keyboard only appears if you tap "Type a name".
 ============================================================ */
-function _mhNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function _mhNorm(s) { return _foldName(s); }
+/* Island names compare without accents, and ς = σ, so "μηλος" finds Μήλος (Dec 2026). */
+function _foldName(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ς/g, 'σ').trim(); }
 let _whatsOn = null, _whatsOnMonth = 0;   // whats-on.json + month it was read for
 let _mhPicks = null;                       // phones: { keys, label, photos, lang } from renderMapRail
 let _mhPool = [];                          // every island tagged good this month, best first (picks follow the filters)

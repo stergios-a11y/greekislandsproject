@@ -382,10 +382,11 @@ FILTER_JS = r'''<script>
   var q=function(s,r){return (r||document).querySelector(s)},qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   var cards=qa('.fv-card'),islSel=q('#fv-island'),typeChips=qa('.fv-chip'),search=q('#fv-q'),clearBtn=q('#fv-clear'),countEl=q('#fv-count'),noRes=q('#fv-noresults');
   var type='';
+  function fold(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u03c2/g,'\u03c3').trim()}
   function apply(){
-    var isl=islSel?islSel.value:'',s=(search?search.value:'').trim().toLowerCase(),n=0;
+    var isl=islSel?islSel.value:'',s=fold(search?search.value:''),n=0;
     cards.forEach(function(c){
-      var ok=(!isl||c.getAttribute('data-island')===isl)&&(!type||c.getAttribute('data-type')===type)&&(!s||c.textContent.toLowerCase().indexOf(s)>-1);
+      var ok=(!isl||c.getAttribute('data-island')===isl)&&(!type||c.getAttribute('data-type')===type)&&(!s||fold(c.textContent).indexOf(s)>-1);
       c.classList.toggle('is-hidden',!ok);if(ok)n++;
     });
     qa('.fv-day').forEach(function(d){var el=d.nextElementSibling;d.classList.toggle('is-hidden',!el||!qa('.fv-card:not(.is-hidden)',el).length)});

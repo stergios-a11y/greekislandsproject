@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://aegeanblueprint.com/og-image.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FMFWLRM2J9"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FMFWLRM2J9');</script>
-<link rel="stylesheet" href="/style.css?v=146">
+<link rel="stylesheet" href="/style.css?v=147">
 <script async data-cfasync="false" data-noptimize="1" data-no-defer="1" src="https://emrldtp.com/NTUxOTU3.js?t=551957"></script>
 <meta name="robots" content="noindex,follow">
 <style>
@@ -197,10 +197,11 @@ html.dark .fv-when,html.dark .fv-cal td:first-child{color:#F07050}
   var q=function(s,r){return (r||document).querySelector(s)},qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   var cards=qa('.fv-card'),islSel=q('#fv-island'),typeChips=qa('.fv-chip'),search=q('#fv-q'),clearBtn=q('#fv-clear'),countEl=q('#fv-count'),noRes=q('#fv-noresults');
   var type='';
+  function fold(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u03c2/g,'\u03c3').trim()}
   function apply(){
-    var isl=islSel?islSel.value:'',s=(search?search.value:'').trim().toLowerCase(),n=0;
+    var isl=islSel?islSel.value:'',s=fold(search?search.value:''),n=0;
     cards.forEach(function(c){
-      var ok=(!isl||c.getAttribute('data-island')===isl)&&(!type||c.getAttribute('data-type')===type)&&(!s||c.textContent.toLowerCase().indexOf(s)>-1);
+      var ok=(!isl||c.getAttribute('data-island')===isl)&&(!type||c.getAttribute('data-type')===type)&&(!s||fold(c.textContent).indexOf(s)>-1);
       c.classList.toggle('is-hidden',!ok);if(ok)n++;
     });
     qa('.fv-day').forEach(function(d){var el=d.nextElementSibling;d.classList.toggle('is-hidden',!el||!qa('.fv-card:not(.is-hidden)',el).length)});
