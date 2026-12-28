@@ -448,7 +448,7 @@ const UI_TEXT = {
   'about3.afford.5': { en: 'Cheap — Ikaria, Lemnos', el: 'Φθηνό — Ικαρία, Λήμνος' },
   'about3.afford.1': { en: 'Mykonos prices', el: 'Τιμές Μυκόνου' },
   'about3.car.5': { en: 'No car needed — Hydra, Symi', el: 'Δεν χρειάζεσαι αυτοκίνητο — Ύδρα, Σύμη' },
-  'about3.car.1': { en: 'Car essential — Crete, Naxos', el: 'Το αυτοκίνητο είναι απαραίτητο — Κρήτη, Νάξος' },
+  'about3.car.1': { en: 'Car essential — Crete, Karpathos', el: 'Το αυτοκίνητο είναι απαραίτητο — Κρήτη, Κάρπαθος' },
   'about3.score.note': { en: 'Scores reflect peak season and can\'t capture crowds or taste — the island pages cover that.', el: 'Οι βαθμοί αφορούν την υψηλή σεζόν και δεν αποτυπώνουν τον κόσμο ή τα γούστα — αυτά τα λένε οι σελίδες των νησιών.' },
   'about3.print.title': { en: 'Small print', el: 'Τα ψιλά γράμματα' },
   'about3.print.aff': { en: 'Ferry and car-hire links are affiliate links: I earn a small commission at no cost to you. Nobody pays to be listed or scored.', el: 'Τα links για πλοία και ενοικίαση αυτοκινήτου είναι affiliate: παίρνω μια μικρή προμήθεια χωρίς επιπλέον κόστος για σένα. Κανείς δεν πληρώνει για να εμφανιστεί ή να βαθμολογηθεί.' },
@@ -544,7 +544,7 @@ const UI_TEXT = {
   'mission.rubric.car.desc': { en: 'How well the island works without a car. Not needing one is less money and less hassle, so 5 is best.', el: 'Πόσο καλά λειτουργεί το νησί χωρίς αυτοκίνητο. Το να μην το χρειάζεσαι σημαίνει λιγότερα έξοδα και λιγότερη φασαρία, γι\' αυτό το 5 είναι το καλύτερο.' },
   'mission.rubric.car.5': { en: 'Fully car-free. You walk or take the local bus. Hydra, Koufonisia, Symi.', el: 'Πλήρως χωρίς αυτοκίνητο. Πας με τα πόδια ή με το τοπικό λεωφορείο. Ύδρα, Κουφονήσια, Σύμη.' },
   'mission.rubric.car.3': { en: 'Buses cover the basics; a car opens up beaches. Useful, not required.', el: 'Τα λεωφορεία καλύπτουν τα βασικά· το αυτοκίνητο ανοίγει παραλίες. Χρήσιμο, όχι απαραίτητο.' },
-  'mission.rubric.car.1': { en: 'A car is essential. The island only opens up if you drive. Crete, Naxos, Lefkada.', el: 'Το αυτοκίνητο είναι απαραίτητο. Το νησί ανοίγεται μόνο αν οδηγείς. Κρήτη, Νάξος, Λευκάδα.' },
+  'mission.rubric.car.1': { en: 'A car is essential. The island only opens up if you drive. Crete, Karpathos, Kefalonia.', el: 'Το αυτοκίνητο είναι απαραίτητο. Το νησί ανοίγεται μόνο αν οδηγείς. Κρήτη, Κάρπαθος, Κεφαλονιά.' },
 
   // Overall
   'mission.overall.title': { en: 'The overall number', el: 'Ο συνολικός αριθμός' },

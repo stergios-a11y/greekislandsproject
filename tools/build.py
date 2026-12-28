@@ -31,6 +31,7 @@ STEPS = [
     ('collections', 'build_collections'),
     ('trip_cost', 'build_costs'),
     ('trip_cost', 'build_trip_cost'),
+    (None, 'build_legal'),
     (None, 'smoke'),          # static checks of every page in the sitemap
 ]
 

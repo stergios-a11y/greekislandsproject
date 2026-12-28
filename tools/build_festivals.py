@@ -248,13 +248,13 @@ def breadcrumb_jsonld(lang, crumbs):
 
 CSS = '''<style>
 .fv-page{max-width:1060px;margin:0 auto;padding:26px 22px 60px}
-.fv-page h1{font-family:var(--font-ui,Georgia),serif;font-size:34px;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.fv-page h1{font-family:var(--font-display,Georgia),serif;font-size:34px;line-height:1.15;margin:0 0 8px;text-wrap:balance}
 .fv-lede{color:var(--ink-2,#2E3D50);font-size:16px;line-height:1.6;max-width:760px;margin:0 0 18px}
 .fv-stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--ink-3,#637080);margin:0 0 22px}
 .fv-stats b{color:var(--ink,#1A2332);font-size:15px}
 .fv-strip{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
 .fv-strip a{font-size:13px;font-weight:700;color:var(--primary-dark,#076880);text-decoration:none;background:var(--primary-pale,#E8F7FB);border-radius:999px;padding:6px 12px;white-space:nowrap}
-.fv-strip a.on{background:var(--primary,#0B8FAC);color:#fff}
+.fv-strip a.on{background:#0A7F9A;color:#fff}
 .fv-strip a small{font-weight:600;opacity:.75;margin-left:3px}
 .fv-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px;position:sticky;top:0;z-index:5;background:var(--surface,#FFFBF5);padding:10px 0;border-bottom:1px solid var(--border,#EAE4DC)}
 .fv-controls select,.fv-controls input{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--border-2,#D8CEC2);border-radius:10px;background:var(--white,#fff);color:inherit}
@@ -265,7 +265,12 @@ CSS = '''<style>
 .fv-clear{cursor:pointer;border:none;background:none;color:var(--primary-dark,#076880);font-weight:700;font-size:13px;padding:8px}
 .fv-count{font-size:13px;color:var(--ink-3,#637080);margin-left:auto}
 .fv-section{margin:0 0 36px}
-.fv-section>h2{font-family:var(--font-ui,Georgia),serif;font-size:24px;margin:0 0 4px;padding-bottom:6px;border-bottom:2px solid var(--primary,#0B8FAC);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fv-section>h2{font-family:var(--font-display,Georgia),serif;font-size:24px;margin:0 0 4px;padding-bottom:6px;border-bottom:2px solid var(--primary,#0B8FAC);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#fv-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin:14px 0 26px}#fv-all[hidden]{display:none}
+#fv-all p{grid-column:1/-1;margin:4px 0;color:var(--ink-3,#637080);font-size:13.5px}
+.fv-hit{display:block;background:var(--white,#fff);border:1px solid var(--border,#EAE4DC);border-radius:12px;padding:11px 14px;text-decoration:none;color:inherit}
+.fv-hit:hover{border-color:var(--primary,#0B8FAC)}.fv-hit small{display:block;font-size:12px;font-weight:800;color:var(--primary-dark,#076880)}
+.fv-hit b{display:block;font:800 15px/1.35 var(--font-ui,sans-serif)}.fv-hit span{font-size:13px;color:var(--ink-3,#637080)}
 .fv-section>h2 small{font-size:14px;font-weight:600;color:var(--ink-3,#637080)}
 .fv-section>h2 a.fv-more{margin-left:auto;font-size:13.5px;color:var(--primary-dark,#076880);text-decoration:none;font-weight:700}
 .fv-day{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3,#637080);margin:18px 0 8px}
@@ -328,12 +333,12 @@ html.dark .fv-focus{background:#1F2530;border-color:#2E3644;border-top-color:#F0
 .fv-hero h1,.fv-hero .fv-hero-t,.fv-hero .fv-lede{text-shadow:0 2px 12px rgba(0,0,0,.55)}
 .fv-hero svg{display:block;width:calc(100% + 44px);margin:0 -22px;height:auto}
 .fv-hero .fv-bunt{margin-top:-30px}
-.fv-page .fv-hero h1{font:800 12px/1.4 var(--font-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--warm-light,#FCDDD3);margin:6px 0 6px}
-.fv-hero .fv-hero-t{color:#fff;font-family:var(--font-display,Georgia),serif;font-size:40px;font-weight:700;line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.fv-hero .fv-hero-t{font:800 12px/1.4 var(--font-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#FCDDD3;margin:6px 0 6px}
+.fv-page .fv-hero h1{color:#fff;font-family:var(--font-display,Georgia),serif;font-size:40px;font-weight:700;line-height:1.1;margin:0 0 10px;text-wrap:balance}
 .fv-hero .fv-lede{color:rgba(255,255,255,.9);margin:0 auto 16px;max-width:660px}
 .fv-hero .fv-stats{justify-content:center;gap:8px;color:rgba(255,255,255,.88);margin:0 0 18px}
 .fv-hero .fv-stats span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px}
-.fv-hero .fv-stats b{color:var(--warm-light,#FCDDD3)}
+.fv-hero .fv-stats b{color:#FCDDD3}
 .fv-hero .fv-pick{max-width:600px;margin:0 auto;background:#fff;border:0;border-radius:16px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.35);text-align:left;color:var(--ink,#1A2332)}
 .fv-hero .fv-pick label{font-size:18px}
 .fv-hero .fv-pick button{background:var(--warm,#E8522A)}
@@ -361,12 +366,12 @@ html.dark .fv-hero .fv-pick{background:#1F2530;color:#E8EDF2}
 .fv-body.has-tab{display:grid;grid-template-columns:50px minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:12px;row-gap:4px}
 .fv-body.has-tab>*:not(.fv-tab){grid-column:2}
 .fv-tab{grid-column:1;grid-row:1/span 4;align-self:start;border:1px solid var(--border,#EAE4DC);border-radius:10px;overflow:hidden;text-align:center;background:var(--white,#fff)}
-.fv-tab span{display:block;background:var(--warm,#E8522A);color:#fff;font:800 10px/1.6 var(--font-ui,sans-serif);letter-spacing:.06em}
+.fv-tab span{display:block;background:#D94A22;color:#fff;font:800 10px/1.6 var(--font-ui,sans-serif);letter-spacing:.06em}
 .fv-tab b{display:block;font-family:var(--font-display,Georgia),serif;font-size:24px;line-height:1.3;color:var(--ink,#1A2332)}
 html.dark .fv-tab{background:#1F2530;border-color:#2C3542} html.dark .fv-tab b{color:#E8EDF2}
 html.dark .fv-group a{background:#1F2530;border-color:#2C3542;color:#E8EDF2}
 @media(max-width:600px){.fv-hero{margin:-18px -14px 24px;padding:0 14px 22px}.fv-hero svg{width:calc(100% + 28px);margin:0 -14px}.fv-hero .fv-bunt{margin-top:-22px}
-  .fv-hero .fv-hero-t{font-size:29px}.fv-bars{gap:3px;height:130px}.fv-bars b{font-size:10px}.fv-bars em{font-size:10.5px;padding:0 3px}
+  .fv-page .fv-hero h1{font-size:29px}.fv-bars{gap:3px;height:130px}.fv-bars b{font-size:10px}.fv-bars em{font-size:10.5px;padding:0 3px}
   .fv-groups{grid-template-columns:1fr}.fv-what{padding:0 18px 18px}.fv-what svg{width:calc(100% + 36px);margin:0 -18px 6px}}
 @media(max-width:700px){.fv-controls{position:static}}
 @media(max-width:600px){.fv-page{padding:18px 14px 44px}.fv-page h1{font-size:27px}.fv-grid{grid-template-columns:1fr}.fv-cal td:first-child{width:110px}}
@@ -383,7 +388,24 @@ FILTER_JS = r'''<script>
   var cards=qa('.fv-card'),islSel=q('#fv-island'),typeChips=qa('.fv-chip'),search=q('#fv-q'),clearBtn=q('#fv-clear'),countEl=q('#fv-count'),noRes=q('#fv-noresults');
   var type='';
   function fold(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u03c2/g,'\u03c3').trim()}
+  // Hub: only ~80 cards are on the page, so any filter searches the full list instead.
+  var all=q('#fv-all'),rows=null,wait=false;
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+  function hub(){
+    var s=fold(search?search.value:''),on=!!(s||type),secs=qa('.fv-section[data-auto]');
+    if(!on){all.hidden=true;secs.forEach(function(x){x.classList.remove('is-hidden')});if(noRes)noRes.style.display='none';if(countEl)countEl.textContent=total;return}
+    if(!rows){if(!wait){wait=true;fetch(all.getAttribute('data-src')).then(function(r){return r.json()}).then(function(j){
+        rows=j.map(function(r){return {r:r,h:fold(r.slice(3,9).join(' '))}});hub()}).catch(function(){all=null;apply()})}return}
+    var el=all.getAttribute('data-el')==='1'?1:0,words=s.split(/\s+/).filter(Boolean),hit=rows.filter(function(x){return (!type||x.r[2]===type)&&words.every(function(w){return x.h.indexOf(w)>-1})});
+    secs.forEach(function(x){x.classList.add('is-hidden')});
+    all.innerHTML=hit.slice(0,60).map(function(x){var r=x.r,v=r[7+el],nm=r[5+el];if(v&&nm.toLowerCase().indexOf(v.toLowerCase())>-1)v='';
+      return '<a class="fv-hit" href="'+(el?'/el':'')+'/festivals/'+r[0]+'/#'+esc(r[1])+'"><small>'+esc(r[3+el])+'</small><b>'+esc(nm)+'</b><span>'+esc(r[9+el])+(v?' · '+esc(v):'')+'</span></a>'}).join('')
+      +(hit.length>60?'<p>+'+(hit.length-60)+' '+all.getAttribute('data-more')+'</p>':'');
+    all.hidden=!hit.length;if(countEl)countEl.textContent=hit.length;if(noRes)noRes.style.display=hit.length?'none':'block';
+  }
+  var total=countEl?countEl.textContent:'';
   function apply(){
+    if(all)return hub();
     var isl=islSel?islSel.value:'',s=fold(search?search.value:''),n=0;
     cards.forEach(function(c){
       var ok=(!isl||c.getAttribute('data-island')===isl)&&(!type||c.getAttribute('data-type')===type)&&(!s||fold(c.textContent).indexOf(s)>-1);
@@ -428,7 +450,7 @@ def controls(lang, fs, names, with_island=True):
                f'{L(lang, "Island: all", "Νησί: όλα")}</option>{opts}</select>')
     chips = ''.join(f'<button type="button" class="fv-chip" data-type="{t}">{esc(TYPES[t][1 if is_el else 0])}</button>' for t in types)
     return (f'<div class="fv-controls">{sel}'
-            f'<input id="fv-q" type="search" placeholder="{L(lang, "Search a village or saint…", "Ψάξε χωριό ή άγιο…")}">'
+            f'<input id="fv-q" type="search" placeholder="{L(lang, "Search an island, village or saint…", "Ψάξε νησί, χωριό ή άγιο…")}">'
             f'<div class="fv-chips">{chips}</div>'
             f'<button type="button" class="fv-clear" id="fv-clear">{L(lang, "Clear", "Καθαρισμός")}</button>'
             f'<span class="fv-count"><span id="fv-count">{len(fs)}</span> {L(lang, "shown", "εμφανίζονται")}</span></div>'
@@ -732,7 +754,7 @@ def build_hub(flat, names, heroes):
         stats = (f'<div class="fv-stats"><span><b>{n}</b> {L(lang, "festivals", "γιορτές")}</span><span><b>{len(per_island)}</b> {L(lang, "islands", "νησιά")}</span>'
                  f'<span><b>{exact}</b> {L(lang, "with exact dates", "με ακριβή ημερομηνία")}</span><span><b>{sum(1 for f in flat if (f.get("type") or "") == "panigiri")}</b> {L(lang, "village panigiria", "πανηγύρια χωριών")}</span></div>')
         picker = island_picker(lang, per_island, names)
-        hero = (f'<section class="fv-hero">{lights_svg()}{bunting_svg()}<h1>{h1}</h1><p class="fv-hero-t">{hero_t}</p>'
+        hero = (f'<section class="fv-hero">{lights_svg()}{bunting_svg()}<p class="fv-hero-t">{hero_t}</p><h1>{h1}</h1>'
                 f'<p class="fv-lede">{lede}</p>{stats}{picker}</section>')
         body = (f'<main class="fv-page">{hero}'
                 + f'<section class="fv-section" id="bymonth"><h2>{L(lang, "The year in festivals", "Η χρονιά σε γιορτές")}</h2>'
@@ -741,6 +763,7 @@ def build_hub(flat, names, heroes):
                 + what_panel(lang)
                 + soon_block(lang)
                 + controls(lang, flat, names, with_island=False)
+                + f'<div id="fv-all" data-src="/festivals-search.json" data-el="{1 if is_el else 0}" data-more="{L(lang, "more — add a word to narrow it down", "ακόμα — πρόσθεσε μια λέξη για να τα περιορίσεις")}" hidden></div>'
                 + ''.join(sections) + note(lang) + '</main>')
         top = [f for f in flat if f.get('verified') and f['exact']]
         html = (page_head(title, desc, '/festivals/', '/el/festivals/', lang)
@@ -995,6 +1018,11 @@ def main():
     ip, counts = build_islands(flat, names, heroes)
     pairs += ip
     n_ics = 0   # .ics export dropped (Sep 2026): nobody used it and it added 3 MB to every deploy
+    # every festival in both languages, for the search box on the hub (it only shows ~80 cards)
+    rows = [[f['island'], f['slug'], f.get('type') or 'other', names[f['island']][0], names[f['island']][1],
+             f['name'], f.get('name_el') or f['name'], f.get('village') or '', f.get('village_el') or f.get('village') or '',
+             f['when_en'], f['when_el']] for f in flat]
+    (ROOT / 'festivals-search.json').write_text(json.dumps(rows, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     (ROOT / 'festivals-index.json').write_text(json.dumps(counts, separators=(',', ':')), encoding='utf-8')
     n_sm = patch_sitemap(pairs)
     print(f'✓ Festivals: {len(flat)} festivals, season {SEASON_YEAR}; {len(pairs)} page pairs, {len(ip)} island pages, {n_ics} .ics, {n_sm} sitemap entries')

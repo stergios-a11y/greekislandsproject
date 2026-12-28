@@ -41,7 +41,7 @@ CSS = '''<style>
 .cx-row{display:flex;align-items:flex-start;gap:14px;padding:14px 4px;
   border-bottom:1px solid var(--line,#E4E9ED)}
 .cx-row:last-child{border-bottom:0}
-.cx-rank{flex:none;width:26px;font-weight:800;font-size:15px;color:var(--ink-4,#A0ADB8);text-align:right;padding-top:2px}
+.cx-rank{flex:none;width:26px;font-weight:800;font-size:15px;color:var(--ink-4,#687482);text-align:right;padding-top:2px}
 .cx-body{flex:1 1 auto;min-width:0}
 .cx-name{font-weight:800;font-size:16px;margin:0 0 3px}
 .cx-name a{color:var(--ink-1,#1A2332);text-decoration:none}
@@ -61,7 +61,7 @@ CSS = '''<style>
 .cr-island{margin:26px 0 0}
 .cr-island h3{font-size:17px;margin:0 0 8px}
 .cr-island h3 a{color:var(--ink-1,#1A2332);text-decoration:none}
-.cr-island h3 small{font-weight:600;font-size:12.5px;color:var(--ink-4,#A0ADB8)}
+.cr-island h3 small{font-weight:600;font-size:12.5px;color:var(--ink-4,#687482)}
 .cr-list{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.7;color:var(--ink-3,#637080)}
 .cr-list li{padding:2px 0;border-bottom:1px solid var(--line,#EFF3F6)}
 .cr-list li:last-child{border-bottom:0}

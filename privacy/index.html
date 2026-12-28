@@ -31,18 +31,18 @@
   })();
 </script>
 <script>if(localStorage.getItem("darkMode")==="true"){document.documentElement.classList.add("dark");}</script>
-<link rel="stylesheet" href="/style.css?v=149">
+<link rel="stylesheet" href="/style.css?v=150">
 <style>
-  body { background: var(--bg, #FAF5E8); color: var(--ink, #222); font-family: var(--font-ui, Georgia, serif); margin: 0; }
-  .legal-wrap { max-width: 720px; margin: 0 auto; padding: 60px 24px 40px; line-height: 1.7; }
+  .legal-wrap, .legal-footer { font-family: var(--font-body); }
+  .legal-wrap { max-width: 720px; margin: 0 auto; padding: 34px 22px 40px; line-height: 1.7; }
   .legal-wrap h1 { font-size: 2.2rem; margin-top: 0; margin-bottom: 0.4em; }
   .legal-wrap .subtitle { color: var(--ink-2, #666); font-style: italic; margin-bottom: 2.5em; }
-  .legal-wrap h2 { font-size: 1.3rem; margin-top: 2.2em; margin-bottom: 0.6em; }
-  .legal-wrap p, .legal-wrap li { font-size: 1rem; }
+  .legal-wrap h1, .legal-wrap h2 { font-family: var(--font-display); }
+  .legal-wrap h2 { font-size: 1.45rem; margin-top: 2.2em; margin-bottom: 0.6em; }
+  .legal-wrap p, .legal-wrap li { font-size: 1rem; color: var(--ink-2); }
   .legal-wrap ul { padding-left: 1.4em; }
-  .legal-wrap a { color: #0B8FAC; }
-  .legal-wrap .updated { color: var(--ink-3, #888); font-size: 0.85rem; margin-top: 3em; padding-top: 1em; border-top: 1px solid rgba(0,0,0,0.1); }
-  .legal-wrap .home-link { display: inline-block; margin-bottom: 2em; }
+  .legal-wrap a { color: var(--primary-dark); }
+  .legal-wrap .updated { color: var(--ink-3, #888); font-size: 0.85rem; margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--border); }
   .legal-footer { max-width: 720px; margin: 0 auto; padding: 20px 24px 60px; font-size: 0.85rem; color: var(--ink-3, #888); }
   .legal-footer a { color: var(--ink-3, #888); text-decoration: none; margin-right: 1em; }
   .legal-footer a:hover { color: #0B8FAC; }
@@ -51,9 +51,31 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FMFWLRM2J9');</script>
 </head>
 <body>
+<!-- shell:header -->
+<header>
+  <div class="header-content">
+    <a class="logo-wrapper" href="/" style="text-decoration: none;">
+      <img src="/logo-hero.svg" id="site-logo" alt="Aegean Blueprint logo">
+      <span id="brand-text"><span class="brand-word">Aegean</span> <span class="brand-word">Blueprint</span></span>
+    </a>
+    <button type="button" class="menu-toggle" id="menu-toggle-btn" aria-label="Menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="top-nav" id="main-nav">
+      <a href="/#compare" id="nav-compare">Compare</a>
+      <a href="/#match" id="nav-match">Match Me</a>
+      <a href="/trip-cost/" id="nav-tripcost">Trip cost</a>
+      <a href="/#hopping" id="nav-hopping">Ferries &amp; Hopping</a>
+      <a href="/festivals/" id="nav-festivals">Festivals</a>
+      <a href="/#data" id="nav-data">Islands Data</a>
+      <a href="/#mission" id="nav-mission">About</a>
+      <a href="/#shortlist" id="nav-shortlist">⭐ My Shortlist</a>
+    </nav>
+    <a class="lang-toggle-static" href="/el/privacy/"><span style="margin-right: 4px;">🌐</span>EL</a>
+    <button type="button" class="dark-mode-toggle dm-static" aria-label="Toggle dark mode" onclick="var h=document.documentElement,d=!h.classList.contains('dark');h.classList.toggle('dark',d);try{localStorage.setItem('darkMode',d)}catch(e){}"></button>
+  </div>
+</header>
+<script>document.getElementById("menu-toggle-btn").addEventListener("click",function(){var n=document.getElementById("main-nav"),o=n.classList.toggle("open");this.classList.toggle("open",o);this.setAttribute("aria-expanded",o?"true":"false");});if(matchMedia("(max-width:840px)").matches){var dm=document.querySelector(".header-content>.dm-static");if(dm)document.getElementById("main-nav").appendChild(dm);}</script>
+<!-- /shell:header -->
 <div class="legal-wrap">
-
-<p><a href="/" class="home-link">← Back to Aegean Blueprint</a></p>
 
 <h1>Privacy Policy</h1>
 <p class="subtitle">Plain English. No dark patterns. No selling your data.</p>
@@ -76,6 +98,9 @@
   <li><strong>Google Analytics 4</strong> — measures aggregate traffic so the author can see which islands and pages are most read. Google may set cookies to distinguish unique visits. IP addresses are anonymized at the edge before being processed. You can opt out by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a>.</li>
   <li><strong>Google Fonts</strong> — serves the Nunito and Nunito Sans typefaces. When your browser fetches the fonts, Google sees your IP address and User-Agent. Google states this data is logged briefly for security and not used for advertising profiles.</li>
   <li><strong>Cloudinary</strong> — hosts images. Standard CDN logs only.</li>
+  <li><strong>Travelpayouts</strong> — an affiliate network whose script (served from <code>emrldtp.com</code>) loads on every page to verify the site with them. It sees your IP address and browser type, and may set cookies if you follow one of its partner links.</li>
+  <li><strong>MET Norway</strong> — the source of the wind forecast shown for beaches. The site's own server fetches it, so MET Norway does not see you.</li>
+  <li><strong>OSRM</strong> — draws the road lines on some itinerary maps. It sees your IP address and the stops of the route, nothing else.</li>
   <li><strong>CARTO</strong> — serves the map tiles (drawn from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> data) when you open a map. If CARTO is unreachable the map falls back to Esri/ArcGIS tiles. Either provider sees your IP address for the tiles your browser requests.</li>
 </ul>
 <p>The site does not use any other tracking pixel beyond what's listed above.</p>
@@ -103,7 +128,7 @@
 <h2>Contact</h2>
 <p>For privacy questions or any other reason, email: <a href="mailto:stergiosgousios@gmail.com">stergiosgousios@gmail.com</a></p>
 
-<p class="updated">Last updated: 11 September 2026</p>
+<p class="updated">Last updated: 28 December 2026</p>
 
 </div>
 

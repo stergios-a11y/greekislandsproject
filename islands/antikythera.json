@@ -83,8 +83,8 @@
   ]
  },
  "itinerary": {
-  "title": "Antikythera in 1 day (+1 for the lighthouse walk)",
-  "subtitle": "Off the ferry at Potamos, swim at Xiropotamos and off the rocks at Kamarela, walk up to ancient Aegila, dinner of wild goat at Myronas'.",
+  "title": "Antikythera in 2 days",
+  "subtitle": "Day 1: swim at Xiropotamos and off the rocks at Kamarela, walk up to ancient Aegila, dinner at Myronas'. Day 2: the long walk to the Apolytares lighthouse, then an easy swim at Chalara. The ferry runs once or twice a week, so fix your return first.",
   "days": [
    {
     "day": 1,
@@ -160,17 +160,19 @@
       "meal": "Dinner",
       "meal_el": "Δείπνο",
       "area": "Potamos",
-      "area_el": "Ποτάμι",
+      "area_el": "Ποταμός",
       "desc": "<a href=\"https://www.google.com/maps/search/Myronas+Taverna+Antikythera+Potamos\" target=\"_blank\" rel=\"noopener\">Myronas'</a> in Potamos is the island's one taverna — and all the better for it, with whatever's fresh that day.",
       "desc_el": "Ο <a href=\"https://www.google.com/maps/search/Myronas+Taverna+Antikythera+Potamos\" target=\"_blank\" rel=\"noopener\">Μύρωνας</a> στον Ποταμό είναι η μοναδική ταβέρνα του νησιού — και τόσο το καλύτερο, με ό,τι είναι φρέσκο εκείνη τη μέρα.",
       "after": "Kamarela (rocky coast)"
      }
-    ]
+    ],
+    "overnight": "Potamos",
+    "overnight_el": "Ποταμός"
    },
    {
     "day": 2,
-    "title": "If you stay on: the Apolytares lighthouse walk",
-    "title_el": "Αν μείνεις παραπάνω: πεζοπορία στον φάρο Απολυτάρες",
+    "title": "Apolytares Lighthouse Walk & a Swim at Chalara",
+    "title_el": "Πεζοπορία στον Φάρο Απολυτάρες & Μπάνιο στη Χαλαρά",
     "km": 10,
     "drive_mins": 0,
     "overnight": "Potamos",
@@ -187,14 +189,38 @@
       "wiki": "https://www.google.com/maps/search/?api=1&query=35.82353,23.32466",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1794173028/FAROS-apolitara_mhvwec.jpg",
       "photo_credit": null,
-      "desc": "A full-day walk for a second day: the path runs from Potamos to Cape Apolytares, the southern tip of the island, where a 23-metre stone lighthouse has stood since 1926. Allow about 2.5–3 hours each way. There is no shade and no water on the way — start at first light, carry at least 2–3 litres each, a hat and proper shoes, and tell Myronas' where you're going. Wild, empty country; in spring and autumn watch for migrating birds and Eleonora's falcons.",
-      "desc_el": "Ολοήμερη πεζοπορία για δεύτερη μέρα: το μονοπάτι πάει από τον Ποταμό στο ακρωτήρι Απολυτάρες, το νοτιότερο άκρο του νησιού, όπου στέκει από το 1926 ένας πέτρινος φάρος 23 μέτρων. Υπολόγισε περίπου 2,5–3 ώρες για κάθε κατεύθυνση. Δεν υπάρχει σκιά ούτε νερό στη διαδρομή — ξεκίνα με το πρώτο φως, πάρε τουλάχιστον 2–3 λίτρα ο καθένας, καπέλο και κανονικά παπούτσια, και πες στου Μύρωνα πού πας. Άγριο, έρημο τοπίο· την άνοιξη και το φθινόπωρο πρόσεχε για αποδημητικά πουλιά και μαυροπετρίτες."
+      "desc": "The big walk of the island: the path runs from Potamos to Cape Apolytares, the southern tip of the island, where a 23-metre stone lighthouse has stood since 1926. Allow about 2.5–3 hours each way. There is no shade and no water on the way — start at first light, carry at least 2–3 litres each, a hat and proper shoes, and tell Myronas' where you're going. Wild, empty country; in spring and autumn watch for migrating birds and Eleonora's falcons.",
+      "desc_el": "Η μεγάλη πεζοπορία του νησιού: το μονοπάτι πάει από τον Ποταμό στο ακρωτήρι Απολυτάρες, το νοτιότερο άκρο του νησιού, όπου στέκει από το 1926 ένας πέτρινος φάρος 23 μέτρων. Υπολόγισε περίπου 2,5–3 ώρες για κάθε κατεύθυνση. Δεν υπάρχει σκιά ούτε νερό στη διαδρομή — ξεκίνα με το πρώτο φως, πάρε τουλάχιστον 2–3 λίτρα ο καθένας, καπέλο και κανονικά παπούτσια, και πες στου Μύρωνα πού πας. Άγριο, έρημο τοπίο· την άνοιξη και το φθινόπωρο πρόσεχε για αποδημητικά πουλιά και μαυροπετρίτες."
+     },
+     {
+      "name": "Chalara Beach",
+      "name_el": "Παραλία Χαλαρά",
+      "lat": 35.8818,
+      "lng": 23.2902,
+      "type": "beach",
+      "time": "15:30",
+      "wiki": "https://www.google.com/maps/search/?api=1&query=35.8818,23.2902",
+      "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1794172610/%CF%87%CE%B1%CE%BB%CE%B1%CF%81%CE%B1_g5ylay.jpg",
+      "photo_credit": null,
+      "desc": "Back in Potamos for the easiest swim on the island: a narrow strip of sand and pebbles in the sheltered harbour, with calm, clear water. After five or six hours on foot you will not want to walk any further.",
+      "desc_el": "Πίσω στον Ποταμό για το πιο εύκολο μπάνιο του νησιού: μια στενή λωρίδα άμμου και βότσαλου μέσα στο προστατευμένο λιμάνι, με ήρεμα, διάφανα νερά. Μετά από πέντε-έξι ώρες περπάτημα δεν θα θέλεις να πας πιο μακριά."
+     }
+    ],
+    "food": [
+     {
+      "meal": "Dinner",
+      "meal_el": "Δείπνο",
+      "area": "Potamos",
+      "area_el": "Ποταμός",
+      "desc": "<a href=\"https://www.google.com/maps/search/Myronas+Taverna+Antikythera+Potamos\" target=\"_blank\" rel=\"noopener\">Myronas'</a> again, a few steps from the beach. Take food for the lighthouse walk with you: there is nothing to buy on the way.",
+      "desc_el": "Πάλι στον <a href=\"https://www.google.com/maps/search/Myronas+Taverna+Antikythera+Potamos\" target=\"_blank\" rel=\"noopener\">Μύρωνα</a>, λίγα βήματα από την παραλία. Για την πεζοπορία πάρε φαγητό μαζί σου: στη διαδρομή δεν υπάρχει τίποτα.",
+      "after": "Chalara Beach"
      }
     ]
    }
   ],
-  "title_el": "Αντικύθηρα σε 1 μέρα (+1 για τον φάρο)",
-  "subtitle_el": "Άφιξη με το πλοίο στον Ποταμό, μπάνιο στον Ξηροπόταμο και στα βράχια της Καμαρέλας, ανάβαση στην αρχαία Αίγιλα, δείπνο με αγριοκάτσικο στου Μύρωνα."
+  "title_el": "Αντικύθηρα σε 2 μέρες",
+  "subtitle_el": "Μέρα 1: μπάνιο στον Ξηροπόταμο και στα βράχια της Καμαρέλας, ανάβαση στην αρχαία Αίγιλα, δείπνο στου Μύρωνα. Μέρα 2: η μεγάλη πεζοπορία στον φάρο Απολυτάρες και μετά ένα ξεκούραστο μπάνιο στη Χαλαρά. Το πλοίο περνά μία-δύο φορές την εβδομάδα, οπότε κανόνισε πρώτα την επιστροφή."
  },
  "beaches": [
   {

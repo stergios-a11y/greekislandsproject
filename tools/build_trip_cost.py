@@ -390,7 +390,7 @@ html.dark .tc-swap-b{{border-color:#60D8F0}}
 .tc-head p{{color:var(--ink-3,#637080);font-size:14.5px;margin-top:6px;max-width:680px}}
 .tc-grid{{display:grid;grid-template-columns:1fr 380px;gap:24px;margin-top:22px;align-items:start}}
 .tc-ctrl{{background:var(--card-bg,#fff);border-radius:16px;box-shadow:0 4px 18px rgba(26,35,50,.09);padding:16px 18px;margin-bottom:14px}}
-.tc-subl{{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-4,#A0ADB8);margin:0 0 8px}}
+.tc-subl{{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-4,#687482);margin:0 0 8px}}
 .tc-ctrl h3{{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3,#637080);margin:0 0 10px}}
 .tc-chips{{display:flex;gap:8px;flex-wrap:wrap}}
 .tc-chip{{border:1.5px solid rgba(26,35,50,.13);background:var(--card-bg,#fff);border-radius:14px;padding:7px 15px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink-2,#2E3D50);user-select:none}}
@@ -412,7 +412,7 @@ html.dark .tc-swap-b{{border-color:#60D8F0}}
 .tc-swap{{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-top:1px dashed var(--line,#E4EBF0)}}
 .tc-swap:first-of-type{{border-top:none}}
 .tc-swap-t{{flex:1 1 150px;font-size:14px}}
-.tc-swap-t small{{color:var(--ink-4,#A0ADB8);font-weight:600}}
+.tc-swap-t small{{color:var(--ink-4,#687482);font-weight:600}}
 .tc-swap-d{{font-size:13px;white-space:nowrap}}
 .tc-swap-b{{border:1.5px solid #076880;background:transparent;color:#076880;font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:9px;cursor:pointer}}
 .tc-swap-b:hover{{background:#076880;color:#fff}}
@@ -430,7 +430,7 @@ html.dark .tc-swap-b{{border-color:#60D8F0}}
 .tc-n{{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-2,#2E3D50)}}
 .tc-n button{{width:24px;height:24px;border:1.5px solid #C8EEF5;background:var(--card-bg,#fff);border-radius:50%;cursor:pointer;font-weight:800;color:#076880}}
 .tc-warn{{font-size:11.5px;color:#C6421F;margin-top:6px;font-weight:700}}
-.tc-x{{border:0;background:transparent;color:var(--ink-4,#A0ADB8);font-size:17px;cursor:pointer;align-self:flex-start}}
+.tc-x{{border:0;background:transparent;color:var(--ink-4,#687482);font-size:17px;cursor:pointer;align-self:flex-start}}
 .tc-add{{display:flex;gap:8px;align-items:center;margin:10px 0 0 40px;flex-wrap:wrap;position:relative}}
 .tc-add>span{{font-size:12.5px;font-weight:800;color:var(--ink-3,#637080)}}
 .tc-addbtn{{border:1.5px dashed #0B8FAC;background:rgba(232,247,251,.9);color:#076880;border-radius:999px;padding:6px 14px;font-weight:800;font-size:12.5px;cursor:pointer}}
@@ -445,7 +445,7 @@ button.tc-sw{{background:none;border:0;padding:0;text-align:left}}
 .tc-ss{{font-size:12px;color:var(--ink-3,#637080);margin-bottom:14px}}
 .tc-li{{display:grid;grid-template-columns:22px 1fr 96px;column-gap:8px;align-items:start;padding:9px 0;border-bottom:1px dashed rgba(26,35,50,.12);font-size:13.5px}}
 .tc-li .lbl{{color:var(--ink-2,#2E3D50);font-weight:600;min-width:0}}
-.tc-li .lbl small{{display:block;color:var(--ink-4,#A0ADB8);font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis}}
+.tc-li .lbl small{{display:block;color:var(--ink-4,#687482);font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis}}
 .tc-li .amt{{font-weight:800;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-1,#1A2332)}}
 .tc-li .bk{{grid-column:2/4;justify-self:end;margin-top:5px;font-size:11px;font-weight:800;color:#C6421F;white-space:nowrap;text-decoration:none;background:#FEF2EE;padding:3px 9px;border-radius:999px}}
 .tc-tot{{display:flex;align-items:baseline;margin-top:14px}}
@@ -454,7 +454,7 @@ button.tc-sw{{background:none;border:0;padding:0;text-align:left}}
 .tc-pp{{text-align:right;font-size:12px;color:var(--ink-3,#637080);margin-top:2px}}
 .tc-assume{{margin-top:14px;background:rgba(232,247,251,.9);border-radius:12px;padding:11px 13px;font-size:11.5px;color:var(--ink-2,#2E3D50);line-height:1.55}}
 .tc-assume b{{color:#076880}}
-.tc-honest{{margin-top:10px;font-size:11px;color:var(--ink-4,#A0ADB8);font-style:italic;line-height:1.5}}
+.tc-honest{{margin-top:10px;font-size:11px;color:var(--ink-4,#687482);font-style:italic;line-height:1.5}}
 .tc-ctas{{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}}
 .tc-ctas .aff-note{{flex-basis:100%;width:100%;margin:6px 0 0;font-size:.72rem;line-height:1.35;text-align:center;color:#8a939f}}
 .tc-ctas .aff-note a{{color:inherit;text-decoration:underline}}
@@ -469,7 +469,7 @@ button.tc-sw{{background:none;border:0;padding:0;text-align:left}}
   align-items:center;gap:12px;text-decoration:none;box-sizing:border-box;width:100%;max-width:100vw}}
 .tc-stick>span:first-child{{min-width:0;flex:1 1 auto}}
 .tc-stick .go{{flex:0 0 auto}}
-.tc-stick .k{{font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-4,#A0ADB8)}}
+.tc-stick .k{{font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-4,#687482)}}
 .tc-stick .v{{font-family:'Nunito',sans-serif;font-weight:800;font-size:22px;color:#076880;line-height:1.1}}
 .tc-stick .s{{font-size:12px;color:var(--ink-3,#637080)}}
 .tc-stick .go{{margin-left:auto;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:#fff;background:#0B8FAC;border-radius:999px;padding:9px 14px;white-space:nowrap}}
@@ -477,7 +477,7 @@ button.tc-sw{{background:none;border:0;padding:0;text-align:left}}
 .seo-footer{{font-size:13px;color:var(--ink-3,#637080)}}
 .seo-footer a{{color:#0B8FAC;text-decoration:none}}
 .tc-h{{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink-1,#1A2332)!important}}
-.tc-h small{{margin-left:auto;font-size:12px;font-weight:600;color:var(--ink-4,#A0ADB8)}}
+.tc-h small{{margin-left:auto;font-size:12px;font-weight:600;color:var(--ink-4,#687482)}}
 .tc-addrow{{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;position:relative}}
 .tc-grid>div{{min-width:0}}
 .tc-addrow .tc-f-isl{{flex:1 1 200px;max-width:100%}}
@@ -489,15 +489,15 @@ button.tc-sw{{background:none;border:0;padding:0;text-align:left}}
 .tc-gopt{{display:block;border:1.5px solid rgba(26,35,50,.13);border-radius:12px;padding:10px 12px;background:var(--card-bg,#fff);font-size:13.5px;color:var(--ink-2,#2E3D50);cursor:pointer}}
 .tc-gopt.on{{border-color:#0B8FAC;background:rgba(200,238,245,.35)}}
 .tc-gopt input{{accent-color:#0B8FAC;margin-right:4px}}
-.tc-gopt small{{display:block;margin:3px 0 0 22px;color:var(--ink-4,#A0ADB8);font-size:12px;font-weight:600}}
+.tc-gopt small{{display:block;margin:3px 0 0 22px;color:var(--ink-4,#687482);font-size:12px;font-weight:600}}
 .tc-gopt.off{{opacity:.55}}
 .tc-seg button{{font-size:12.5px;font-weight:700;padding:5px 10px;color:var(--ink-3,#637080)}}
 .tc-seg button.on{{color:#076880}}
 .tc-vlbl{{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}}
 .tc-vlbl .tc-seg{{flex-wrap:wrap;border-radius:14px;max-width:100%}}
 @media(max-width:480px){{.tc-card{{flex-wrap:wrap}}.tc-card img{{width:64px;height:64px}}.tc-vlbl{{display:flex;width:100%}}.tc-vlbl .tc-seg{{display:grid;grid-template-columns:1fr 1fr;width:100%}}.tc-seg button{{padding:6px 8px;font-size:12px;text-align:center}}}}
-.tc-vlbl>small{{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-4,#A0ADB8)}}
-.tc-li.nc .amt{{text-decoration:line-through;color:var(--ink-4,#A0ADB8)}}
+.tc-vlbl>small{{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-4,#687482)}}
+.tc-li.nc .amt{{text-decoration:line-through;color:var(--ink-4,#687482)}}
 .tc-nocar{{display:block;width:100%;font-size:12px;font-weight:700;color:#C6421F;margin:2px 0 4px}}
 .tc-li.nc .lbl small b{{color:#C6421F;font-weight:800}}
 .tc-tot{{margin-top:0;margin-bottom:2px}}
@@ -508,7 +508,7 @@ button.tc-sw{{background:none;border:0;padding:0;text-align:left}}
 .tc-f-isl{{position:relative;max-width:340px}}
 .tc-f-isl .tc-search{{width:100%}}
 #tc-isug,#tc-sug{{position:absolute;top:100%;left:0;right:0;z-index:30}}
-.tc-note{{margin-top:8px;font-size:12.5px;color:var(--ink-4,#A0ADB8)}}
+.tc-note{{margin-top:8px;font-size:12.5px;color:var(--ink-4,#687482)}}
 .tc-advbody{{padding:2px 0 4px}}
 .tc-advrow{{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:16px}}
 
@@ -591,7 +591,7 @@ html.dark .tc-seg2{{background:rgba(255,255,255,.07)}}html.dark .tc-seg2 button.
 .tc-xtra{{display:grid;gap:8px;margin:14px 0 4px;padding:12px;border-radius:12px;background:var(--surface,#FFFBF5);border:1px solid var(--border,#EAE4DC)}}
 .tc-xtra .tc-sw{{color:var(--ink-1,#1A2332);font-size:13.5px;align-items:flex-start}}
 .tc-xtra .tc-sw .s{{margin-top:2px}}
-.tc-xtra .tc-sw small{{display:block;font-weight:600;font-size:11.5px;color:var(--ink-4,#A0ADB8)}}
+.tc-xtra .tc-sw small{{display:block;font-weight:600;font-size:11.5px;color:var(--ink-4,#687482)}}
 html.dark .tc-xtra{{background:#1A2029;border-color:rgba(255,255,255,.1)}}
 html.dark .tc-xtra .tc-sw{{color:#EEF2F5}}
 .tc-grid{{margin-top:18px}}
@@ -604,7 +604,7 @@ html.dark .tc-xtra .tc-sw{{color:#EEF2F5}}
 .tc-rn{{min-width:0}}.tc-rn b{{display:block;font-family:'Alegreya',serif;font-size:18px;line-height:1.15;color:var(--ink-1,#1A2332)}}
 .tc-rn small{{display:block;font-size:12px;color:var(--ink-3,#637080);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .tc-rn small i{{font-style:normal;color:var(--primary,#0B8FAC);font-weight:700}}
-.tc-rn .chev{{color:var(--ink-4,#A0ADB8);font-size:11px;margin-left:5px;display:inline-block;transition:transform .15s;font-family:sans-serif}}
+.tc-rn .chev{{color:var(--ink-4,#687482);font-size:11px;margin-left:5px;display:inline-block;transition:transform .15s;font-family:sans-serif}}
 .tc-row.open .tc-rn .chev{{transform:rotate(180deg)}}
 .tc-row .tc-n{{gap:6px;white-space:nowrap}}
 .tc-row .tc-n b{{font-size:14px;color:var(--ink-1,#1A2332);min-width:14px;text-align:center}}
@@ -1100,7 +1100,7 @@ function renderSwaps(){{
     const v0=cur.v,curStay=stayCost(cur.k,i,v0),curTot=ISL[cur.k].tot,curB=ISL[cur.k].b;
     let save=null,up=null;
     Object.keys(ISL).forEach(k=>{{
-      if(inTrip(k)||!fitsExcept(i,k))return;
+      if(inTrip(k)||ISL[k].g!==ISL[cur.k].g||!fitsExcept(i,k))return;
       const v=(v0&&ISL[k].car)?v0:'';
       const dM=Math.round(stayCost(k,i,v)-curStay),dT=+(ISL[k].tot-curTot).toFixed(1),dB=+(ISL[k].b-curB).toFixed(1);
       if(dM<=-60&&dT>=-0.4){{if(!save||dM<save.dM)save={{i,k,dM,dT,dB,kind:'save',score:-dM}};}}
@@ -1126,7 +1126,7 @@ function renderSwaps(){{
   }}).join('');
   box.innerHTML=`<div class="tc-ctrl tc-swaps-box">
     <h3 style="margin-bottom:2px">${{T.swaps_title}}</h3>
-    <div style="font-size:12.5px;color:var(--ink-4,#A0ADB8);margin-bottom:10px">${{T.swaps_sub}}</div>
+    <div style="font-size:12.5px;color:var(--ink-4,#687482);margin-bottom:10px">${{T.swaps_sub}}</div>
     ${{chips}}</div>`;
 }}
 
@@ -1186,8 +1186,8 @@ function renderSug(){{
   hits=q
     ?hits.sort((a,b)=>((norm(iname(a)).startsWith(q)?0:1)-(norm(iname(b)).startsWith(q)?0:1))||distTo(a)-distTo(b))
     :hits.sort((a,b)=>distTo(a)-distTo(b)||iname(a).localeCompare(iname(b), LANG));
-  let html=hits.map(k=>`<button type="button" data-k="${{k}}">${{iname(k)}} <small style="color:var(--ink-4,#A0ADB8)">${{GNAME[ISL[k].g]||ISL[k].g}}</small></button>`).join('');
-  if(raw.length&&!hits.length)html=`<div style="cursor:default;color:var(--ink-4,#A0ADB8);font-weight:600;font-size:12px">${{T.add_far}}</div>`;
+  let html=hits.map(k=>`<button type="button" data-k="${{k}}">${{iname(k)}} <small style="color:var(--ink-4,#687482)">${{GNAME[ISL[k].g]||ISL[k].g}}</small></button>`).join('');
+  if(raw.length&&!hits.length)html=`<div style="cursor:default;color:var(--ink-4,#687482);font-weight:600;font-size:12px">${{T.add_far}}</div>`;
   sUl.innerHTML=html;
   sUl.style.display=html?'block':'none';
 }}

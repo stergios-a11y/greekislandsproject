@@ -3,7 +3,7 @@
 const VERSION = 'v4.0';
 // Map credits without Leaflet's own "Leaflet" prefix (its licence doesn't need it on the map).
 if (typeof L !== 'undefined' && L.Control && L.Control.Attribution) L.Control.Attribution.mergeOptions({ prefix: false });
-const BUILD_DATE = '2026-12-26';   // Updated by tools/prerender.py on each deploy
+const BUILD_DATE = '2026-12-28';   // Updated by tools/prerender.py on each deploy
 
 // Booking.com affiliate config.
 // Replace BOOKING_AID with your real AID once your booking.com affiliate account
@@ -94,13 +94,14 @@ const DIM_OPACITY = 0.65;
 
 function scoreToColor(s) {
   if (s >= 4.5) return '#1B5E20'; // deep green (best)
-  if (s >= 3.8) return '#4CAF50'; // green
-  if (s >= 3.5) return '#8FAE3C'; // olive — the rung between gold and green
-  if (s >= 3.0) return '#C4962A'; // gold/yellow
+  if (s >= 3.8) return '#2A8538'; // green (white numbers stay readable on all five)
+  if (s >= 3.5) return '#647D1E'; // olive — the rung between gold and green
+  if (s >= 3.0) return '#96700F'; // gold/yellow
   return '#C0522A';               // red/terracotta
 }
 function fmt(n, d = 1) { return Number(n).toFixed(d); }
-function fmtNum(n) { return Number(n).toLocaleString(); }
+function fmtNum(n) { return Number(n).toLocaleString(typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG === 'el' ? 'el-GR' : 'en-GB'); }
+function daysTxt(n) { return n + ' ' + t(n === 1 ? 'common.day' : 'common.days'); }
 
 /* ============================================================
    URL ROUTING
@@ -1988,7 +1989,7 @@ function renderMapMarkers() {
           <div class="itt-car">🚗 ${t('dim.carneed')} <strong>${carLabel}</strong></div>
           ${_gates.length ? `<div class="itt-sat">🛰 <strong>${_gates.reduce((n, c) => n + (c.members || []).length, 0)}</strong> ${t('cluster.satellites')} — ${t('cluster.zoomin')}</div>` : ''}
           ${island.has_airport ? `<div class="itt-airport">✈ <strong>${t('tooltip.hasairport')}</strong></div>` : ''}
-          ${island.days ? `<div class="itt-days">⏱ ${island.days} ${t('common.days')} ${t('tooltip.recommended')}</div>` : ''}
+          ${island.days ? `<div class="itt-days">⏱ ${daysTxt(island.days)} ${t('tooltip.recommended')}</div>` : ''}
           <div class="itt-cta">${t('tooltip.click')}</div>
         </div>
       `, { sticky: false, opacity: 1, className: 'island-tooltip' });
@@ -2483,7 +2484,7 @@ async function renderIslandPage(key) {
   document.getElementById('stat-pop').textContent = fmtNum(island.pop);
   document.getElementById('stat-group').textContent = regionName(key);
   const statDays = document.getElementById('stat-days');
-  if (statDays) statDays.textContent = island.days ? `${island.days} ${t('common.days')}` : '—';
+  if (statDays) statDays.textContent = island.days ? daysTxt(island.days) : '—';
 
   // Trip-cost deep link: prefill the calculator with this island + suggested days
   const costBtn = document.getElementById('detail-cost-btn');
@@ -2718,7 +2719,7 @@ function clusterBlockHtml(key) {
         <span class="cb-base-lbl">${el ? 'Βάση' : 'Base'}</span>
         <span class="cb-score" style="background:${scoreToColor(gwMeta.total || 0)}">${(gwMeta.total || 0).toFixed(1)}</span>
         <b>${nm(gw)}</b>
-        <span class="cb-days">${c.days} ${el ? 'ημέρες' : 'days'}</span>
+        <span class="cb-days">${daysTxt(c.days)}</span>
       </a>
       <div class="cb-rows">${rows}</div>
       <a class="cb-cta" href="${(el ? '/el' : '')}/trip-cost/?i=${tripKeys}">${el ? '💶 Υπολόγισε αυτή τη διαδρομή' : '💶 Budget this route'}</a>
@@ -3132,7 +3133,7 @@ function buildIslandPage(data, key) {
     });
     _cues.sort((a, b) => b.idx - a.idx).forEach(c => { if (c.idx >= 0) stopArr.splice(c.idx + 1, 0, c.html); else stopArr.push(c.html); });
     const stops = stopArr.join('');
-    const driveInfo = d.km ? `<span class="itin-day-meta">${d.km} ${t('common.km')} · ${d.drive_mins} ${t('common.mindrive')}</span>` : '';
+    const driveInfo = d.km ? `<span class="itin-day-meta">${d.km} ${t('common.km')}${d.drive_mins ? ` · ${d.drive_mins} ${t('common.mindrive')}` : ''}</span>` : '';
     let overnightHtml = '';
     if (d.overnight) {
       const overnightText = pickLang(d, 'overnight');
@@ -3150,7 +3151,7 @@ function buildIslandPage(data, key) {
       if (isDeparture) {
         // Render the bare word, no "Sleep:" prefix, no Booking link.
         const inner = `🌙 ${overnightText}`;
-        overnightHtml = `<span class="itin-overnight itin-overnight--departure" style="border-color:${d.color};color:${d.color}">${inner}</span>`;
+        overnightHtml = `<span class="itin-overnight itin-overnight--departure" style="--dc:${d.color}">${inner}</span>`;
       } else {
         const inner = `🌙 ${t('common.sleep')}: ${overnightText}`;
         if (BOOKING_READY && BOOKING_ENABLED_ISLANDS.has(currentIslandKey)) {
@@ -3159,9 +3160,9 @@ function buildIslandPage(data, key) {
           const islandName = ISLANDS_DATA[currentIslandKey] ? ISLANDS_DATA[currentIslandKey].name : '';
           const query = encodeURIComponent(`${overnightText} ${islandName}`);
           const href = `https://www.booking.com/searchresults.html?ss=${query}&aid=${BOOKING_AID}`;
-          overnightHtml = `<a href="${href}" target="_blank" rel="noopener sponsored" class="itin-overnight itin-overnight--booking" style="border-color:${d.color};color:${d.color}" aria-label="${escAttr(t('common.booking_aria'))}">${inner} <span class="itin-overnight-cta">→ ${t('common.book_hotel')}</span></a>`;
+          overnightHtml = `<a href="${href}" target="_blank" rel="noopener sponsored" class="itin-overnight itin-overnight--booking" style="--dc:${d.color}" aria-label="${escAttr(t('common.booking_aria'))}">${inner} <span class="itin-overnight-cta">→ ${t('common.book_hotel')}</span></a>`;
         } else {
-          overnightHtml = `<span class="itin-overnight" style="border-color:${d.color};color:${d.color}">${inner}</span>`;
+          overnightHtml = `<span class="itin-overnight" style="--dc:${d.color}">${inner}</span>`;
         }
       }
     }
@@ -3184,7 +3185,7 @@ function buildIslandPage(data, key) {
     return `<div class="itin-day-card" id="itin-day-card-${d.day}">
       <div class="itin-day-header" style="border-left:4px solid ${d.color}">
         <div class="itin-day-header-main">
-          <span class="itin-day-label" style="color:${d.color}">${t("detail.day")} ${d.day}</span>
+          <span class="itin-day-label" style="--dc:${d.color}">${t("detail.day")} ${d.day}</span>
           <h3 class="itin-day-title" style="display:inline;margin:0;line-height:inherit">${pickLang(d, "title")}</h3>
           ${driveInfo}
         </div>
@@ -3333,7 +3334,7 @@ function buildIslandPage(data, key) {
   const _chips = [
     _meta.area ? `<span class="isl-chip">📍 ${fmtNum(_meta.area)} km²</span>` : '',
     _meta.pop ? `<span class="isl-chip">👥 ${fmtNum(_meta.pop)}</span>` : '',
-    _meta.days ? `<span class="isl-chip">🗓 ${_meta.days} ${t('common.days')}</span>` : '',
+    _meta.days ? `<span class="isl-chip">🗓 ${daysTxt(_meta.days)}</span>` : '',
     _meta.has_airport ? `<span class="isl-chip">✈ ${t('tooltip.hasairport')}</span>` : '',
     _carLbl ? `<span class="isl-chip">🚗 ${_carLbl}</span>` : ''
   ].join('');
@@ -4877,7 +4878,7 @@ function renderShortlist() {
           <h3>${islandName(key)}</h3>
           <div class="shortlist-meta">
             <span class="group-tag">${groupName(island.island_group)}</span>
-            <span>${island.days ? island.days + ' ' + t('common.days') : ''}</span>
+            <span>${island.days ? daysTxt(island.days) : ''}</span>
           </div>
           <div class="shortlist-rating">${starsHtml(island.total)}</div>
           <div class="shortlist-dims">
@@ -5009,11 +5010,11 @@ function renderTable() {
     return asc ? av - bv : bv - av;
   });
   const countLabel = document.getElementById('table-count-label');
-  if (countLabel) countLabel.textContent = `${list.length} islands`;
+  if (countLabel) countLabel.textContent = `${list.length} ${CURRENT_LANG === 'el' ? 'νησιά' : 'islands'}`;
   const tbody = document.getElementById('islands-table-body');
   if (!tbody) return;
   const _dl = k => String(t(k) || '').replace(/[\s↕]+$/, '').replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '');
-  tbody.innerHTML = list.map(i => `<tr data-key="${i.key}" class="table-row-clickable"><td data-label="${_dl('data.col.island')}" style="font-weight:600">${islandName(i.key)}</td><td data-label="${_dl('data.col.group')}" class="td-main"><span class="group-tag">${groupName(i.island_group)}</span></td><td data-label="${_dl('data.col.rating')}" class="td-main">${starsHtml(i.total)}</td><td data-label="${_dl('data.col.beach')}" class="td-dim">${starsHtml(i.beach)}</td><td data-label="${_dl('data.col.culture')}" class="td-dim">${starsHtml(i.hist)}</td><td data-label="${_dl('data.col.night')}" class="td-dim">${starsHtml(i.night)}</td><td data-label="${_dl('data.col.access')}" class="td-dim">${starsHtml(i.access)}</td><td data-label="${_dl('data.col.afford')}" class="td-dim">${starsHtml(i.afford)}</td><td data-label="${_dl('data.col.car')}" class="td-dim td-car" title="${t('dim.car.hint')}">${carNeedCompactHtml(i.car_need)}</td><td data-label="${_dl('data.col.days')}" class="td-main" style="font-weight:600;color:var(--primary)">${i.days ? i.days + ' ' + t('common.days') : '—'}</td><td data-label="${_dl('data.col.airport')}" class="td-main td-airport">${i.has_airport ? '<span class="airport-yes" title="Commercial airport">✈</span>' : '<span class="airport-no">—</span>'}</td><td data-label="${_dl('data.col.area')}" class="td-main">${barStackedHtml(i.area, 3684, 'var(--primary)')}</td><td data-label="${_dl('data.col.pop')}" class="td-main">${barStackedHtml(i.pop, 200000, 'var(--secondary)')}</td></tr>`).join('');
+  tbody.innerHTML = list.map(i => `<tr data-key="${i.key}" class="table-row-clickable"><td data-label="${_dl('data.col.island')}" style="font-weight:600">${islandName(i.key)}</td><td data-label="${_dl('data.col.group')}" class="td-main"><span class="group-tag">${groupName(i.island_group)}</span></td><td data-label="${_dl('data.col.rating')}" class="td-main">${starsHtml(i.total)}</td><td data-label="${_dl('data.col.beach')}" class="td-dim">${starsHtml(i.beach)}</td><td data-label="${_dl('data.col.culture')}" class="td-dim">${starsHtml(i.hist)}</td><td data-label="${_dl('data.col.night')}" class="td-dim">${starsHtml(i.night)}</td><td data-label="${_dl('data.col.access')}" class="td-dim">${starsHtml(i.access)}</td><td data-label="${_dl('data.col.afford')}" class="td-dim">${starsHtml(i.afford)}</td><td data-label="${_dl('data.col.car')}" class="td-dim td-car" title="${t('dim.car.hint')}">${carNeedCompactHtml(i.car_need)}</td><td data-label="${_dl('data.col.days')}" class="td-main" style="font-weight:600;color:var(--primary)">${i.days ? daysTxt(i.days) : '—'}</td><td data-label="${_dl('data.col.airport')}" class="td-main td-airport">${i.has_airport ? '<span class="airport-yes" title="Commercial airport">✈</span>' : '<span class="airport-no">—</span>'}</td><td data-label="${_dl('data.col.area')}" class="td-main">${barStackedHtml(i.area, 3684, 'var(--primary)')}</td><td data-label="${_dl('data.col.pop')}" class="td-main">${barStackedHtml(i.pop, 200000, 'var(--secondary)')}</td></tr>`).join('');
   tbody.querySelectorAll('.table-row-clickable').forEach(row => {
     row.addEventListener('click', () => navigateTo('island', row.dataset.key));
   });

@@ -218,8 +218,8 @@ ISLAND_CLUSTERS, CLUSTER_OF = {}, {}
 def _score_colour(s):
     """Mirror of scoreToColor() in script.js — same five bands."""
     s = s or 0
-    return ('#1B5E20' if s >= 4.5 else '#4CAF50' if s >= 3.8 else
-            '#8FAE3C' if s >= 3.5 else '#C4962A' if s >= 3.0 else '#C0522A')
+    return ('#1B5E20' if s >= 4.5 else '#2A8538' if s >= 3.8 else
+            '#647D1E' if s >= 3.5 else '#96700F' if s >= 3.0 else '#C0522A')
 
 
 def cluster_note_html(key, meta, lang):
@@ -2537,8 +2537,8 @@ def render_page(key, data, meta, lang='en'):
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="{asset_prefix}market-data.js?v={_market.version()}"></script>
-<script src="{asset_prefix}i18n.js?v=65"></script>
-<script src="{asset_prefix}script.js?v=217"></script>
+<script src="{asset_prefix}i18n.js?v=66"></script>
+<script src="{asset_prefix}script.js?v=218"></script>
 <script>
   // Static-page hydration handoff: once script.js loads and renderIslandPage
   // populates view-detail, hide the SEO fallback and show view-detail.
@@ -2869,14 +2869,14 @@ def generate_ferries_page(island_keys):
             '<style>\n'
             '  body { background: var(--bg, #fff); color: var(--ink, #222); font-family: var(--font-body, system-ui), sans-serif; margin: 0; }\n'
             '  .ferry-page { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; }\n'
-            '  .ferry-page > h1 { font-family: var(--font-ui, Georgia), serif; font-size: 36px; margin: 0 0 8px; }\n'
+            '  .ferry-page > h1 { font-family: var(--font-display, Georgia), serif; font-size: 36px; margin: 0 0 8px; }\n'
             '  .ferry-intro { font-size: 17px; color: var(--ink-1, #444); line-height: 1.55; margin: 0 0 24px; max-width: 760px; }\n'
             '  .ferry-nav { background: var(--surface, #f6f4ee); padding: 12px 16px; border-radius: 12px; font-size: 14px; margin-bottom: 32px; line-height: 1.8; }\n'
             '  .ferry-nav-label { display: block; font-weight: 700; color: var(--ink-2, #333); margin-bottom: 4px; }\n'
             '  .ferry-nav a { color: var(--primary-dark, #076880); text-decoration: none; font-weight: 600; }\n'
             '  .ferry-nav a:hover { text-decoration: underline; }\n'
             '  .ferry-port { margin-bottom: 40px; }\n'
-            '  .ferry-port h2 { font-family: var(--font-ui, Georgia), serif; font-size: 26px; margin: 0 0 16px; padding-bottom: 6px; border-bottom: 2px solid var(--primary, #0B8FAC); }\n'
+            '  .ferry-port h2 { font-family: var(--font-display, Georgia), serif; font-size: 26px; margin: 0 0 16px; padding-bottom: 6px; border-bottom: 2px solid var(--primary, #0B8FAC); }\n'
             '  .ferry-table-wrap { overflow-x: auto; }\n'
             '  /* table-layout: fixed + explicit column widths ensures all tables\n'
             '     across port sections share the same column proportions, regardless\n'

@@ -50,7 +50,7 @@
   --ink-1:         #1A2332;
   --ink-2:         #2E3D50;
   --ink-3:         #637080;
-  --ink-4:         #A0ADB8;
+  --ink-4:         #687482;
   --ink-5:         #E4E8ED;
 
   --white:         #FFFFFF;
@@ -102,7 +102,7 @@ html.dark {
   --ink-1:         #EEF2F5;
   --ink-2:         #C8D4DC;
   --ink-3:         #8898A8;
-  --ink-4:         #556070;
+  --ink-4:         #8090A0;
   --ink-5:         #2A3545;
 
   --white:         #1F2530;
@@ -1495,10 +1495,6 @@ html.dark .why-feat-num { color: var(--surface-3); }
   .why-philosophy  { grid-template-columns: 1fr; }
   .phil-step       { border-right: none; }
   .phil-step:nth-child(odd) { border-right: none; }
-  #brand-text { font-size: var(--text-body); line-height: 1.1; }
-  #brand-text .brand-word { display: block; } /* stack on two lines */
-  #site-logo { width: 36px; height: 36px; }
-  .logo-wrapper { gap: 10px; }
   .why-hero h1 { font-size: var(--text-section); }
   .mission-grid { grid-template-columns: 1fr; }
 }
@@ -1595,8 +1591,8 @@ html.dark .sat-core, html.dark .sat-moon { border-color: #1B2430; }
   padding: 5px 13px 5px 6px; margin-bottom: 12px; font-size: 13.5px; }
 .cb-base:hover { border-color: var(--primary, #0B8FAC); }
 .cb-base-lbl { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--ink-4, #A0ADB8); padding-left: 7px; }
-.cb-days { font-size: 12px; color: var(--ink-4, #A0ADB8); font-weight: 700; }
+  color: var(--ink-4, #687482); padding-left: 7px; }
+.cb-days { font-size: 12px; color: var(--ink-4, #687482); font-weight: 700; }
 .cb-rows { display: flex; flex-direction: column; gap: 2px; }
 .cb-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border-radius: 10px;
   text-decoration: none; color: inherit; border-top: 1px dashed var(--border, #E4EBF0); }
@@ -3276,7 +3272,7 @@ html.dark #ferry-map {
 
 /* Boost complementary pairings heading */
 #view-hopping h2 {
-  font-family: var(--font-ui);
+  font-family: var(--font-display);
   font-size: var(--text-section);
   color: var(--ink-1);
   padding-top: 24px;
@@ -6304,7 +6300,7 @@ html.dark .map-mode-toast { background: #EEF2F5; color: #171C24; }
 .pick-rail[hidden] { display: none; }
 .bp-rail-head { background: rgba(255,251,245,.96); backdrop-filter: blur(8px); border-radius: 13px; padding: 8px 12px; box-shadow: 0 6px 24px rgba(26,35,50,.22); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .bp-rail-head b { font-family: 'Alegreya', serif; font-size: 14px; color: var(--ink-1, #1A2332); line-height: 1.2; }
-.bp-rail-x { border: 0; background: transparent; color: var(--ink-4, #A0ADB8); font-size: 14px; cursor: pointer; padding: 2px 4px; flex-shrink: 0; }
+.bp-rail-x { border: 0; background: transparent; color: var(--ink-4, #687482); font-size: 14px; cursor: pointer; padding: 2px 4px; flex-shrink: 0; }
 .bp-rail-x:hover { color: var(--ink-1, #1A2332); }
 .bp-pol { position: relative; background: #fff; padding: 6px 6px 3px; border-radius: 4px; box-shadow: 0 8px 22px rgba(26,35,50,.3); width: 134px; cursor: pointer; transition: transform .15s; }
 .bp-pol:nth-child(2) { transform: rotate(-3deg); }
@@ -6665,12 +6661,12 @@ html.dark .leaflet-control-scale-line {
   border-radius: 16px; padding: 14px 16px 8px; position: sticky; top: 84px; }
 .quiz-live[hidden] { display: none; }
 .ql-head { font-family: var(--font-display); font-size: 15.5px; font-weight: 800; color: var(--ink-1); margin-bottom: 10px; }
-.ql-head small { display: block; font-family: var(--font-body); font-size: 11.5px; font-weight: 600; color: var(--ink-4, #A0ADB8); margin-top: 2px; }
+.ql-head small { display: block; font-family: var(--font-body); font-size: 11.5px; font-weight: 600; color: var(--ink-4, #687482); margin-top: 2px; }
 .ql-list { list-style: none; margin: 0; padding: 0; }
 .ql-row { display: flex; align-items: center; gap: 9px; padding: 7px 4px; border-radius: 10px;
   cursor: pointer; transition: background 0.15s ease; }
 .ql-row:hover { background: var(--sand, #FAF6EF); }
-.ql-rank { flex: none; width: 17px; font-size: 12px; font-weight: 800; color: var(--ink-4, #A0ADB8); text-align: right; }
+.ql-rank { flex: none; width: 17px; font-size: 12px; font-weight: 800; color: var(--ink-4, #687482); text-align: right; }
 .ql-thumb { flex: none; width: 34px; height: 34px; border-radius: 9px; object-fit: cover; }
 .ql-nophoto { display: flex; align-items: center; justify-content: center; background: var(--primary, #0B8FAC);
   color: #fff; font-weight: 800; font-size: 14px; }
@@ -6963,7 +6959,7 @@ html.dark #view-match .quiz-live { background: rgba(31,37,48,.97); }
 #view-match .ql-up { background: #2E9E6A; }
 #view-match .ql-down { background: #C0522A; }
 #view-match .ql-new { background: var(--highlight, #C4962A); }
-.ql-foot { font-size: 11.5px; color: var(--ink-4, #A0ADB8); margin-top: 8px; text-align: center; }
+.ql-foot { font-size: 11.5px; color: var(--ink-4, #687482); margin-top: 8px; text-align: center; }
 /* results on the dark backdrop */
 #view-match .quiz-results-title { font-family: var(--font-display); font-size: 34px; font-weight: 800; color: #fff; }
 #view-match .quiz-results-sub { color: rgba(255,255,255,.72); font-size: 14px; }
@@ -8490,3 +8486,42 @@ html.dark .wtv-cell.wtv-perfect, html.dark .wtv-cell.wtv-great { color: #0A2A35;
   .dh-panel .bp-hero-search button::after { content: ''; width: 18px; height: 18px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
 }
+
+/* ── Audit clean-up (Dec 2026) ── */
+/* One header everywhere on phones: logo + one-line name, language, menu on the far right.
+   Island pages (.seo-nav) already looked like this; the rest now match. */
+@media (max-width: 1240px) {
+  .header-content > .logo-wrapper { margin-right: auto; }
+  .header-content > .menu-toggle { order: 9; margin-left: 0; }
+}
+@media (max-width: 840px) {
+  .header-content { padding: 0 14px; gap: 10px; }
+  .logo-wrapper { gap: 9px; }
+  #site-logo { width: 32px; height: 32px; }
+  #brand-text, html[lang="el"] #brand-text { font-size: 17px; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+  .header-content > .menu-toggle { width: 40px; height: 36px; padding: 0 9px; justify-content: center; }
+  .header-content > .dm-static { display: none; }   /* moved into the menu by the header script */
+  .top-nav .dm-static { align-self: flex-start; margin: 8px 16px 6px; padding: 8px 14px; font-size: 15px; }
+}
+@media (max-width: 350px) { #brand-text, html[lang="el"] #brand-text { font-size: 15px; } }
+.lang-toggle-static, .seo-nav .seo-nav-lang { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3); border-radius: 8px;
+  color: #fff; font-size: 13px; font-weight: 600; line-height: 1; padding: 6px 10px; text-decoration: none; white-space: nowrap; }
+.lang-toggle-static:hover { background: rgba(255,255,255,.2); }
+html.dark .seo-nav { background: linear-gradient(135deg, #0A2A35 0%, #144A5F 100%); box-shadow: 0 2px 12px rgba(0,0,0,.4); }
+/* Readable text: day colours are darkened (or lightened at night) towards the ink */
+.itin-overnight, .itin-day-label { color: color-mix(in srgb, var(--dc, var(--ink-2)) 70%, var(--ink-1)); }
+.itin-overnight { border-color: var(--dc, var(--border)); }
+html.dark .itin-overnight, html.dark .itin-day-label { color: color-mix(in srgb, var(--dc, var(--ink-2)) 40%, #fff); }
+.itin-overnight--booking:hover { background: var(--dc, var(--primary-dark)); }
+html:not(.dark) .bc-tag { color: #B23A19; }
+html.dark .cb-cta { background: #076880; }
+html.dark:not(.ov-new) .car-btn, html.dark.ov-new .car-btn:not(.detail-actionbar .car-btn) { background: #0A7F9A; }
+/* Quiz board: the number sat on the first letter of islands 2–5 */
+@media (min-width: 841px) { #view-match .ql-row:not(.ql-top) .ql-name { left: 40px; } #view-match .ql-row:not(.ql-top) .ql-rank { left: 10px; top: auto; bottom: 14px; } }
+.ferry-btn, .plan-trip-btn { background: #D94A22; }
+.car-btn { background: #0A7F9A; }
+html:not(.dark) .how-we-score-link, html:not(.dark) .bp-more { color: var(--primary-dark); }
+.top-nav .dm-static { align-self: center; }
+@media (max-width: 840px) { html.ov-new .seo-nav-inner { min-height: 64px; box-sizing: border-box; } }   /* same height as the main header */
+/* map buttons and the day filter share z-index 1000 and slid over the sticky header */
+html.ov-new .seo-nav { z-index: 1050; }

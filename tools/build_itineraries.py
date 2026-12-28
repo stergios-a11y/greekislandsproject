@@ -48,8 +48,8 @@ TILE = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png' +
 
 MONTH_ABBR_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 MONTH_ABBR_EL = ['Ιαν', 'Φεβ', 'Μάρ', 'Απρ', 'Μάι', 'Ιούν', 'Ιούλ', 'Αύγ', 'Σεπ', 'Οκτ', 'Νοέ', 'Δεκ']
-CAR_EN = ['', 'No car needed', 'Car helpful', 'Car useful', 'Car recommended', 'Car essential']
-CAR_EL = ['', 'Χωρίς αυτοκίνητο', 'Αυτοκίνητο βοηθά', 'Αυτοκίνητο χρήσιμο', 'Αυτοκίνητο συνιστάται', 'Αυτοκίνητο απαραίτητο']
+CAR_EN = ['', 'No car needed', 'Car barely needed', 'Car optional', 'Car recommended', 'Car essential']
+CAR_EL = ['', 'Χωρίς αυτοκίνητο', 'Αυτοκίνητο σχεδόν περιττό', 'Αυτοκίνητο προαιρετικό', 'Αυτοκίνητο συνιστάται', 'Αυτοκίνητο απαραίτητο']
 DAY_COLORS = ['#0B8FAC', '#E8522A', '#3D8B6F', '#B08A55', '#7B5EA7', '#C6421F', '#1C7FA0']
 
 
@@ -166,7 +166,7 @@ def faq_items(key, data, meta, lang, days, base_list):
     cn = int(round(meta.get('car_need') or 3))
     out = []
     if lang == 'el':
-        out.append((f'Φτάνουν {n} μέρες {el_at(data)};',
+        out.append(((f'Φτάνει 1 μέρα {el_at(data)};' if n == 1 else f'Φτάνουν {n} μέρες {el_at(data)};'),
                     f'Ναι, για πρώτη επίσκεψη. Το πρόγραμμα καλύπτει τα βασικά με ρυθμό που αφήνει χρόνο για θάλασσα. '
                     f'Με μία μέρα παραπάνω, πρόσθεσε μια ήσυχη μέρα σε παραλία χωρίς μετακινήσεις.'))
         out.append((f'Χρειάζομαι αυτοκίνητο {el_at(data)};',
@@ -479,12 +479,12 @@ CSS = '''<style>
 .it-sub{font-size:15.5px;color:rgba(255,255,255,.9);margin:0;max-width:60ch}
 .it-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .it-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;color:#fff;backdrop-filter:blur(3px);text-decoration:none}
-.it-chip-go{background:#fff;color:var(--primary-dark);border-color:#fff}
+.it-chip-go{background:#fff;color:#076880;border-color:#fff}
 .it-bar{position:sticky;top:0;z-index:5;background:var(--white);border:1px solid var(--border);border-radius:12px;margin:14px 0 18px;padding:8px 10px;display:flex;gap:6px;align-items:center;overflow-x:auto;box-shadow:var(--shadow-sm);scrollbar-width:none}
 .it-bar a{flex:0 0 auto;padding:7px 13px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink-3);text-decoration:none;border:1px solid transparent;white-space:nowrap}
 .it-bar a.on{background:var(--primary-pale);color:var(--primary-dark);border-color:var(--primary)}
 .it-bar .it-sp{flex:1}.it-bar a.it-link{color:var(--primary-dark);border-color:var(--primary-light);background:var(--white)}
-.it-bar a.it-cta{background:var(--warm);color:#fff;font-weight:800}
+.it-bar a.it-cta{background:#D94A22;color:#fff;font-weight:800}
 .it-grid{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
 .it-grid>*{min-width:0}  /* grid items default to min-width:auto, so the scrolling link bar widened the page on phones */
 @media(max-width:820px){.it-grid{grid-template-columns:1fr}.it-hero h1{font-size:30px}.it-hbody{padding-top:90px}}
@@ -493,7 +493,7 @@ CSS = '''<style>
 .it-bstrip a{color:var(--primary-dark);font-weight:700;text-decoration:none}.it-bstrip span{color:var(--ink-3)}
 .it-day{background:var(--white);border:1px solid var(--border);border-radius:14px;margin-bottom:16px;overflow:hidden;scroll-margin-top:70px}
 .it-dh{display:flex;align-items:center;gap:12px;padding:12px 16px;border-left:4px solid var(--c);background:var(--surface);flex-wrap:wrap}
-.it-n{font-family:var(--font-ui);font-weight:800;color:var(--c);font-size:13px;letter-spacing:.5px}
+.it-n{font-family:var(--font-ui);font-weight:800;color:var(--c);color:color-mix(in srgb,var(--c) 72%,var(--ink-1,#1A2332));font-size:13px;letter-spacing:.5px}
 .it-dh h2{font-family:var(--font-ui);font-size:18px;margin:0;font-weight:800;color:var(--ink)}
 .it-meta{margin-left:auto;font-size:12.5px;color:var(--ink-3);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .it-sleep{font-size:12px;font-weight:700;color:var(--primary-dark);background:var(--primary-pale);border:1px solid var(--primary-light);border-radius:999px;padding:3px 9px}
@@ -505,6 +505,7 @@ CSS = '''<style>
 .it-stop img{width:128px;height:86px;object-fit:cover;border-radius:8px;background:var(--surface-2);display:block}
 .it-nophoto{width:128px;height:0;display:block}
 .it-bchip{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:700;color:var(--secondary);background:var(--secondary-pale);border:1px solid #cfe8dd;border-radius:999px;padding:2px 8px;text-decoration:none!important;vertical-align:1px}
+@media(max-width:560px){.it-stop{grid-template-columns:minmax(0,1fr) 96px;gap:6px 12px}.it-stop>div:not(.it-t){display:contents}.it-t{grid-column:1/-1}.it-t:empty{display:none}.it-stop h3{grid-column:1;grid-row:2;align-self:center}.it-stop p{grid-column:1/-1;grid-row:3}.it-stop img{width:96px;height:68px;grid-column:2;grid-row:2}.it-nophoto{display:none}.it-bchip{display:table;margin:5px 0 0}}
 .it-foodwrap{border-top:1px solid var(--border);padding:10px 16px 12px;background:var(--surface)}
 .it-food{font-size:13.5px;line-height:1.6;color:var(--ink-3);margin:4px 0}.it-food b{color:var(--ink-2)}
 .it-side{position:sticky;top:64px;display:flex;flex-direction:column;gap:12px}
@@ -516,8 +517,8 @@ CSS = '''<style>
 .it-maplegend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ink-2)}.it-maplegend i{display:inline-block;width:14px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}.it-maplegend small{margin-left:auto;color:var(--ink-4);font-weight:600}
 @media(max-width:820px){.it-map{height:300px}}
 .it-btns{display:flex;flex-direction:column;gap:8px}
-.it-btn{display:block;text-align:center;padding:10px;border-radius:999px;font-weight:800;font-size:13.5px;text-decoration:none;color:#fff}
-.it-btn.f{background:var(--warm)}.it-btn.c{background:var(--primary)}.it-btn.k{background:var(--primary-dark)}
+.it-btn{display:block;text-align:center;padding:10px;border-radius:12px;font-weight:800;font-size:13.5px;text-decoration:none;color:#fff}
+.it-btn.f{background:#D94A22}.it-btn.c{background:#0A7F9A}.it-btn.k{background:#076880}
 .it-btns .aff-note{margin:4px 0 0;font-size:11px;text-align:center;color:var(--ink-4)}.it-btns .aff-note a{color:inherit}
 .it-links a{display:block;font-size:13.5px;color:var(--primary-dark);text-decoration:none;padding:6px 0;border-top:1px solid var(--border)}.it-links a:first-child{border-top:0}
 .it-faq{margin-top:24px}.it-faq h2{font-family:var(--font-ui);font-size:19px;margin:0 0 10px;color:var(--ink)}

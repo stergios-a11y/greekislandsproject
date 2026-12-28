@@ -156,7 +156,7 @@ EXTRA_CSS = '''<style>
 .fx-intro{color:#637080;font-size:15px;line-height:1.65;max-width:760px;margin-bottom:8px}
 .fx-months{margin:16px 0 26px;font-size:13.5px;font-weight:700;line-height:2.1}
 .fx-months a{color:#076880;text-decoration:none;background:rgba(200,238,245,.45);border-radius:999px;padding:5px 12px;margin-right:6px;white-space:nowrap}
-.fx-months a.on{background:#0B8FAC;color:#fff}
+.fx-months a.on{background:#0A7F9A;color:#fff}
 .fest-card{background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(26,35,50,.09);padding:18px 20px;margin-bottom:14px}
 .fest-island{font-size:12px;font-weight:800;color:#076880;text-decoration:none;text-transform:uppercase;letter-spacing:.05em}
 .fest-name{font-family:'Alegreya',serif;font-size:21px;margin:4px 0 2px}

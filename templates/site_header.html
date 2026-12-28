@@ -13,4 +13,4 @@
     <button type="button" class="dark-mode-toggle dm-static" aria-label="Toggle dark mode" onclick="var h=document.documentElement,d=!h.classList.contains('dark');h.classList.toggle('dark',d);try{localStorage.setItem('darkMode',d)}catch(e){}"></button>
   </div>
 </header>
-<script>document.getElementById("menu-toggle-btn").addEventListener("click",function(){var n=document.getElementById("main-nav"),o=n.classList.toggle("open");this.classList.toggle("open",o);this.setAttribute("aria-expanded",o?"true":"false");});</script>
+<script>document.getElementById("menu-toggle-btn").addEventListener("click",function(){var n=document.getElementById("main-nav"),o=n.classList.toggle("open");this.classList.toggle("open",o);this.setAttribute("aria-expanded",o?"true":"false");});if(matchMedia("(max-width:840px)").matches){var dm=document.querySelector(".header-content>.dm-static");if(dm)document.getElementById("main-nav").appendChild(dm);}</script>
