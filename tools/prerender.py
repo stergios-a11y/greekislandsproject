@@ -576,6 +576,29 @@ WTV_I18N = {
     },
 }
 
+WTV_FULL = {
+    'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    'el': ['Ιανουάριος', 'Φεβρουάριος', 'Μάρτιος', 'Απρίλιος', 'Μάιος', 'Ιούνιος', 'Ιούλιος', 'Αύγουστος', 'Σεπτέμβριος', 'Οκτώβριος', 'Νοέμβριος', 'Δεκέμβριος'],
+}
+
+
+def wtv_lines(w, lang):
+    """The Best / Avoid sentences as (months, reason) pairs — mirrors wtvLines() in script.js."""
+    full = WTV_FULL[lang]
+    tag = [(m.get('tag') or 'ok').lower() for m in w['months']]
+    has = 'perfect' if 'perfect' in tag else 'great'
+    best = [(', '.join(full[i] for i, x in enumerate(tag) if x == has), pick(w, 'best', lang) or '')]
+    bad = []
+    summer = [full[i] for i in (5, 6, 7, 8) if tag[i] == 'avoid']
+    if summer:
+        bad.append((', '.join(summer), pick(w, 'avoid', lang) or ''))
+    off = [i for i in (9, 10, 11, 0, 1, 2, 3, 4) if tag[i] == 'avoid']   # Oct to May, so winter is one run
+    if off:
+        rng = full[off[0]] if len(off) == 1 else f'{full[off[0]]}–{full[off[-1]]}'
+        bad.append((rng, 'Πολλά είναι κλειστά και τα πλοία λιγότερα.' if lang == 'el' else 'Much is shut and boats are fewer.'))
+    return best, bad
+
+
 def build_when_to_visit_html(data, lang='en'):
     """Mirror script.js buildWhenToVisitSection. Empty string if missing.
 
@@ -639,15 +662,14 @@ def build_when_to_visit_html(data, lang='en'):
         return ', '.join(month_abbr[i] for i in sorted_ix)
 
     highlight_order = ['perfect', 'great', 'ok', 'avoid']
-    highlight_items = []
-    for t in highlight_order:
-        if tag_groups[t]:
-            highlight_items.append(
-                f'<span class="wtv-hl-item wtv-hl-{t}">'
-                f'<strong>{esc(tag_labels[t])}:</strong> {esc(fmt_month_list(tag_groups[t]))}'
-                f'</span>'
-            )
-    highlight_html = '<span class="wtv-hl-sep">·</span>'.join(highlight_items)
+    lines_html = ''
+    if pick(w, 'best', lang):
+        def _row(cls, lbl, pairs):
+            body = ' '.join(f'<strong>{esc(a)}.</strong> {esc(b)}' for a, b in pairs)
+            return f'<div class="{cls}"><b>{lbl}</b><span>{body}</span></div>'
+        best, bad = wtv_lines(w, lang)
+        lines_html = ('<div class="wtv-lines">' + _row('', 'Ιδανικά' if lang == 'el' else 'Best', best)
+                      + (_row('av', 'Απόφυγε' if lang == 'el' else 'Avoid', bad) if bad else '') + '</div>')
 
     # Separate "Limited service: Jan, Feb…" line
     limited_indices = [i for i, m in enumerate(w['months']) if m.get('limited') is True]
@@ -656,10 +678,7 @@ def build_when_to_visit_html(data, lang='en'):
         f'{esc(fmt_month_list(limited_indices))}</div>'
         if limited_indices else ''
     )
-    highlights_bar = (
-        f'<div class="wtv-highlights">{highlight_html}</div>{limited_line}'
-        if highlight_html else limited_line
-    )
+    highlights_bar = lines_html + limited_line
 
     summary = pick(w, 'summary', lang) or ''
     summary_html = f'<p class="wtv-summary">{safe_html(summary)}</p>' if summary else ''
@@ -995,11 +1014,11 @@ def build_faq(key, data, meta, lang='en'):
 
     # Q1: When to visit
     wtv = data.get('when_to_visit') or {}
-    wtv_summary = pick(wtv, 'summary', lang) or ''
-    if wtv_summary:
-        # Trim to first ~2 sentences for a focused answer
-        first_sentences = re.split(r'(?<=[.!?])\s+', wtv_summary.strip())
-        answer = ' '.join(first_sentences[:2])[:400]
+    if pick(wtv, 'best', lang) and len(wtv.get('months') or []) == 12:
+        best, bad = wtv_lines(wtv, lang)
+        answer = f'{best[0][0]}. {best[0][1]}'
+        if bad:
+            answer += (' Απόφυγε: ' if lang == 'el' else ' Avoid: ') + ' '.join(f'{a}. {b}' for a, b in bad)
         if lang == 'el':
             q = f'Πότε είναι η καλύτερη εποχή για επίσκεψη {gr_in(data)};'
         else:
@@ -2538,7 +2557,7 @@ def render_page(key, data, meta, lang='en'):
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="{asset_prefix}market-data.js?v={_market.version()}"></script>
 <script src="{asset_prefix}i18n.js?v=66"></script>
-<script src="{asset_prefix}script.js?v=218"></script>
+<script src="{asset_prefix}script.js?v=219"></script>
 <script>
   // Static-page hydration handoff: once script.js loads and renderIslandPage
   // populates view-detail, hide the SEO fallback and show view-detail.

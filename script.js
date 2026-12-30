@@ -3,7 +3,7 @@
 const VERSION = 'v4.0';
 // Map credits without Leaflet's own "Leaflet" prefix (its licence doesn't need it on the map).
 if (typeof L !== 'undefined' && L.Control && L.Control.Attribution) L.Control.Attribution.mergeOptions({ prefix: false });
-const BUILD_DATE = '2026-12-29';   // Updated by tools/prerender.py on each deploy
+const BUILD_DATE = '2026-12-30';   // Updated by tools/prerender.py on each deploy
 
 // Booking.com affiliate config.
 // Replace BOOKING_AID with your real AID once your booking.com affiliate account
@@ -2808,14 +2808,39 @@ function ovPhotos(data) {
   for (const b of beaches.slice(1)) { if (out.length >= 3) break; add(b, 'beach', beachSub(b)); }
   return out;
 }
+/* Months to avoid, split into summer (crowds, heat) and off-season (island shut).
+   no: 12 booleans. Mirrored by _wtv_lines() in tools/prerender.py. */
+const WTV_FULL = {
+  en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+  el: ['Ιανουάριος','Φεβρουάριος','Μάρτιος','Απρίλιος','Μάιος','Ιούνιος','Ιούλιος','Αύγουστος','Σεπτέμβριος','Οκτώβριος','Νοέμβριος','Δεκέμβριος']
+};
+function wtvAvoid(no, lang, short) {
+  const el = lang === 'el', ab = t('months.short').split(','), full = WTV_FULL[el ? 'el' : 'en'];
+  const summer = [5, 6, 7, 8].filter(i => no[i]).map(i => (short && el ? full[i].replace(/ς$/, '') : full[i])).join(', ');
+  const off = [9, 10, 11, 0, 1, 2, 3, 4].filter(i => no[i]), nm = short ? ab : full;   // Oct → May, so winter is one run
+  const winter = !off.length ? '' : off.length === 1 ? nm[off[0]] : nm[off[0]] + '–' + nm[off[off.length - 1]];
+  return { summer, winter };
+}
+function wtvLines(w, lang) {
+  const el = lang === 'el', tag = w.months.map(m => (m.tag || 'ok').toLowerCase());
+  const has = tag.includes('perfect') ? 'perfect' : 'great', full = WTV_FULL[el ? 'el' : 'en'];
+  const best = tag.map((x, i) => (x === has ? full[i] : '')).filter(Boolean).join(', ');
+  const no = wtvAvoid(tag.map(x => x === 'avoid'), lang), why = k => (el ? w[k + '_el'] : w[k]) || '';
+  const row = (cls, lbl, html) => `<div class="${cls}"><b>${lbl}</b><span>${html}</span></div>`;
+  const shut = el ? 'Πολλά είναι κλειστά και τα πλοία λιγότερα.' : 'Much is shut and boats are fewer.';
+  const bad = [no.summer && `<strong>${no.summer}.</strong> ${why('avoid')}`, no.winter && `<strong>${no.winter}.</strong> ${shut}`].filter(Boolean).join(' ');
+  if (!why('best')) return '';
+  return `<div class="wtv-lines">${row('', el ? 'Ιδανικά' : 'Best', `<strong>${best}.</strong> ${why('best')}`)}${bad ? row('av', el ? 'Απόφυγε' : 'Avoid', bad) : ''}</div>`;
+}
 function ovMonths(key) {
   const g = WTV_TAGS[key] || [], mo = t('months.short').split(','), mx = Math.max(0, ...g);
   if (mx < 2) return null;
   const best = g.map((v, i) => (v === mx ? i : -1)).filter(i => i >= 0), runs = [];
   best.forEach(i => { const r = runs[runs.length - 1]; if (r && r[1] === i - 1) r[1] = i; else runs.push([i, i]); });
   const txt = runs.map(([a, b]) => (b - a >= 2 ? mo[a] + '–' + mo[b] : b > a ? mo[a] + ', ' + mo[b] : mo[a])).join(', ');
-  const strip = g.map((v, i) => `<i class="m${v}" title="${mo[i]}">${mo[i].charAt(0)}</i>`).join('');
-  return { txt, strip };
+  // Summer months to avoid come first; an off-season range only when there is none.
+  const avoid = wtvAvoid(g.map(v => v === 0), CURRENT_LANG, true);
+  return { txt, avoid: avoid.summer || avoid.winter };
 }
 function islandOverview(key, data) {
   document.querySelectorAll('.iov').forEach(e => e.remove());
@@ -2834,7 +2859,7 @@ function islandOverview(key, data) {
   const cn = Math.round(D.car_need || 0), m = ovMonths(key), d = D.days || 0;
   const fact = (to, label, big, small) => `<button type="button" class="iov-f" data-to="${to}"><em>${label}</em><b>${big}</b>${small || ''}</button>`;
   const facts = [
-    m ? fact('.wtv-section', '☀️ ' + L('Best months', 'Καλύτεροι μήνες'), m.txt, `<span class="iov-mon" aria-hidden="true">${m.strip}</span>`) : '',
+    m ? fact('.wtv-section', '☀️ ' + L('Best months', 'Καλύτεροι μήνες'), m.txt, `<small>${m.avoid ? L('avoid ', 'όχι ') + m.avoid + ' · ' : ''}${L('see why', 'δες γιατί')}</small>`) : '',
     way ? fact('.itin-getting-there', (/^🚗/.test(way) ? '🚗 ' : '⛴ ') + L('Getting there', 'Πώς πας'), esc(strip(way)),
       `<small>${[price ? esc(price) : '', D.has_airport ? L('or fly', 'ή με αεροπλάνο') : ''].filter(Boolean).join(', ') || L('see how', 'δες πώς')}</small>`) : '',
     d ? fact('.itin-route-head, .itin-days', '🗓 ' + L('Stay', 'Διαμονή'), d + ' ' + (d === 1 ? L('day', 'μέρα') : t('common.days')), `<small>${L('see the plan', 'δες το πρόγραμμα')}</small>`) : '',
@@ -4007,6 +4032,7 @@ function buildWhenToVisitSection(data) {
     <details class="wtv-section" open>
       <summary class="wtv-title"><h2 style="margin:0;font:inherit;color:inherit">${t('wtv.title')}</h2></summary>
       ${summaryHtml}
+      ${wtvLines(w, lang)}
       ${highlightsBar}
       <div class="wtv-ribbon-wrap">
         <div class="wtv-ribbon">
