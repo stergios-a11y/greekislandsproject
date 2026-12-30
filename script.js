@@ -3227,28 +3227,31 @@ function buildIslandPage(data, key) {
       ? `<a href="${b.wiki}" target="_blank" rel="noopener" class="beach-name-link">${pickLang(b, "name")}</a>`
       : pickLang(b, "name");
     const rating = b.rating || 4;
+    // `closed` in the island file: no stars and no wind advice, a label instead
+    const closedTxt = CURRENT_LANG === 'el' ? 'Κλειστή' : 'Closed';
     // half stars (Nov 2026): a 3.5 shows three full stars and a half one
     const _starsHtml = r => { const f = Math.floor(r), h = r - f >= 0.5 ? 1 : 0; return '★'.repeat(f) + (h ? '<span class="half">★</span>' : '') + '<span class="off">' + '★'.repeat(5 - f - h) + '</span>'; };
     const photoHtml = b.photo
       ? `<div class="bc-photo">${buildLightboxImg(b.photo, b.name, b.photo_credit, 'beach-photo', 'onerror="this.style.display=\'none\'"')}${buildPhotoCredit(b.photo_credit)}` +
         `<div class="bc-rank">${i + 1}</div>` +
-        `<div class="bc-rate" title="${t('beach.rating')}: ${rating}/5"><span class="s">${_starsHtml(rating)}</span><span class="n">${rating}/5</span></div></div>`
+        (b.closed ? `<div class="bc-rate is-closed">${closedTxt}</div></div>` :
+        `<div class="bc-rate" title="${t('beach.rating')}: ${rating}/5"><span class="s">${_starsHtml(rating)}</span><span class="n">${rating}/5</span></div></div>`)
       : '';
     // No photo: the rank and the stars have nowhere to sit, so they go in
     // the title row instead - same pill, on ink instead of on the photo.
     const inlineRank = b.photo ? '' : `<span class="bc-rank bc-rank-inline">${i + 1}</span>`;
-    const inlineRate = b.photo ? '' :
+    const inlineRate = b.photo ? '' : b.closed ? `<span class="bc-rate bc-rate-inline is-closed">${closedTxt}</span>` :
       `<span class="bc-rate bc-rate-inline" title="${t('beach.rating')}: ${rating}/5"><span class="s">${_starsHtml(rating)}</span><span class="n">${rating}/5</span></span>`;
     const [lead, rest] = beachSplitDesc(pickLang(b, "desc"));
     const tag = beachTag(b);
-    const w = beachWindRule(b);
+    const w = b.closed ? null : beachWindRule(b);
     const chips = [
       ['⛱', beachChipShort(pickLang(b, "type"), 26), pickLang(b, "type")],
       ['↔', beachLengthChip(pickLang(b, "length")), pickLang(b, "length")],
       ['〰', beachDepthChip(pickLang(b, "depth")), pickLang(b, "depth")]
     ].filter(c => c[1]).map(c => `<span class="bc-chip" title="${esc(c[2])}"><i>${c[0]}</i>${esc(c[1])}</span>`).join('');
     const lv0 = beachLiveVerdict(b, _beachLive);
-    const windRow = w
+    const windRow = b.closed ? '' : w
       ? `<span class="bc-chip bc-wind${lv0 && lv0.bad ? ' is-bad' : ''}" data-face="${w.deg}" title="${esc(w.tip)}">${beachCompassSvg(w.deg, _beachLive ? _beachLive.deg : undefined, lv0 ? lv0.force : 0)}<span>${esc(w.text)}<small class="bc-wind-now"${lv0 ? '' : ' hidden'}>${esc(beachNowText(lv0))}</small></span></span>`
       : `<span class="bc-chip" title="${esc(pickLang(b, "facing"))}"><i>➤</i>${esc(beachChipShort(pickLang(b, "facing"), 30))}</span>`;
     const facilities = pickLang(b, "facilities");
@@ -3264,7 +3267,7 @@ function buildIslandPage(data, key) {
       <div class="bc-body">
         <div class="bc-head">${inlineRank}<h3 class="bc-name">${nameHtml}</h3>${inlineRate}${tag ? `<span class="bc-tag">${esc(tag)}</span>` : ''}</div>
         <p class="bc-lead">${esc(lead)}</p>
-        <div class="bc-chips"><span class="bc-live-slot">${beachLiveChipHtml(beachLiveVerdict(b, _beachLive))}</span>${chips}${windRow}</div>
+        <div class="bc-chips">${b.closed ? '' : `<span class="bc-live-slot">${beachLiveChipHtml(beachLiveVerdict(b, _beachLive))}</span>`}${chips}${windRow}</div>
         ${moreHtml}
       </div>
     </div>`;
@@ -5040,7 +5043,7 @@ function renderTable() {
   const tbody = document.getElementById('islands-table-body');
   if (!tbody) return;
   const _dl = k => String(t(k) || '').replace(/[\s↕]+$/, '').replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '');
-  tbody.innerHTML = list.map(i => `<tr data-key="${i.key}" class="table-row-clickable"><td data-label="${_dl('data.col.island')}" style="font-weight:600">${islandName(i.key)}</td><td data-label="${_dl('data.col.group')}" class="td-main"><span class="group-tag">${groupName(i.island_group)}</span></td><td data-label="${_dl('data.col.rating')}" class="td-main">${starsHtml(i.total)}</td><td data-label="${_dl('data.col.beach')}" class="td-dim">${starsHtml(i.beach)}</td><td data-label="${_dl('data.col.culture')}" class="td-dim">${starsHtml(i.hist)}</td><td data-label="${_dl('data.col.night')}" class="td-dim">${starsHtml(i.night)}</td><td data-label="${_dl('data.col.access')}" class="td-dim">${starsHtml(i.access)}</td><td data-label="${_dl('data.col.afford')}" class="td-dim">${starsHtml(i.afford)}</td><td data-label="${_dl('data.col.car')}" class="td-dim td-car" title="${t('dim.car.hint')}">${carNeedCompactHtml(i.car_need)}</td><td data-label="${_dl('data.col.days')}" class="td-main" style="font-weight:600;color:var(--primary)">${i.days ? daysTxt(i.days) : '—'}</td><td data-label="${_dl('data.col.airport')}" class="td-main td-airport">${i.has_airport ? '<span class="airport-yes" title="Commercial airport">✈</span>' : '<span class="airport-no">—</span>'}</td><td data-label="${_dl('data.col.area')}" class="td-main">${barStackedHtml(i.area, 3684, 'var(--primary)')}</td><td data-label="${_dl('data.col.pop')}" class="td-main">${barStackedHtml(i.pop, 200000, 'var(--secondary)')}</td></tr>`).join('');
+  tbody.innerHTML = list.map(i => `<tr data-key="${i.key}" class="table-row-clickable"><td data-label="${_dl('data.col.island')}" style="font-weight:600">${islandName(i.key)}</td><td data-label="${_dl('data.col.group')}" class="td-main"><span class="group-tag">${groupName(i.island_group)}</span></td><td data-label="${_dl('data.col.rating')}" class="td-main">${starsHtml(i.total)}</td><td data-label="${_dl('data.col.beach')}" class="td-dim">${starsHtml(i.beach)}</td><td data-label="${_dl('data.col.culture')}" class="td-dim">${starsHtml(i.hist)}</td><td data-label="${_dl('data.col.night')}" class="td-dim">${starsHtml(i.night)}</td><td data-label="${_dl('data.col.access')}" class="td-dim">${starsHtml(i.access)}</td><td data-label="${_dl('data.col.afford')}" class="td-dim">${starsHtml(i.afford)}</td><td data-label="${_dl('data.col.car')}" class="td-dim td-car" title="${t('dim.car.hint')}">${carNeedCompactHtml(i.car_need)}</td><td data-label="${_dl('data.col.days')}" class="td-main" style="font-weight:600;color:var(--primary)">${i.days ? daysTxt(i.days) : '—'}</td><td data-label="${_dl('data.col.airport')}" class="td-main td-airport">${i.has_airport ? '<span class="airport-yes" title="Commercial airport">✈</span>' : '<span class="airport-no">—</span>'}</td><td data-label="${_dl('data.col.area')}" class="td-main">${barStackedHtml(i.area, 3684, 'var(--primary)')}</td><td data-label="${_dl('data.col.pop')}" class="td-main">${barStackedHtml(i.pop, 305000, 'var(--secondary)')}</td></tr>`).join('');
   tbody.querySelectorAll('.table-row-clickable').forEach(row => {
     row.addEventListener('click', () => navigateTo('island', row.dataset.key));
   });
@@ -5870,7 +5873,7 @@ function renderFerryMap() {
   if (!mapEl) return;
   if (!FERRY_SEA_PATHS && !_ferrySeaLoading) {
     _ferrySeaLoading = true;
-    fetch('/ferry-paths.json?v=6').then(r => r.ok ? r.json() : null)
+    fetch('/ferry-paths.json?v=7').then(r => r.ok ? r.json() : null)
       .then(j => { if (j) { FERRY_SEA_PATHS = j; renderFerryMap(); } }).catch(() => {});
   }
 

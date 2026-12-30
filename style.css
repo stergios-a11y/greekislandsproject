@@ -1976,6 +1976,7 @@ html.dark .itin-day-btn.active {
 .bc-rate .n { font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; color: #fff; line-height: 1; padding-left: 5px; border-left: 1px solid rgba(255,255,255,0.25); }
 /* No photo: rank + stars sit in the title row instead (must follow .bc-rank/.bc-rate). */
 .bc-rank-inline { position: static; width: 22px; height: 22px; font-size: 12px; flex: 0 0 22px; }
+.bc-rate.is-closed { font-family: var(--font-ui); font-size: 12px; font-weight: 700; color: #fff; background: #A63A2B; }
 .bc-rate-inline { position: static; background: var(--ink-1); box-shadow: none; backdrop-filter: none; }
 .bc-body { flex: 1; min-width: 0; padding: 12px 15px 13px; display: flex; flex-direction: column; gap: 7px; }
 .bc-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
