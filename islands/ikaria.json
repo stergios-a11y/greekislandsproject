@@ -2,7 +2,7 @@
  "key": "ikaria",
  "name": "Ikaria",
  "subtitle": "The Blue Zone island — where people forget to die, and panigiri parties last till dawn",
- "intro": "Ikaria keeps its own time: the shops in Christos Raches open at 23:00 and close at dawn. It is one of the world's five Blue Zones — regions where people live measurably longer than anywhere else — and the islanders attribute this to red wine, dancing, afternoon naps and a complete indifference to schedules. The island is mountainous, its two sides split by a thousand-metre ridge and an hour and a half of driving — pick the port that matches your village. What it does best is the panigiri: outdoor village feasts with no stage and no tickets, tables of goat in tomato sauce, soufiko and barrel wine, and violin-and-lute dancing that at Christos Rachon on 6 August runs to 7am. Around that: Nas, where a river runs through 2500-year-old ruins of a temple of Artemis into a pebble cove, Livadi below Armenistis, and the thermal sea pools at Therma. It is light on things to visit, though, and hopeless if you need timetables to mean anything. Come in June or September for quiet, mid-August for the festivals, and give it four days — fewer and you miss the point.",
+ "intro": "Ikaria keeps its own time: in Christos Raches many shops open in the evening and stay open past midnight. It is one of the five original Blue Zones, places said to have unusually many people over 90 (some researchers question the records), and the islanders attribute this to red wine, dancing, afternoon naps and a complete indifference to schedules. The island is mountainous, its two sides split by a thousand-metre ridge and an hour or more of winding road — pick the port that matches your village. What it does best is the panigiri: outdoor village feasts with no stage and no tickets, tables of goat in tomato sauce, soufiko and barrel wine, and violin-and-lute dancing that at Christos Rachon on 6 August runs to 7am. Around that: Nas, where a river runs through 2500-year-old ruins of a temple of Artemis into a pebble cove, Livadi below Armenistis, and the thermal sea pools at Therma. It is light on things to visit, though, and hopeless if you need timetables to mean anything. Come in June or September for quiet, mid-August for the festivals, and give it four days — fewer and you miss the point.",
  "when_to_visit": {
   "summary": "The biggest panigiria run all August. Best June and September if you want quiet; mid-August if you specifically want the panigiri experience.",
   "summary_el": "Τα μεγαλύτερα πανηγύρια γίνονται όλον τον Αύγουστο. Καλύτερα Ιούνιο και Σεπτέμβριο αν θες ησυχία· μέσα Αυγούστου αν θες ειδικά την εμπειρία του πανηγυριού.",
@@ -183,9 +183,9 @@
       "type": "village",
       "time": "11:00",
       "wiki": "https://www.google.com/maps/search/Christos+Raches+Ikaria",
-      "desc": "The famous night village — shops and cafes here open from 23:00 to dawn and are closed during the day. The village sleeps in the morning and lives at night. The surrounding forests are beautiful.",
+      "desc": "The famous night village. People work elsewhere by day, so many shops open in the evening and stay open past midnight, and the square is busiest late. Come after dark; in the morning it is asleep. The surrounding forests are beautiful.",
       "name_el": "Χριστός Ραχών",
-      "desc_el": "Το διάσημο νυχτερινό χωριό — τα μαγαζιά και τα καφενεία εδώ ανοίγουν από τις 23:00 μέχρι την αυγή και είναι κλειστά τη μέρα. Το χωριό κοιμάται το πρωί και ζει τη νύχτα.",
+      "desc_el": "Το διάσημο νυχτερινό χωριό. Ο κόσμος έχει άλλες δουλειές τη μέρα, οπότε πολλά μαγαζιά ανοίγουν το βράδυ και μένουν ανοιχτά μετά τα μεσάνυχτα, και η πλατεία γεμίζει αργά. Πήγαινε αφού νυχτώσει· το πρωί κοιμάται.",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1785606912/%CF%87%CF%81%CE%B9%CF%83%CF%84%CE%BF%CF%82_%CF%81%CE%B1%CF%87%CF%89%CE%BD_hyyriz.jpg",
       "photo_credit": {
        "artist": "Mario1952",
@@ -198,15 +198,15 @@
       "drive_el": "≈40 λεπτά δυτικά του Ευδήλου"
      },
      {
-      "name": "Langada Gorge",
-      "lat": 37.6083,
-      "lng": 26.105,
+      "name": "Chalaris Gorge",
+      "lat": 37.6075,
+      "lng": 26.0835,
       "type": "nature",
       "time": "13:00",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJ7ZEncAkfvRQRziGqXIktZGM",
-      "desc": "Wild gorge cutting through the mountains of central Ikaria. The drive through it is spectacular — waterfalls in spring, cool shade in summer.",
-      "name_el": "Φαράγγι Λαγκάδας",
-      "desc_el": "Άγριο φαράγγι που διασχίζει τα βουνά της κεντρικής Ικαρίας. Η διαδρομή μέσα από αυτό είναι εντυπωσιακή — καταρράκτες την άνοιξη, δροσερή σκιά το καλοκαίρι."
+      "desc": "The gorge that runs from the Raches forest down to the sea at Nas, with river pools, plane trees and small waterfalls in spring. It is a walk, not a drive: allow 3–4 hours down to Nas with some scrambling, or just walk in from Nas for half an hour.",
+      "name_el": "Φαράγγι της Χάλαρης",
+      "desc_el": "Το φαράγγι που κατεβαίνει από το δάσος των Ραχών ως τη θάλασσα στον Νας, με βάθρες, πλατάνια και μικρούς καταρράκτες την άνοιξη. Το περπατάς, δεν το οδηγείς: υπολόγισε 3–4 ώρες ως τον Νας, με λίγο σκαρφάλωμα, ή μπες από τον Νας για μισή ώρα."
      },
      {
       "name": "Nas Beach",
@@ -289,9 +289,9 @@
       "type": "beach",
       "time": "10:00",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJp15xCtLhvBQRcWM5_Gtp0JQ",
-      "desc": "Long sandy beach below Armenistis — the best organised beach on the north coast. Clear, shallow water and good facilities. Often windy in the afternoon. Next door (0.5 km): Messakti Beach — Wild sandy beach just east of Livadi — same quality but no facilities and fewer people.",
+      "desc": "Long sandy beach below Armenistis — the best organised beach on the north coast. Clear, shallow water and good facilities. Often windy in the afternoon. Messakti, just east towards Gialiskari, is longer and more open, with sunbeds, a couple of tavernas and beach bars, and waves when the meltemi blows. Swim there only when it is calm, as the currents are strong.",
       "name_el": "Παραλία Λιβάδι & Παραλία Μεσακτή",
-      "desc_el": "Η αδελφή παραλία της Μεσακτής, λιγότερο εκτεθειμένη στους ανέμους — πιο κατάλληλη για παιδιά και κολύμπι. Όμορφη χρυσή άμμος, αρκετές ταβέρνες. Δίπλα (0.5 χλμ): Παραλία Μεσακτή — Άγρια αμμώδης παραλία ακριβώς ανατολικά της Λιβαδίου — ίδια ποιότητα αλλά χωρίς υποδομές και με λιγότερο κόσμο.",
+      "desc_el": "Η αδελφή παραλία της Μεσακτής, λιγότερο εκτεθειμένη στους ανέμους — πιο κατάλληλη για παιδιά και κολύμπι. Όμορφη χρυσή άμμος, αρκετές ταβέρνες. Η Μεσακτή, λίγο ανατολικά προς τον Γιαλισκάρι, είναι πιο μεγάλη και ανοιχτή, με ξαπλώστρες, λίγες ταβέρνες και beach bar, και κύμα όταν φυσάει μελτέμι. Κολύμπα εκεί μόνο με μπουνάτσα, γιατί έχει δυνατά ρεύματα.",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1785606911/%CE%BB%CE%B9%CE%B2%CE%B1%CE%B4%CE%B9_h6uphu.jpg",
       "photo_credit": {
        "artist": "User:Man77",
@@ -308,9 +308,9 @@
       "type": "harbour",
       "time": "16:00",
       "wiki": "https://www.google.com/maps/search/Evdilos+Ikaria",
-      "desc": "The second port of Ikaria — a prettier harbour than Agios Kirykos with excellent fish tavernas. The small Byzantine Museum is worth a quick visit.",
+      "desc": "The second port of Ikaria — a prettier harbour than Agios Kirykos with excellent fish tavernas. The small archaeological museum at Kampos, ancient Oinoe, is a short drive west.",
       "name_el": "Εύδηλος",
-      "desc_el": "Το δεύτερο λιμάνι της Ικαρίας — ομορφότερο λιμανάκι από τον Άγιο Κήρυκο, με εξαιρετικές ψαροταβέρνες. Το μικρό Βυζαντινό Μουσείο αξίζει σύντομη επίσκεψη.",
+      "desc_el": "Το δεύτερο λιμάνι της Ικαρίας — ομορφότερο λιμανάκι από τον Άγιο Κήρυκο, με εξαιρετικές ψαροταβέρνες. Λίγο δυτικά, στον Κάμπο (την αρχαία Οινόη), υπάρχει μικρό αρχαιολογικό μουσείο.",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1785606910/%CE%B5%CF%85%CE%B4%CE%B7%CE%BB%CE%BF%CF%82_c7kvlo.jpg",
       "photo_credit": {
        "artist": "Leeturtle",
@@ -352,9 +352,9 @@
       "type": "beach",
       "time": "12:30",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJJe3BPSYcvRQRT85NO3xM_FY",
-      "desc": "Remote beach in the south accessible only on foot or by boat — named by locals for its Caribbean-like clarity. One of the finest wild beaches in the eastern Aegean.",
+      "desc": "White-pebble cove on the south coast near Manganitis, made by the rock that fell when the road tunnel was dug. From the parking spot on the road it is a steep, rocky path of 10–20 minutes, or a boat from Manganitis. Wear proper shoes and bring water; there is nothing there.",
       "name_el": "Παραλία Σεϋχέλλες",
-      "desc_el": "Απομακρυσμένη παραλία στον νότο, προσβάσιμη μόνο με τα πόδια ή με σκάφος — ονομάστηκε από τους ντόπιους για τη διαύγεια νερών σαν της Καραϊβικής. Μία από τις καλύτερες άγριες παραλίες του ανατολικού Αιγαίου.",
+      "desc_el": "Όρμος με λευκό βότσαλο στη νότια ακτή, κοντά στον Μαγγανίτη, που έγινε από τα βράχια που έπεσαν όταν άνοιγαν τη σήραγγα του δρόμου. Από το πάρκινγκ στον δρόμο είναι απότομο, πέτρινο μονοπάτι 10–20 λεπτών, ή πας με βάρκα από τον Μαγγανίτη. Φόρα κανονικά παπούτσια και πάρε νερό· εκεί δεν υπάρχει τίποτα.",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1785606912/%CF%83%CE%B5%CF%85%CF%87%CE%B5%CE%BB%CE%B5%CF%82_lx4yyt.jpg",
       "photo_credit": {
        "artist": "Kostas Limitsios",
@@ -390,8 +390,8 @@
    "type": "Pebble",
    "length": "200 m",
    "depth": "Medium — river current, strong at river mouth",
-   "facing": "North-facing — open sea",
-   "facilities": "Basic: one taverna. Ancient ruins of Artemis temple at the river mouth. No sunbeds.",
+   "facing": "North-west-facing — open sea, strong currents",
+   "facilities": "Tavernas on the cliff above, steps down to the beach. Ruins of the temple of Artemis at the river mouth. No sunbeds.",
    "desc": "The most atmospheric beach in the eastern Aegean — a river flows through 2500-year-old ruins of the Temple of Artemis and into the sea at a wild pebble cove. Swim in the river pool above the beach to avoid the current at the sea entrance. Unforgettable.",
    "commons": null,
    "lat": 37.622253,
@@ -399,7 +399,7 @@
    "name_el": "Παραλία Νας",
    "type_el": "Βότσαλα στην εκβολή ποταμού",
    "depth_el": "Μέτρια — διαυγή νερά",
-   "facing_el": "Βορειοδυτικά — προστατευμένη από φαράγγι 100 μέτρων",
+   "facing_el": "Βορειοδυτικά — ανοιχτή θάλασσα, δυνατά ρεύματα",
    "facilities_el": "Καλές παροχές: δύο ταβέρνες πάνω στους γκρεμούς, αλλά πρόσβαση με σκάλες.",
    "desc_el": "Μια στενή βοτσαλωτή παραλία στην εκβολή του ποταμού Χάλαρη μέσα σε δραματικό φαράγγι κάθετων γκρεμών. Συνδύασε κολύμπι στη θάλασσα και στο γλυκό νερό του ποταμού. Πάνω από την παραλία τα ερείπια αρχαίου ναού της Αρτέμιδος Ταυροπόλου. Μία από τις πιο εντυπωσιακές παραλιακές τοποθεσίες στο Αιγαίο.",
    "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1785606911/%CE%BD%CE%B1%CF%83_2_ykde9m.webp",
@@ -447,8 +447,8 @@
    "length": "150 m",
    "depth": "Medium — crystal clear water",
    "facing": "South-facing — sheltered cove",
-   "facilities": "None — foot or boat access only.",
-   "desc": "A remote cove in the south named for the Caribbean clarity of its water. The effort required to reach it keeps it almost deserted. One of the hidden gems of the eastern Aegean.",
+   "facilities": "None. Steep rocky path from the road (10–20 minutes) or boat from Manganitis.",
+   "desc": "A remote cove in the south named for the Caribbean clarity of its water. It is the island's most famous beach, so in August it gets busy despite the steep 10–20 minute path from the road. No facilities.",
    "commons": null,
    "lat": 37.5593625,
    "lng": 26.1405066,
@@ -456,7 +456,7 @@
    "type_el": "Λευκά λεία βότσαλα",
    "depth_el": "Βαθιά — κρυστάλλινα τιρκουάζ νερά",
    "facing_el": "Νότια — εκτεθειμένη, καλύτερη με ήρεμη θάλασσα",
-   "facilities_el": "Καμία παροχή — 20 λεπτά πεζοπορία κάτω από τον δρόμο.",
+   "facilities_el": "Καμία. Απότομο πέτρινο μονοπάτι από τον δρόμο (10–20 λεπτά) ή βάρκα από τον Μαγγανίτη.",
    "desc_el": "Η πιο διάσημη παραλία της Ικαρίας, ονομασμένη από τους ντόπιους για τα διαυγή νερά της — λευκά γυαλισμένα βότσαλα μεταξύ δύο γκρεμών στη νότια ακτή. Πρόσβαση μόνο πεζοπορώντας 20 λεπτά κάτω από τον δρόμο. Καμία υποδομή· πάρε ό,τι χρειάζεσαι. Τρομερή σε ήρεμη μέρα.",
    "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1785606911/%CF%83%CE%B5%CF%85%CF%87%CE%B5%CE%BB%CE%B5%CF%82_2_atgqc9.jpg",
    "photo_credit": {
@@ -473,13 +473,13 @@
  "name_genitive_el": "Ικαρίας",
  "gender_el": "f",
  "subtitle_el": "Το νησί της Μπλε Ζώνης — όπου ο κόσμος ξεχνάει να πεθάνει, και τα πανηγύρια κρατάνε μέχρι την αυγή",
- "intro_el": "Η Ικαρία έχει τον δικό της χρόνο: στον Χριστό Ραχών τα μαγαζιά ανοίγουν στις 23:00 και κλείνουν την αυγή. Τα πλοία αργούν και κανείς δεν ζητάει συγγνώμη. Είναι μία από τις πέντε «Μπλε Ζώνες» του κόσμου — περιοχές όπου οι άνθρωποι ζουν αισθητά περισσότερο απ' ό,τι αλλού — και ο τοπικός μύθος λέει ότι «οι Ικαριώτες ξεχνάνε να πεθάνουν». Η εξήγηση είναι μάλλον συνδυασμός μεσογειακής διατροφής, καθημερινού περπατήματος σε απότομο έδαφος, ισχυρών οικογενειακών δεσμών και ενός πολιτισμού που τιμάει τον αργό ρυθμό. Το νησί είναι ορεινό, με δύο πλευρές χωρισμένες από κορυφογραμμή 1000 μέτρων — να αλλάξεις πλευρά θέλει 1,5 ώρα, οπότε διάλεξε λιμάνι κοντά στο χωριό σου. Αυτό που κάνει καλύτερα είναι τα πανηγύρια: υπαίθρια γλέντια χωρίς σκηνή και χωρίς εισιτήρια, κοινά τραπέζια με κατσικάκι κοκκινιστό, σουφικό και κρασί από το βαρέλι, με βιολί και λαούτο που στον Χριστό Ραχών στις 6 Αυγούστου κρατάνε ως τις 7 το πρωί. Γύρω από αυτά: ο Νας, όπου ένα ποτάμι περνάει μέσα από τα ερείπια ναού της Άρτεμης 2500 ετών και βγαίνει σε άγρια βοτσαλωτή παραλία, το αμμώδες Λιβάδι κάτω από τον Αρμενιστή, και οι θερμές πισίνες στα Θέρμα. Αξιοθέατα πάντως έχει λίγα, και αν χρειάζεσαι ωράρια που να σημαίνουν κάτι, δεν είναι για σένα. Έλα Ιούνιο ή Σεπτέμβριο για ησυχία, μέσα Αυγούστου για τα πανηγύρια, και δώσε του τουλάχιστον 4 μέρες — λιγότερες και χάνεις το νόημα.",
+ "intro_el": "Η Ικαρία έχει τον δικό της χρόνο: στον Χριστό Ραχών πολλά μαγαζιά ανοίγουν το βράδυ και μένουν ανοιχτά μετά τα μεσάνυχτα. Είναι μία από τις πέντε αρχικές «Μπλε Ζώνες», μέρη που λέγεται ότι έχουν ασυνήθιστα πολλούς ανθρώπους πάνω από τα 90 (κάποιοι ερευνητές αμφισβητούν τα στοιχεία), και ο τοπικός μύθος λέει ότι «οι Ικαριώτες ξεχνάνε να πεθάνουν». Η εξήγηση είναι μάλλον συνδυασμός μεσογειακής διατροφής, καθημερινού περπατήματος σε απότομο έδαφος, ισχυρών οικογενειακών δεσμών και ενός πολιτισμού που τιμάει τον αργό ρυθμό. Το νησί είναι ορεινό, με δύο πλευρές χωρισμένες από κορυφογραμμή 1000 μέτρων — να αλλάξεις πλευρά θέλει μία ώρα και παραπάνω, οπότε διάλεξε λιμάνι κοντά στο χωριό σου. Αυτό που κάνει καλύτερα είναι τα πανηγύρια: υπαίθρια γλέντια χωρίς σκηνή και χωρίς εισιτήρια, κοινά τραπέζια με κατσικάκι κοκκινιστό, σουφικό και κρασί από το βαρέλι, με βιολί και λαούτο που στον Χριστό Ραχών στις 6 Αυγούστου κρατάνε ως τις 7 το πρωί. Γύρω από αυτά: ο Νας, όπου ένα ποτάμι περνάει μέσα από τα ερείπια ναού της Άρτεμης 2500 ετών και βγαίνει σε άγρια βοτσαλωτή παραλία, το αμμώδες Λιβάδι κάτω από τον Αρμενιστή, και οι θερμές πισίνες στα Θέρμα. Αξιοθέατα πάντως έχει λίγα, και αν χρειάζεσαι ωράρια που να σημαίνουν κάτι, δεν είναι για σένα. Έλα Ιούνιο ή Σεπτέμβριο για ησυχία, μέσα Αυγούστου για τα πανηγύρια, και δώσε του τουλάχιστον 4 μέρες — λιγότερες και χάνεις το νόημα.",
  "specialties": [
   {
    "name": "Pramnian wine",
    "name_el": "Πράμνιος οίνος",
-   "desc": "The wine Homer praised in the Iliad — still produced here in tiny quantities. Look for the Tavernas Afianes label or buy at Christos Raches village. Distinctively rough, herbaceous, low in alcohol.",
-   "desc_el": "Το κρασί που ύμνησε ο Όμηρος στην Ιλιάδα — ακόμα παράγεται εδώ σε μικροσκοπικές ποσότητες. Ψάξε την ετικέτα Αφιάνες ή στον Χριστό Ραχών. Ξεχωριστά τραχύ, με βότανα, χαμηλό σε αλκοόλ."
+   "desc": "The wine Homer praised in the Iliad — still produced here in tiny quantities. Look for the Afianes label or buy at Christos Raches village. Distinctively rough and herbal, and often stronger than it tastes.",
+   "desc_el": "Το κρασί που ύμνησε ο Όμηρος στην Ιλιάδα — ακόμα παράγεται εδώ σε μικροσκοπικές ποσότητες. Ψάξε την ετικέτα Αφιάνες ή στον Χριστό Ραχών. Τραχύ, με αρώματα βοτάνων, και συχνά πιο δυνατό απ' όσο δείχνει."
   },
   {
    "name": "Soufiko",
@@ -488,10 +488,10 @@
    "desc_el": "Μελιτζάνες, πιπεριές, κολοκυθάκια, ντομάτα — το ικαριώτικο καλοκαιρινό λαχανικό στιφάδο, πιο απλό από το μπριάμ. Σε κάθε ταβέρνα του νησιού."
   },
   {
-   "name": "Goat in red sauce (kathoura)",
-   "name_el": "Κατσικάκι κοκκινιστό (καθούρα)",
-   "desc": "Slow-cooked goat with mountain herbs — Ikarian goats roam wild and the meat is intense. Best at festival-time tavernas in Christos Raches and Manganitis.",
-   "desc_el": "Σιγομαγειρεμένο κατσικάκι με βότανα του βουνού — τα ικαριώτικα κατσίκια ζουν άγρια και το κρέας είναι έντονο. Καλύτερο σε ταβέρνες πανηγυριών στον Χριστό Ραχών και τον Μαγγανίτη."
+   "name": "Goat, and kathoura cheese",
+   "name_el": "Κατσίκι και καθούρα",
+   "desc": "Goat, boiled or in tomato sauce, is the festival dish; Ikarian goats roam wild (raska) and the meat is intense. Kathoura is the soft local goat's cheese, eaten fresh. Best at festival-time tavernas in Christos Raches and Manganitis.",
+   "desc_el": "Το κατσίκι, βραστό ή κοκκινιστό, είναι το φαγητό των πανηγυριών· τα ικαριώτικα (τα «ρασκά») ζουν ελεύθερα και το κρέας είναι έντονο. Καθούρα λέγεται το μαλακό κατσικίσιο τυρί του νησιού, που τρώγεται φρέσκο. Καλύτερο σε ταβέρνες πανηγυριών στον Χριστό Ραχών και τον Μαγγανίτη."
   }
  ],
  "festivals": [
@@ -549,8 +549,8 @@
   ],
   "summary": "Small domestic airport (Olympic, Sky Express). Ferries from Piraeus on the Blue Star Eastern line — to Agios Kirykos (south, more arrivals) or Evdilos (north, fewer). Also via Mykonos and Samos.",
   "summary_el": "Μικρό αεροδρόμιο εσωτερικού (Olympic, Sky Express). Πλοία από Πειραιά στη γραμμή Blue Star Ανατολικών — προς Άγιο Κήρυκο (νότια, περισσότερα) ή Εύδηλο (βόρεια, λιγότερα). Επίσης μέσω Μυκόνου και Σάμου.",
-  "tip": "Pick the port that matches your village — switching sides on Ikaria takes 1.5h.",
-  "tip_el": "Διάλεξε λιμάνι κοντά στο χωριό σου — να αλλάξεις πλευρά στην Ικαρία θέλει 1.5 ώρα."
+  "tip": "Pick the port that matches your village — switching sides on Ikaria takes an hour or more.",
+  "tip_el": "Διάλεξε λιμάνι κοντά στο χωριό σου — να αλλάξεις πλευρά στην Ικαρία θέλει μία ώρα και παραπάνω."
  },
  "hero_photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1783275999/ikaria_ogmbzl.webp",
  "why_score": {
@@ -570,11 +570,11 @@
   ],
   "skip": [
    "If you want a list of things to visit — Ikaria is light on sights beyond its villages and beaches",
-   "If you won't drive — a thousand-metre ridge splits the island and crossing sides takes an hour and a half"
+   "If you won't drive — a thousand-metre ridge splits the island and crossing sides takes an hour or more"
   ],
   "skip_el": [
    "Αν θέλεις λίστα με αξιοθέατα — η Ικαρία έχει λίγα πράγματα να επισκεφτείς πέρα από χωριά και παραλίες",
-   "Αν δεν οδηγήσεις — μια ράχη χιλίων μέτρων κόβει το νησί στα δύο και η αλλαγή πλευράς θέλει μιάμιση ώρα"
+   "Αν δεν οδηγήσεις — μια ράχη χιλίων μέτρων κόβει το νησί στα δύο και η αλλαγή πλευράς θέλει μία ώρα και παραπάνω"
   ]
  }
 }
