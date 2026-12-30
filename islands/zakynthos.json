@@ -2,7 +2,7 @@
  "key": "zakynthos",
  "name": "Zakynthos",
  "subtitle": "Navagio shipwreck, turtle beaches and the Ionian's wildest scenery",
- "intro": "Zakynthos is really two islands: the Laganas strip, and everything north and west of it. It punches above its weight for scenery — Navagio, the shipwreck beach enclosed by 200-metre white cliffs, is the most photographed beach in Greece, though the wreck of the Panagiotis has sat there only since 1980 and the sand is reachable only by boat from Porto Vromi or Agios Nikolaos. The island is also the main nesting ground for loggerhead sea turtles in the Mediterranean, with Laganas Bay protected as the oldest marine park in Greece; Gerakas, one of the key nesting beaches, closes at sunset. Beyond the tourist resorts the north and west are dramatic and wild: the Blue Caves at Cape Skinari, the sulphur springs bubbling through the seabed at Xigia, the mountain village of Volimes. Sights are thin once you have done the Byzantine Museum's rescued frescoes and Bochali castle, and August in Laganas is loud, drunk and young. June is the honest best month; September the reward afterwards. No Piraeus ferry — you come via Kyllini, an hour's crossing, three hours' drive from Athens.",
+ "intro": "Zakynthos is really two islands: the Laganas strip, and everything north and west of it. It punches above its weight for scenery — Navagio, the shipwreck beach enclosed by 200-metre white cliffs, is the most photographed beach in Greece, but you can only look at it now: landing and swimming have been banned because of rockfalls, and the boats from Porto Vromi and Agios Nikolaos keep their distance. The island is also the main nesting ground for loggerhead sea turtles in the Mediterranean, with Laganas Bay protected as a national marine park since 1999; Gerakas, one of the key nesting beaches, closes at sunset. Beyond the tourist resorts the north and west are dramatic and wild: the Blue Caves at Cape Skinari, the sulphur springs bubbling through the seabed at Xigia, the mountain village of Volimes. Sights are thin once you have done the Byzantine Museum's rescued frescoes and Bochali castle, and August in Laganas is loud, drunk and young. June is the honest best month; September the reward afterwards. No Piraeus ferry — you come via Kyllini, an hour's crossing, three hours' drive from Athens.",
  "when_to_visit": {
   "summary": "The package tourism in Laganas is intense in August — avoid that whole strip. The Caretta nesting season runs May-October; respectful boat tours are worth it.",
   "summary_el": "Ο οργανωμένος τουρισμός στον Λαγανά είναι έντονος τον Αύγουστο — απόφυγε όλη εκείνη τη ζώνη. Η περίοδος γέννας της Caretta κρατάει Μάιο–Οκτώβριο· οι βαρκάδες με σεβασμό αξίζουν.",
@@ -49,8 +49,8 @@
    },
    {
     "tag": "perfect",
-    "why": "Sea at peak, Laganas calming down, turtle nesting in full swing on the protected beaches. The reward month after the August chaos.",
-    "why_el": "Η θάλασσα στο μέγιστο, ο Λαγανάς ηρεμεί, η ωοτοκία των χελωνών σε πλήρη εξέλιξη στις προστατευμένες παραλίες. Ο μήνας-ανταμοιβή μετά το χάος του Αυγούστου."
+    "why": "Sea at peak, Laganas calming down, the last turtle nests hatching on the protected beaches. The reward month after the August chaos.",
+    "why_el": "Η θάλασσα στο μέγιστο, ο Λαγανάς ηρεμεί, οι τελευταίες φωλιές των χελωνών σκάνε στις προστατευμένες παραλίες. Ο μήνας-ανταμοιβή μετά το χάος του Αυγούστου."
    },
    {
     "tag": "great",
@@ -109,9 +109,9 @@
       "type": "castle",
       "time": "10:00",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJM-yIkdJHZxMRuJQuJowIrMw",
-      "desc": "Venetian castle above the town with panoramic views over Zakynthos harbour, the Ionian Sea and the Peloponnese mainland. The ruins are extensive and free to enter.",
+      "desc": "Venetian castle above the town with panoramic views over Zakynthos harbour, the Ionian Sea and the Peloponnese mainland. The ruins are extensive, with pines for shade.",
       "name_el": "Κάστρο Μπόχαλι",
-      "desc_el": "Βενετσιάνικο κάστρο πάνω από την πόλη με πανοραμικές θέες πάνω από το λιμάνι της Ζακύνθου, το Ιόνιο Πέλαγος και την Πελοπόννησο. Τα ερείπια είναι εκτεταμένα και η είσοδος δωρεάν."
+      "desc_el": "Βενετσιάνικο κάστρο πάνω από την πόλη με πανοραμικές θέες πάνω από το λιμάνι της Ζακύνθου, το Ιόνιο Πέλαγος και την Πελοπόννησο. Τα ερείπια είναι εκτεταμένα, με σκιά από πεύκα."
      },
      {
       "name": "Byzantine Museum",
@@ -213,9 +213,9 @@
       "type": "nature",
       "time": "10:30",
       "wiki": "https://www.google.com/maps/search/National+Marine+Park+Zakynthos",
-      "desc": "The oldest marine park in Greece, protecting the turtle nesting grounds. Boat trips from Laganas allow you to watch turtles swimming in the bay — operators must keep distance.",
+      "desc": "A national park since 1999, protecting the turtle nesting grounds. Boat trips from Laganas allow you to watch turtles swimming in the bay — operators must keep distance.",
       "name_el": "Εθνικό Θαλάσσιο Πάρκο",
-      "desc_el": "Το παλαιότερο θαλάσσιο πάρκο της Ελλάδας, προστατεύει τους τόπους ωοτοκίας των χελωνών. Βαρκάδες από τον Λαγανά σου επιτρέπουν να παρακολουθήσεις τις χελώνες να κολυμπούν στον κόλπο — οι επιχειρήσεις πρέπει να κρατούν απόσταση.",
+      "desc_el": "Εθνικό θαλάσσιο πάρκο από το 1999, προστατεύει τους τόπους ωοτοκίας των χελωνών. Βαρκάδες από τον Λαγανά σου επιτρέπουν να παρακολουθήσεις τις χελώνες να κολυμπούν στον κόλπο — οι επιχειρήσεις πρέπει να κρατούν απόσταση.",
       "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/National_Marine_Park_of_Zakynthos_3.jpeg/1920px-National_Marine_Park_of_Zakynthos_3.jpeg",
       "photo_credit": {
        "artist": "Newklear007",
@@ -251,9 +251,9 @@
       "type": "nature",
       "time": "15:00",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJQ--dzaQ7ZxMRwfjjd_pGiHo",
-      "desc": "Dramatic sea caves and arches at the southernmost point of Zakynthos. Boat trips from Keri harbour take you through the caves and to the Blue Cave for swimming.",
+      "desc": "Dramatic sea caves and arches at the southernmost point of Zakynthos. Boat trips from Keri harbour take you through the caves, with stops to swim.",
       "name_el": "Θαλάσσιες Σπηλιές Κερίου",
-      "desc_el": "Δραματικές θαλάσσιες σπηλιές και αψίδες στο νοτιότερο σημείο της Ζακύνθου. Βαρκάδες από το λιμάνι του Κερίου σε μεταφέρουν μέσα από τις σπηλιές και στη Γαλάζια Σπηλιά για κολύμπι."
+      "desc_el": "Δραματικές θαλάσσιες σπηλιές και αψίδες στο νοτιότερο σημείο της Ζακύνθου. Βαρκάδες από το λιμάνι του Κερίου σε περνούν μέσα από τις σπηλιές, με στάσεις για κολύμπι."
      },
      {
       "name": "Marathonisi Turtle Island",
@@ -262,9 +262,9 @@
       "type": "nature",
       "time": "17:00",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJuRAC1Y85ZxMRrNy7VHmjCPs",
-      "desc": "Small uninhabited island in Laganas Bay — one of the main turtle nesting beaches. Day trips by boat allow you to swim near the island. No landing on the beach.",
+      "desc": "Small uninhabited island in Laganas Bay — one of the main turtle nesting beaches. Boats land from 7am to sunset, but you must stay within about five metres of the water, without an umbrella, and keep away from the nests.",
       "name_el": "Νησί Χελωνών Μαραθονήσι",
-      "desc_el": "Μικρό ακατοίκητο νησί στον κόλπο Λαγανά — μία από τις κύριες παραλίες φωλιάσματος χελωνών. Ημερήσιες εκδρομές με βάρκα σου επιτρέπουν να κολυμπήσεις κοντά στο νησί. Χωρίς αποβίβαση στην παραλία.",
+      "desc_el": "Μικρό ακατοίκητο νησί στον κόλπο Λαγανά — μία από τις κύριες παραλίες φωλιάσματος χελωνών. Οι βάρκες αφήνουν κόσμο από τις 7 το πρωί ως τη δύση, αλλά μένεις ως περίπου πέντε μέτρα από το νερό, χωρίς ομπρέλα και μακριά από τις φωλιές.",
       "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Turtle_Island_%2821662194631%29.jpg/1920px-Turtle_Island_%2821662194631%29.jpg",
       "photo_credit": {
        "artist": "Tony Hisgett from Birmingham, UK",
@@ -327,9 +327,9 @@
       "type": "beach",
       "time": "10:30",
       "wiki": "https://www.google.com/maps/search/Navagio+Shipwreck+Beach+Zakynthos",
-      "desc": "Greece's most photographed beach — the rusting wreck of the Panagiotis (stranded 1980) on white sand between sheer white cliffs. Accessible only by boat from Porto Vromi or Agios Nikolaos (20 min). Gets very crowded — go before noon.",
+      "desc": "Greece's most photographed beach — the rusting wreck of the Panagiotis (stranded 1980) on white sand between sheer white cliffs. Boats from Porto Vromi (20 minutes) or Agios Nikolaos take you into the bay for a look, but landing and swimming are banned because of rockfalls. The ban ran to 31 October 2026 and has been renewed every year since 2022, so ask before you book for 2027.",
       "name_el": "Παραλία Ναυαγίου",
-      "desc_el": "Η πιο φωτογραφημένη παραλία της Ελλάδας — το σκουριασμένο ναυάγιο του Παναγιώτη (προσάραξε το 1980) σε λευκή άμμο μεταξύ κάθετων λευκών γκρεμών. Προσβάσιμη μόνο με βάρκα από το Πόρτο Βρώμη ή τον Άγιο Νικόλαο (20 λεπτά). Γεμίζει πολύ — πήγαινε πριν το μεσημέρι.",
+      "desc_el": "Η πιο φωτογραφημένη παραλία της Ελλάδας — το σκουριασμένο ναυάγιο του Παναγιώτη (προσάραξε το 1980) σε λευκή άμμο μεταξύ κάθετων λευκών γκρεμών. Σκάφη από το Πόρτο Βρώμη (20 λεπτά) ή τον Άγιο Νικόλαο σε πάνε ως τον κόλπο για να τη δεις, αλλά η αποβίβαση και το μπάνιο απαγορεύονται λόγω κατολισθήσεων. Η απαγόρευση ίσχυε ως τις 31 Οκτωβρίου 2026 και ανανεώνεται κάθε χρόνο από το 2022, οπότε ρώτα πριν κλείσεις για το 2027.",
       "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Navagio_beach_Zakynthos_3.jpg/1920px-Navagio_beach_Zakynthos_3.jpg",
       "photo_credit": {
        "artist": "kallerna",
@@ -396,7 +396,7 @@
    },
    {
     "day": 4,
-    "title": "West Coast & Departure",
+    "title": "North-East Coast & Departure",
     "color": "#C4962A",
     "km": 40,
     "drive_mins": 50,
@@ -409,9 +409,9 @@
       "type": "beach",
       "time": "09:30",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJJyOZwiFCZxMRoAbk8Jib040",
-      "desc": "Small pebble beach where natural sulphur springs bubble up through the seabed — the water has a slightly warm, mineral quality. Unusual and memorable. Next door (1.4 km): Makris Gialos Beach — Long sandy west-coast beach — less busy than the east coast resorts, with clearer water and better scenery.",
+      "desc": "Small pebble beach where sulphur springs bubble up through the seabed: the water turns milky and smells of it. Unusual and memorable. Makris Gialos, a little further north on the same coast, is a longer pebble beach with clear water and sea caves to snorkel.",
       "name_el": "Παραλία Ξίγια & Παραλία Μακρύς Γιαλός",
-      "desc_el": "Μικρή βοτσαλωτή παραλία όπου φυσικές πηγές θείου αναβλύζουν από τον βυθό — τα νερά έχουν ελαφρώς ζεστή, μεταλλική ποιότητα. Ασυνήθιστη και αξιομνημόνευτη. Δίπλα (1.4 χλμ): Παραλία Μακρύς Γιαλός — Μακριά αμμώδης παραλία της δυτικής ακτής — λιγότερο πολυσύχναστη από τα θέρετρα της ανατολικής ακτής, με καθαρότερα νερά και καλύτερα τοπία.",
+      "desc_el": "Μικρή βοτσαλωτή παραλία όπου πηγές θείου αναβλύζουν από τον βυθό: το νερό θολώνει γαλακτερό και μυρίζει θειάφι. Ασυνήθιστη και αξιομνημόνευτη. Ο Μακρύς Γιαλός, λίγο πιο βόρεια στην ίδια ακτή, είναι μεγαλύτερη βοτσαλωτή παραλία με καθαρά νερά και σπηλιές για μάσκα.",
       "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Xigia_sulfur_beach.jpg/1920px-Xigia_sulfur_beach.jpg",
       "photo_credit": {
        "artist": "kallerna",
@@ -452,7 +452,7 @@
       "desc_el": "Επιστροφή στην Πόλη της Ζακύνθου για πλοίο ή πτήση. Τελευταίος καφές στην παραλιακή Πλατεία Σολωμού."
      }
     ],
-    "title_el": "Δυτική Ακτή & Αναχώρηση",
+    "title_el": "Βορειοανατολική Ακτή & Αναχώρηση",
     "food": [
      {
       "meal": "Lunch",
@@ -477,18 +477,18 @@
    "type": "Fine white sand",
    "length": "300 m",
    "depth": "Shallow to medium — but cold, deep water beyond the sand",
-   "facing": "East-facing — enclosed by cliffs, always sheltered",
-   "facilities": "None on the beach itself. Access only by boat from Porto Vromi or Agios Nikolaos (20 min).",
-   "desc": "The most iconic beach in Greece — the rusting hulk of the Panagiotis cargo ship stranded in 1980, sitting on white sand enclosed by 200m white limestone cliffs. No road access. No facilities. Just the wreck, the sand and the extraordinary blue water. Every visitor to Zakynthos must see it.",
+   "facing": "Northwest-facing — enclosed by cliffs; boats stay in when the west wind blows",
+   "facilities": "Closed to visitors: no landing, no swimming. Boat trips from Porto Vromi or Agios Nikolaos look from offshore; the clifftop platform is free.",
+   "desc": "Closed to visitors: you can look, but not land or swim. The most famous beach in Greece is a white cove under 200-metre cliffs, with the rusting hulk of the cargo ship Panagiotis, stranded in 1980. Rockfalls have kept it shut since 2022, most recently until 31 October 2026, so check for 2027. See it from the clifftop platform, which is free, or from a boat that stays offshore.",
    "commons": "Navagio_beach_Zakynthos.jpg",
    "lat": 37.8595,
    "lng": 20.6249,
    "name_el": "Ναυάγιο (Shipwreck Beach)",
-   "desc_el": "Η πιο εμβληματική παραλία της Ελλάδας — το σκουριασμένο κουφάρι του φορτηγού Παναγιώτη που προσάραξε το 1980, καθισμένο σε λευκή άμμο περικλεισμένη από λευκούς ασβεστολιθικούς γκρεμούς 200 μέτρων. Χωρίς πρόσβαση με δρόμο. Χωρίς ανέσεις. Μόνο το ναυάγιο, η άμμος και τα εξαιρετικά γαλάζια νερά. Κάθε επισκέπτης της Ζακύνθου πρέπει να τη δει.",
+   "desc_el": "Κλειστή για το κοινό: τη βλέπεις, αλλά δεν αποβιβάζεσαι ούτε κολυμπάς. Η πιο διάσημη παραλία της Ελλάδας είναι ένας λευκός όρμος κάτω από γκρεμούς 200 μέτρων, με το σκουριασμένο κουφάρι του φορτηγού «Παναγιώτης», που προσάραξε το 1980. Είναι κλειστή από το 2022 λόγω κατολισθήσεων, με την τελευταία απόφαση ως τις 31 Οκτωβρίου 2026, οπότε έλεγξέ το για το 2027. Δες τη από την εξέδρα στον γκρεμό, που είναι δωρεάν, ή από σκάφος που μένει ανοιχτά.",
    "type_el": "Λεπτή λευκή άμμος",
    "depth_el": "Ρηχά έως μέτρια — αλλά κρύα, βαθιά νερά πέρα από την άμμο",
-   "facing_el": "Ανατολικός προσανατολισμός — περικλεισμένη από γκρεμούς, πάντα προστατευμένη",
-   "facilities_el": "Καμία στην ίδια την παραλία. Πρόσβαση μόνο με βάρκα από το Πόρτο Βρώμη ή τον Άγιο Νικόλαο (20 λεπτά).",
+   "facing_el": "Βορειοδυτικά — κλειστή από γκρεμούς· με δυτικό άνεμο τα σκάφη δεν βγαίνουν",
+   "facilities_el": "Κλειστή για το κοινό: χωρίς αποβίβαση και μπάνιο. Σκάφη από το Πόρτο Βρώμη ή τον Άγιο Νικόλαο τη δείχνουν από ανοιχτά· η εξέδρα στον γκρεμό είναι δωρεάν.",
    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Navagio_beach_Zakynthos_3.jpg/1920px-Navagio_beach_Zakynthos_3.jpg",
    "photo_credit": {
     "artist": "kallerna",
@@ -600,7 +600,7 @@
  "name_genitive_el": "Ζακύνθου",
  "gender_el": "f",
  "subtitle_el": "Ναυάγιο, παραλίες χελωνών και τα πιο άγρια τοπία του Ιονίου",
- "intro_el": "Η Ζάκυνθος είναι στην πράξη δύο νησιά: η λωρίδα του Λαγανά, και όλα όσα βρίσκονται βόρεια και δυτικά της. Δίνει πολύ περισσότερα τοπία απ' όσα δικαιολογεί το μέγεθός της — το Ναυάγιο, η παραλία περικλεισμένη από κάθετους λευκούς γκρεμούς 200 μέτρων, είναι η πιο φωτογραφημένη παραλία της Ελλάδας, αν και το κουφάρι του «Παναγιώτη» κάθεται εκεί μόλις από το 1980 και φτάνεις μόνο με σκάφος από τον Πόρτο Βρώμη ή τον Άγιο Νικόλαο. Το νησί είναι επίσης ο κύριος τόπος ωοτοκίας των χελωνών Caretta caretta στη Μεσόγειο, με τον κόλπο Λαγανά προστατευμένο ως το παλαιότερο θαλάσσιο πάρκο της Ελλάδας· ο Γέρακας, μία από τις βασικές παραλίες ωοτοκίας, κλείνει με τη δύση. Πέρα από τα τουριστικά θέρετρα, ο βορράς και η δύση είναι δραματικά και άγρια — οι Γαλάζιες Σπηλιές στο ακρωτήρι Σκινάρι, οι πηγές θείου που αναβλύζουν από τον βυθό στα Ξίγκια, το ορεινό χωριό Βολίμες. Τα αξιοθέατα όμως είναι λίγα μόλις δεις τις σωσμένες τοιχογραφίες του Βυζαντινού Μουσείου και το κάστρο στο Μπόχαλι, και ο Αύγουστος στον Λαγανά είναι φωνές, μέθη και πολύ νεανικός. Ο Ιούνιος είναι ο πιο τίμια καλός μήνας· ο Σεπτέμβριος η ανταμοιβή μετά τον Αύγουστο. Πλοίο από Πειραιά δεν υπάρχει — έρχεσαι από την Κυλλήνη, μία ώρα πέρασμα, περίπου τρεις ώρες οδικώς από την Αθήνα.",
+ "intro_el": "Η Ζάκυνθος είναι στην πράξη δύο νησιά: η λωρίδα του Λαγανά, και όλα όσα βρίσκονται βόρεια και δυτικά της. Δίνει πολύ περισσότερα τοπία απ' όσα δικαιολογεί το μέγεθός της — το Ναυάγιο, η παραλία περικλεισμένη από κάθετους λευκούς γκρεμούς 200 μέτρων, είναι η πιο φωτογραφημένη παραλία της Ελλάδας, αλλά πλέον μόνο τη βλέπεις: η αποβίβαση και το μπάνιο απαγορεύονται λόγω κατολισθήσεων, και τα σκάφη από το Πόρτο Βρώμη και τον Άγιο Νικόλαο κρατούν απόσταση. Το νησί είναι επίσης ο κύριος τόπος ωοτοκίας των χελωνών Caretta caretta στη Μεσόγειο, με τον κόλπο Λαγανά προστατευμένο ως εθνικό θαλάσσιο πάρκο από το 1999· ο Γέρακας, μία από τις βασικές παραλίες ωοτοκίας, κλείνει με τη δύση. Πέρα από τα τουριστικά θέρετρα, ο βορράς και η δύση είναι δραματικά και άγρια — οι Γαλάζιες Σπηλιές στο ακρωτήρι Σκινάρι, οι πηγές θείου που αναβλύζουν από τον βυθό στα Ξίγκια, το ορεινό χωριό Βολίμες. Τα αξιοθέατα όμως είναι λίγα μόλις δεις τις σωσμένες τοιχογραφίες του Βυζαντινού Μουσείου και το κάστρο στο Μπόχαλι, και ο Αύγουστος στον Λαγανά είναι φωνές, μέθη και πολύ νεανικός. Ο Ιούνιος είναι ο πιο τίμια καλός μήνας· ο Σεπτέμβριος η ανταμοιβή μετά τον Αύγουστο. Πλοίο από Πειραιά δεν υπάρχει — έρχεσαι από την Κυλλήνη, μία ώρα πέρασμα, περίπου τρεις ώρες οδικώς από την Αθήνα.",
  "specialties": [
   {
    "name": "Mandolato of Zakynthos",
@@ -609,10 +609,10 @@
    "desc_el": "Η ζακυνθινή εκδοχή του ιονικού μαντολάτου — πολλοί το θεωρούν το πρωτότυπο όλων των ιονικών μαντολάτων. Στην κεντρική αγορά της Χώρας."
   },
   {
-   "name": "Pastitsada Zakynthou",
-   "name_el": "Παστιτσάδα Ζακύνθου",
-   "desc": "Slow-cooked rooster (or beef) in spiced tomato sauce, served over thick pasta. Different from the Corfu version — sweeter, with more cinnamon. Find at island tavernas.",
-   "desc_el": "Σιγομαγειρεμένος κόκορας (ή μοσχαράκι) σε ντομάτα με μπαχάρια, σερβίρεται με χοντρά ζυμαρικά. Διαφέρει από την κερκυραϊκή — πιο γλυκιά, με περισσότερη κανέλα. Σε ταβέρνες του νησιού."
+   "name": "Sartsa",
+   "name_el": "Σάρτσα",
+   "desc": "Beef cooked slowly in tomato with plenty of garlic, vinegar and oregano, finished with pieces of ladotyri cheese. The island's own Sunday dish. Find it at village tavernas.",
+   "desc_el": "Μοσχάρι σιγομαγειρεμένο σε ντομάτα με μπόλικο σκόρδο, ξίδι και ρίγανη, με κομμάτια λαδοτύρι στο τέλος. Το κυριακάτικο πιάτο του νησιού. Σε ταβέρνες των χωριών."
   },
   {
    "name": "Ladotyri",
@@ -662,21 +662,21 @@
  },
  "suited_for": {
   "good": [
-   "Beach travellers — Navagio sits on white sand under 200-metre cliffs, reachable only by boat from Porto Vromi",
-   "Anyone drawn to wildlife — Laganas Bay is Greece's oldest marine park and the Mediterranean's main loggerhead nesting ground",
+   "Beach travellers — long sand at Laganas, Gerakas and Banana Beach, and the Navagio shipwreck to see from the clifftop or a boat",
+   "Anyone drawn to wildlife — Laganas Bay is a national marine park and the Mediterranean's main loggerhead nesting ground",
    "Travellers who head north and west — the Blue Caves at Cape Skinari, the sulphur springs at Xigia, mountain Volimes"
   ],
   "good_el": [
-   "Ταξιδιώτες της παραλίας — το Ναυάγιο βρίσκεται σε λευκή άμμο κάτω από βράχια 200 μέτρων, μόνο με σκάφος από το Πόρτο Βρώμη",
-   "Όσους τραβά η άγρια ζωή — ο κόλπος του Λαγανά είναι το παλαιότερο θαλάσσιο πάρκο της Ελλάδας και ο κύριος τόπος ωοτοκίας της καρέτα στη Μεσόγειο",
+   "Ταξιδιώτες της παραλίας — μεγάλες αμμουδιές στον Λαγανά, τον Γέρακα και την Banana, και το Ναυάγιο για να το δεις από ψηλά ή από σκάφος",
+   "Όσους τραβά η άγρια ζωή — ο κόλπος του Λαγανά είναι εθνικό θαλάσσιο πάρκο και ο κύριος τόπος ωοτοκίας της καρέτα στη Μεσόγειο",
    "Ταξιδιώτες που τραβούν βόρεια και δυτικά — οι Γαλάζιες Σπηλιές στο Σκινάρι, τα θειούχα νερά στα Ξίγκια, οι ορεινές Βολίμες"
   ],
   "skip": [
-   "If you want quiet in August — the Laganas strip is loud, drunk and young, and Navagio is packed all day",
+   "If you want quiet in August — the Laganas strip is loud, drunk and young, and the Navagio viewpoint is packed all day",
    "If you're here for sights — they run out after the Byzantine Museum's rescued frescoes and Bochali castle"
   ],
   "skip_el": [
-   "Αν θέλεις ησυχία τον Αύγουστο — η λωρίδα του Λαγανά είναι θορυβώδης, μεθυσμένη και νεανική, και το Ναυάγιο γεμάτο όλη μέρα",
+   "Αν θέλεις ησυχία τον Αύγουστο — η λωρίδα του Λαγανά είναι θορυβώδης, μεθυσμένη και νεανική, και το σημείο θέας στο Ναυάγιο γεμάτο όλη μέρα",
    "Αν έρχεσαι για αξιοθέατα — τελειώνουν μετά τις διασωσμένες τοιχογραφίες του Βυζαντινού Μουσείου και το κάστρο στο Μπόχαλη"
   ]
  }

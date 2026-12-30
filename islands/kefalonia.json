@@ -2,7 +2,7 @@
  "key": "kefalonia",
  "name": "Kefalonia",
  "subtitle": "Myrtos, fir forests and the Ionian's most dramatic island",
- "intro": "Myrtos lies at the foot of 300-metre cliffs, and it is only one day of five here. Kefalonia is the largest and most dramatic of the Ionian islands — fir forests of Abies cephalonica, a tree that grows nowhere else, deep gulfs, sheer cliffs and some of the most spectacular beaches in Greece. It has its own wine, the PDO white Robola grown only here and on Zakynthos, with tastings in the Omala valley; its own loggerhead turtles, nesting at Lourdas from June; and a slow, unhurried pace despite its popularity. The five days take in the underground lake at Melissani before 11am, Assos beneath its Venetian castle, and Fiscardo — the only village left standing after the 1953 earthquake, and the most expensive spot on the island. Skip it if you won't drive: this is the biggest island in the Ionian and it cannot be done without a car, and if you want Myrtos or Antisamos to yourself in July you need to be there by seven. September is the month — sea at peak warmth, the charter fleet thinning, the Robola harvest beginning.",
+ "intro": "Myrtos lies at the foot of 300-metre cliffs, and it is only one day of five here. Kefalonia is the largest and most dramatic of the Ionian islands — forests of the Greek fir that took its Latin name, Abies cephalonica, from the island, deep gulfs, sheer cliffs and some of the most spectacular beaches in Greece. It has its own wine, the PDO white Robola of Kefalonia, with tastings in the Omala valley; its own loggerhead turtles, nesting at Lourdas from June; and a slow, unhurried pace despite its popularity. The five days take in the underground lake at Melissani around noon, when the sun drops in, Assos beneath its Venetian castle, and Fiscardo — one of the few villages left standing after the 1953 earthquake, and the most expensive spot on the island. Skip it if you won't drive: this is the biggest island in the Ionian and it cannot be done without a car, and if you want Myrtos or Antisamos to yourself in July you need to be there by seven. September is the month — sea at peak warmth, the charter fleet thinning, the Robola harvest beginning.",
  "when_to_visit": {
   "summary": "The season runs May to October.",
   "summary_el": "Η σεζόν κρατάει Μάιο–Οκτώβριο· ο αυγουστιάτικος κόσμος δεν είναι τρομερός με ελληνικά μέτρα, γιατί το νησί είναι τόσο μεγάλο.",
@@ -24,8 +24,8 @@
    },
    {
     "tag": "great",
-    "why": "Easter, snakes",
-    "why_el": "Πάσχα, φίδια"
+    "why": "Easter, green hills",
+    "why_el": "Πάσχα, πράσινο"
    },
    {
     "tag": "perfect",
@@ -39,8 +39,8 @@
    },
    {
     "tag": "great",
-    "why": "Hot, peak charter season, Myrtos and Antisamos packed by 10am — visit at 7am or skip them. Fiscardo busy with yachts. Mountain villages (Assos especially) stay manageable.",
-    "why_el": "Ζέστη, κορύφωση σεζόν τσάρτερ, Μύρτος και Αντίσαμος γεμάτα μέχρι τις 10 — πήγαινε στις 7 ή απόφυγέ τα. Φισκάρδο πολυσύχναστο με γιοτ. Τα ορεινά χωριά (ιδίως ο Άσσος) μένουν διαχειρίσιμα."
+    "why": "Hot, peak charter season, Myrtos and Antisamos packed by 10am — visit at 7am or skip them. Fiscardo busy with yachts. The inland villages and the Paliki side stay manageable.",
+    "why_el": "Ζέστη, κορύφωση σεζόν τσάρτερ, Μύρτος και Αντίσαμος γεμάτα μέχρι τις 10 — πήγαινε στις 7 ή απόφυγέ τα. Φισκάρδο πολυσύχναστο με γιοτ. Τα χωριά του εσωτερικού και η Παλική μένουν διαχειρίσιμα."
    },
    {
     "tag": "ok",
@@ -122,23 +122,15 @@
       }
      },
      {
-      "name": "Archaeological Museum Argostoli",
+      "name": "Fokas-Kosmetatos Foundation",
       "lat": 38.1778,
       "lng": 20.4881,
       "type": "museum",
       "time": "11:00",
-      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJ0xg3PAqHXRMRfnix-7drp_Q",
-      "desc": "Excellent collection of Mycenaean and Classical finds from across the island. The gold Mycenaean jewellery is outstanding.",
-      "name_el": "Αρχαιολογικό Μουσείο Αργοστολίου",
-      "desc_el": "Εξαιρετική συλλογή μυκηναϊκών και κλασικών ευρημάτων από όλο το νησί. Τα χρυσά μυκηναϊκά κοσμήματα είναι εξαιρετικά.",
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Argostoli_museum_Fae283.jpg/1920px-Argostoli_museum_Fae283.jpg",
-      "photo_credit": {
-       "artist": "Fæ",
-       "license": "CC BY-SA 3.0",
-       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-       "page_url": "https://commons.wikimedia.org/wiki/File:Argostoli_museum_Fae283.jpg",
-       "source": "Wikimedia Commons"
-      }
+      "wiki": "https://www.google.com/maps/search/Focas+Cosmetatos+Foundation+Argostoli",
+      "desc": "A small museum near the central square with old prints of the Ionian islands, coins and furniture. It fills in for the archaeological museum, closed since the 2014 earthquake and still being rebuilt when we checked in December 2026.",
+      "name_el": "Ίδρυμα Φωκά-Κοσμετάτου",
+      "desc_el": "Μικρό μουσείο κοντά στην κεντρική πλατεία, με παλιές γκραβούρες των Επτανήσων, νομίσματα και έπιπλα. Καλύπτει το κενό του αρχαιολογικού μουσείου, που είναι κλειστό από τον σεισμό του 2014 και ξαναχτιζόταν ακόμα όταν το ελέγξαμε τον Δεκέμβριο του 2026."
      },
      {
       "name": "Lassi Beaches",
@@ -183,7 +175,7 @@
       "area_el": "Αργοστόλι",
       "desc": "<a href=\"https://www.google.com/maps/search/Casa+Grec+Argostoli\" target=\"_blank\" rel=\"noopener\">Casa Grec</a> is a long-standing favourite off a quiet Argostoli lane (Greek with Italian and French touches). On the water, <a href=\"https://www.google.com/maps/search/Kiani+Akti+Argostoli\" target=\"_blank\" rel=\"noopener\">Kiani Akti</a> serves fresh fish out on its own pier. In Argostoli, <a href=\"https://www.google.com/maps/search/Terre+Mouikis+Argostoli+Kefalonia\" target=\"_blank\" rel=\"noopener\">Terre Mouikis</a> is the most interesting modern reading of Kefalonian cooking on the island — local memory and local produce, given a contemporary edge.",
       "desc_el": "Το <a href=\"https://www.google.com/maps/search/Casa+Grec+Argostoli\" target=\"_blank\" rel=\"noopener\">Casa Grec</a> είναι αγαπημένο εδώ και χρόνια σε ήσυχο δρομάκι του Αργοστολίου (ελληνική κουζίνα με ιταλικές και γαλλικές πινελιές). Πάνω στο νερό, το <a href=\"https://www.google.com/maps/search/Kiani+Akti+Argostoli\" target=\"_blank\" rel=\"noopener\">Kiani Akti</a> σερβίρει φρέσκο ψάρι στη δική του προβλήτα. Στο Αργοστόλι, το <a href=\"https://www.google.com/maps/search/Terre+Mouikis+Argostoli+Kefalonia\" target=\"_blank\" rel=\"noopener\">Terre Mouikis</a> είναι η πιο ενδιαφέρουσα σύγχρονη ανάγνωση της κεφαλονίτικης κουζίνας — τοπική μνήμη και τοπικά προϊόντα με σημερινό ρυθμό.",
-      "after": "Archaeological Museum Argostoli"
+      "after": "Fokas-Kosmetatos Foundation"
      }
     ]
    },
@@ -202,9 +194,9 @@
       "type": "winery",
       "time": "10:00",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJIYX94KKJXRMRtb2vIlTOpbE",
-      "desc": "Taste Kefalonia's famous Robola — a crisp, dry white wine made only on this island. The cooperative in Fragata is the best place to taste and buy. Free tasting.",
-      "name_el": "Συνεταιρισμός Κρασιού Ρόπολα",
-      "desc_el": "Δοκίμασε τη διάσημη Ροπόλα της Κεφαλονιάς — ένα ξηρό, τραγανό λευκό κρασί που παράγεται μόνο σε αυτό το νησί. Ο συνεταιρισμός στα Φραγκάτα είναι το καλύτερο σημείο για γευσιγνωσία και αγορά. Δωρεάν δοκιμή.",
+      "desc": "Taste Kefalonia's famous Robola — a crisp, dry white wine with its own PDO. The cooperative in Fragata, next to the monastery of Agios Gerasimos, is the easiest place to taste and buy.",
+      "name_el": "Συνεταιρισμός Ρομπόλας",
+      "desc_el": "Δοκίμασε τη διάσημη Ρομπόλα της Κεφαλονιάς — ένα ξηρό, δροσερό λευκό κρασί με δικό του Π.Ο.Π. Ο συνεταιρισμός στα Φραγκάτα, δίπλα στο μοναστήρι του Αγίου Γερασίμου, είναι το πιο εύκολο σημείο για γευσιγνωσία και αγορά.",
       "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/20140410_robola069.JPG/1920px-20140410_robola069.JPG",
       "photo_credit": {
        "artist": "Jean Housen",
@@ -240,9 +232,9 @@
       "type": "nature",
       "time": "14:00",
       "wiki": "https://www.google.com/maps/search/Mount+Ainos+National+Park+Kefalonia",
-      "desc": "Dense forest of Abies cephalonica — a fir tree found only on this island. Drive through the park for views over the entire island and across to the mainland.",
+      "desc": "Dense forest of Abies cephalonica, the Greek fir first described from this mountain and named after the island. Drive through the park for views over the entire island and across to the mainland.",
       "name_el": "Εθνικός Δρυμός Αίνου",
-      "desc_el": "Πυκνό δάσος Abies cephalonica — ένα είδος ελάτου που υπάρχει μόνο σε αυτό το νησί. Οδήγησε μέσα από το πάρκο για θέα σε ολόκληρο το νησί και απέναντι στην ηπειρωτική χώρα.",
+      "desc_el": "Πυκνό δάσος από κεφαλληνιακή ελάτη (Abies cephalonica), το ελληνικό έλατο που πήρε το όνομά του από το νησί. Οδήγησε μέσα από το πάρκο για θέα σε ολόκληρο το νησί και απέναντι στην ηπειρωτική χώρα.",
       "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Mount_Ainos_in_Kefalonia_Greece.jpg/1920px-Mount_Ainos_in_Kefalonia_Greece.jpg",
       "photo_credit": {
        "artist": "Abfab27 at English Wikipedia",
@@ -379,9 +371,9 @@
       "type": "harbour",
       "time": "17:30",
       "wiki": "https://www.google.com/maps/search/Fiscardo+Kefalonia",
-      "desc": "The only village in Kefalonia that survived the 1953 earthquake intact — a perfect Venetian harbour with colourful houses and superyachts. Most expensive spot on the island. Coffee or an early dinner before the drive on to Sami.",
+      "desc": "One of the few villages in Kefalonia that survived the 1953 earthquake — a perfect Venetian harbour with colourful houses and superyachts. Most expensive spot on the island. Coffee or an early dinner before the drive on to Sami.",
       "name_el": "Φισκάρδο",
-      "desc_el": "Το μόνο χωριό της Κεφαλονιάς που σώθηκε άθικτο από τον σεισμό του 1953 — ένα τέλειο βενετσιάνικο λιμάνι με χρωματιστά σπίτια και superyachts. Το πιο ακριβό σημείο του νησιού. Καφές ή νωρίτερο δείπνο, πριν οδηγήσεις προς τη Σάμη.",
+      "desc_el": "Από τα λίγα χωριά της Κεφαλονιάς που σώθηκαν από τον σεισμό του 1953 — ένα τέλειο βενετσιάνικο λιμάνι με χρωματιστά σπίτια και superyachts. Το πιο ακριβό σημείο του νησιού. Καφές ή νωρίτερο δείπνο, πριν οδηγήσεις προς τη Σάμη.",
       "photo": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Fiscardo%2C_Kefalonia_10-2003_02.jpg",
       "photo_credit": {
        "artist": "Dan Taylor from London, UK",
@@ -428,34 +420,15 @@
     "overnight": "Sami",
     "stops": [
      {
-      "name": "Melissani Cave",
-      "lat": 38.257,
-      "lng": 20.6235,
-      "type": "nature",
-      "time": "09:30",
-      "wiki": "https://www.google.com/maps/search/Melissani+Cave+Kefalonia",
-      "desc": "An underground lake in a partially open cave — when the sun hits the turquoise water through the roof opening at midday, the colour is extraordinary. Boat tour included. Go before 11am for the best light.",
-      "name_el": "Σπήλαιο Μελισσάνη",
-      "desc_el": "Μια υπόγεια λίμνη σε εν μέρει ανοιχτή σπηλιά — όταν ο ήλιος χτυπά τα τιρκουάζ νερά μέσα από το άνοιγμα της οροφής το μεσημέρι, το χρώμα είναι εκπληκτικό. Περιλαμβάνεται βαρκάδα. Πήγαινε πριν τις 11 π.μ. για το καλύτερο φως.",
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Melissani_Cave%2C_Kefalonia_1.jpg/1920px-Melissani_Cave%2C_Kefalonia_1.jpg",
-      "photo_credit": {
-       "artist": "Matt Sims",
-       "license": "CC BY 2.0",
-       "license_url": "https://creativecommons.org/licenses/by/2.0",
-       "page_url": "https://commons.wikimedia.org/wiki/File:Melissani_Cave,_Kefalonia_1.jpg",
-       "source": "Wikimedia Commons"
-      }
-     },
-     {
       "name": "Drogarati Cave",
       "lat": 38.2272,
       "lng": 20.6283,
       "type": "nature",
-      "time": "11:00",
+      "time": "10:00",
       "wiki": "https://www.google.com/maps/search/Drogarati+Cave+Kefalonia",
-      "desc": "Spectacular stalactite cave with a large chamber used as a concert hall. The acoustics are renowned — Yanni and Maria Callas have performed here.",
+      "desc": "Spectacular stalactite cave with a large chamber used as a concert hall. The acoustics are renowned — Maria Callas sang here.",
       "name_el": "Σπήλαιο Δρογκαράτη",
-      "desc_el": "Εντυπωσιακό σπήλαιο σταλακτιτών με μεγάλο θάλαμο που χρησιμοποιείται ως αίθουσα συναυλιών. Η ακουστική είναι περίφημη — ο Yanni και η Μαρία Κάλλας έχουν δώσει συναυλίες εδώ.",
+      "desc_el": "Εντυπωσιακό σπήλαιο σταλακτιτών με μεγάλο θάλαμο που χρησιμοποιείται ως αίθουσα συναυλιών. Η ακουστική είναι περίφημη — εδώ τραγούδησε η Μαρία Κάλλας.",
       "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Drogarati_Cave_%28240651041%29.jpeg/1920px-Drogarati_Cave_%28240651041%29.jpeg",
       "photo_credit": {
        "artist": "Lubomir Mihalik",
@@ -466,11 +439,30 @@
       }
      },
      {
+      "name": "Melissani Cave",
+      "lat": 38.257,
+      "lng": 20.6235,
+      "type": "nature",
+      "time": "11:45",
+      "wiki": "https://www.google.com/maps/search/Melissani+Cave+Kefalonia",
+      "desc": "An underground lake in a partially open cave — when the sun hits the turquoise water through the roof opening at midday, the colour is extraordinary. Boat tour included. The light is best from about noon to 2pm, which is also when the queue is longest.",
+      "name_el": "Σπήλαιο Μελισσάνη",
+      "desc_el": "Μια υπόγεια λίμνη σε εν μέρει ανοιχτή σπηλιά — όταν ο ήλιος χτυπά τα τιρκουάζ νερά μέσα από το άνοιγμα της οροφής το μεσημέρι, το χρώμα είναι εκπληκτικό. Περιλαμβάνεται βαρκάδα. Το καλύτερο φως είναι περίπου από τις 12 ως τις 2, τότε που έχει και τη μεγαλύτερη ουρά.",
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Melissani_Cave%2C_Kefalonia_1.jpg/1920px-Melissani_Cave%2C_Kefalonia_1.jpg",
+      "photo_credit": {
+       "artist": "Matt Sims",
+       "license": "CC BY 2.0",
+       "license_url": "https://creativecommons.org/licenses/by/2.0",
+       "page_url": "https://commons.wikimedia.org/wiki/File:Melissani_Cave,_Kefalonia_1.jpg",
+       "source": "Wikimedia Commons"
+      }
+     },
+     {
       "name": "Sami",
       "lat": 38.2521,
       "lng": 20.646,
       "type": "harbour",
-      "time": "12:30",
+      "time": "13:00",
       "wiki": "https://www.google.com/maps/search/Sami+Kefalonia",
       "desc": "Main ferry port of Kefalonia, used as a filming location for Captain Corelli's Mandolin. Pleasant waterfront, good lunch options.",
       "name_el": "Σάμη",
@@ -533,9 +525,9 @@
       "type": "harbour",
       "time": "09:30",
       "wiki": "https://www.google.com/maps/search/Poros+Kefalonia",
-      "desc": "Small ferry port on the east coast with ferry connections to Kyllini and Zakynthos. Attractive harbour with good tavernas.",
+      "desc": "Small ferry port on the east coast with ferries to Kyllini on the mainland. Attractive harbour with good tavernas.",
       "name_el": "Πόρος",
-      "desc_el": "Μικρό ακτοπλοϊκό λιμάνι στην ανατολική ακτή με συνδέσεις προς Κυλλήνη και Ζάκυνθο. Ελκυστικό λιμάνι με καλές ταβέρνες.",
+      "desc_el": "Μικρό ακτοπλοϊκό λιμάνι στην ανατολική ακτή με πλοία για την Κυλλήνη. Ελκυστικό λιμάνι με καλές ταβέρνες.",
       "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Poros_Kefalonia_square.JPG/1920px-Poros_Kefalonia_square.JPG",
       "photo_credit": {
        "artist": "George Tekmenidis",
@@ -751,7 +743,7 @@
  "name_genitive_el": "Κεφαλονιάς",
  "gender_el": "f",
  "subtitle_el": "Μύρτος, ελατοδάση και το πιο εντυπωσιακό νησί του Ιονίου",
- "intro_el": "Ο Μύρτος απλώνεται κάτω από γκρεμούς 300 μέτρων — και είναι μόνο μία από τις πέντε μέρες εδώ. Η Κεφαλονιά είναι το μεγαλύτερο και πιο εντυπωσιακό νησί του Ιονίου — ελατοδάση με κεφαλληνιακή ελάτη που δεν φυτρώνει πουθενά αλλού, βαθείς κόλποι, κατακόρυφοι γκρεμοί και μερικές από τις πιο εντυπωσιακές παραλίες της Ελλάδας. Έχει το δικό της κρασί, τη Ρομπόλα Π.Ο.Π. που καλλιεργείται μόνο εδώ και στη Ζάκυνθο, με γευσιγνωσίες στην κοιλάδα των Ομαλών· τις δικές της χελώνες καρέτα-καρέτα, που γεννούν στα Λουρδάτα από τον Ιούνιο· κι έναν αργό, ξεκούραστο ρυθμό παρά τη δημοτικότητά της. Στο πρόγραμμα πέντε ημερών χωράνε η Μελισσάνη πριν τις 11, ο Άσσος κάτω από το ενετικό του κάστρο και το Φισκάρδο — το μόνο χωριό που έμεινε όρθιο στον σεισμό του 1953 και το ακριβότερο σημείο του νησιού. Άσε την αν δεν οδηγείς: είναι το μεγαλύτερο νησί του Ιονίου και δεν γίνεται χωρίς αυτοκίνητο. Κι αν θες τον Μύρτο ή τον Αντίσαμο άδειους τον Ιούλιο, πρέπει να είσαι εκεί στις εφτά. Ο Σεπτέμβριος είναι ο μήνας: θάλασσα στο μέγιστο, τα τσάρτερ υποχωρούν, ο τρύγος της Ρομπόλας ξεκινάει.",
+ "intro_el": "Ο Μύρτος απλώνεται κάτω από γκρεμούς 300 μέτρων — και είναι μόνο μία από τις πέντε μέρες εδώ. Η Κεφαλονιά είναι το μεγαλύτερο και πιο εντυπωσιακό νησί του Ιονίου — δάση από την κεφαλληνιακή ελάτη, που πήρε το όνομά της από το νησί, βαθείς κόλποι, κατακόρυφοι γκρεμοί και μερικές από τις πιο εντυπωσιακές παραλίες της Ελλάδας. Έχει το δικό της κρασί, τη Ρομπόλα Κεφαλληνίας Π.Ο.Π., με γευσιγνωσίες στην κοιλάδα των Ομαλών· τις δικές της χελώνες καρέτα-καρέτα, που γεννούν στα Λουρδάτα από τον Ιούνιο· κι έναν αργό, ξεκούραστο ρυθμό παρά τη δημοτικότητά της. Στο πρόγραμμα πέντε ημερών χωράνε η Μελισσάνη γύρω στο μεσημέρι, που μπαίνει ο ήλιος, ο Άσσος κάτω από το ενετικό του κάστρο και το Φισκάρδο — από τα λίγα χωριά που έμειναν όρθια στον σεισμό του 1953 και το ακριβότερο σημείο του νησιού. Άσε την αν δεν οδηγείς: είναι το μεγαλύτερο νησί του Ιονίου και δεν γίνεται χωρίς αυτοκίνητο. Κι αν θες τον Μύρτο ή τον Αντίσαμο άδειους τον Ιούλιο, πρέπει να είσαι εκεί στις εφτά. Ο Σεπτέμβριος είναι ο μήνας: θάλασσα στο μέγιστο, τα τσάρτερ υποχωρούν, ο τρύγος της Ρομπόλας ξεκινάει.",
  "specialties": [
   {
    "name": "Robola wine",
@@ -802,8 +794,8 @@
    "name_el": "Γιορτή Κρασιού Ρομπόλας",
    "when": "Mid to late August (varies)",
    "when_el": "Μέσα-τέλη Αυγούστου (διαφέρει)",
-   "desc": "Annual celebration in Frangata (Sami area) of the indigenous Robola variety. Tastings, tavern events, music. Robola only grows on Kefalonia and Zakynthos and has a Protected Designation of Origin. Confirm dates locally — they shift year to year.",
-   "desc_el": "Ετήσια γιορτή στα Φραγκάτα (περιοχή Σάμης) για την ντόπια ποικιλία Ρομπόλα. Δοκιμές, εκδηλώσεις σε ταβέρνες, μουσική. Η Ρομπόλα φύεται μόνο σε Κεφαλονιά και Ζάκυνθο και έχει Π.Ο.Π.. Επιβεβαίωσε τοπικά — αλλάζουν οι ημερομηνίες."
+   "desc": "Annual celebration in Fragata, in the Omala valley, of the indigenous Robola variety. Tastings, tavern events, music. Robola of Kefalonia has its own Protected Designation of Origin. Confirm dates locally — they shift year to year.",
+   "desc_el": "Ετήσια γιορτή στα Φραγκάτα, στην κοιλάδα των Ομαλών, για την ντόπια ποικιλία Ρομπόλα. Δοκιμές, εκδηλώσεις σε ταβέρνες, μουσική. Η Ρομπόλα Κεφαλληνίας έχει δικό της Π.Ο.Π. Επιβεβαίωσε τοπικά — αλλάζουν οι ημερομηνίες."
   }
  ],
  "getting_there": {
@@ -830,12 +822,12 @@
  "suited_for": {
   "good": [
    "Beach travellers with a car — Myrtos lies below 300m cliffs and is one of the most photographed in the world",
-   "Wine drinkers — Robola is a PDO white grown only here and on Zakynthos, with tastings in the Omala valley",
+   "Wine drinkers — Robola of Kefalonia is a PDO white, with tastings in the Omala valley",
    "Visitors who want a big, varied island — Melissani lake, Assos castle and Ainos fir forest fill five days"
   ],
   "good_el": [
    "Ταξιδιώτες της παραλίας με αυτοκίνητο — ο Μύρτος απλώνεται κάτω από γκρεμούς 300 μέτρων και είναι από τις πιο φωτογραφημένες του κόσμου",
-   "Όσους πίνουν κρασί — η Ρομπόλα είναι Π.Ο.Π. και καλλιεργείται μόνο εδώ και στη Ζάκυνθο, με γευσιγνωσίες στην κοιλάδα Ομαλών",
+   "Όσους πίνουν κρασί — η Ρομπόλα Κεφαλληνίας είναι λευκό Π.Ο.Π., με γευσιγνωσίες στην κοιλάδα Ομαλών",
    "Επισκέπτες που θέλουν μεγάλο, ποικιλόμορφο νησί — Μελισσάνη, κάστρο της Άσσου και ελατοδάση του Αίνου γεμίζουν πέντε μέρες"
   ],
   "skip": [
