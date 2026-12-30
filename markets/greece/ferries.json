@@ -292,8 +292,8 @@
     {"a": "patmos", "b": "arki", "dur": 60, "freq": "low", "plo": 8, "phi": 15, "note": "few/week, summer day boats"},
     {"a": "arki", "b": "agathonisi", "dur": 45, "freq": "low", "plo": 6, "phi": 12, "note": "few/week"},
     {"a": "fournoi", "b": "thymaina", "dur": 10, "freq": "med", "plo": 3, "phi": 6, "note": "local boat several times a week"},
-    {"a": "kythira", "b": "antikythera", "dur": 150, "freq": "low", "plo": 7, "phi": 15, "note": "Triton Ferries 1–2/week, often cancelled by weather"},
-    {"a": "antikythera", "b": "kissamos", "dur": 120, "freq": "low", "plo": 8, "phi": 15, "note": "Triton Ferries 1–2/week, often cancelled by weather"}
+    {"a": "kythira", "b": "antikythera", "dur": 150, "freq": "low", "plo": 7, "phi": 15, "note": "Seajets Aqua Jewel, 1–3/week, often cancelled by weather"},
+    {"a": "antikythera", "b": "kissamos", "dur": 120, "freq": "low", "plo": 8, "phi": 15, "note": "Seajets Aqua Jewel, 1–3/week, often cancelled by weather"}
   ],
   "visual_lines": [
     {"stops": ["piraeus", "aegina", "agistri"], "freq": "high"},

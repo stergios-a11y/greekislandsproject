@@ -2,7 +2,7 @@
  "key": "hydra",
  "name": "Hydra",
  "subtitle": "No cars, no noise — the artists' island of the Saronic",
- "intro": "Hydra bans all motor vehicles — the only way to move is on foot, by donkey, or by water taxi. The result is the most peaceful town in the Saronic gulf: a crescent harbour of stone captains' mansions, built on the money of a fleet that gave more ships to the War of Independence than any other island — the story the Historical Archive Museum tells. It is also an artists' island: the walk up the lanes to Leonard Cohen's house on Merkouraki is a standard afternoon. This is not an island for beaches. Swimming is off rock: the platforms at Spilia below the café, or the 30-minute coast path west to Vlychos, past a 17th-century stone bridge, where Marina and Enalion serve lunch behind the pebbles. Mandraki is the only sand on the island, with a resort attached. Skip Hydra if you want sandy beaches and a beach-bar scene — it has neither — or if you travel with heavy luggage and expect a taxi; everything moves on foot or by mule. Avoid August, when megayachts fill the harbour and taverna prices double. September is the reward: the yachts thin out and Hydra returns to itself.",
+ "intro": "Hydra bans all motor vehicles — the only way to move is on foot, by donkey, or by water taxi. The result is the most peaceful town in the Saronic gulf: a crescent harbour of stone captains' mansions, built on the money of a fleet that gave more ships to the War of Independence than any other island — the story the Historical Archive Museum tells. It is also an artists' island: the walk up the lanes to Leonard Cohen's house on Merkouraki is a standard afternoon. This is not an island for beaches. Swimming is off rock: the platforms at Spilia below the café, or the 30-minute coast path west to Vlychos, past an old stone bridge, where Marina and Enalion serve lunch behind the pebbles. Mandraki is the only sand on the island, with a resort attached. Skip Hydra if you want sandy beaches and a beach-bar scene — it has neither — or if you travel with heavy luggage and expect a taxi; everything moves on foot or by mule. Avoid August, when megayachts fill the harbour and taverna prices double. September is the reward: the yachts thin out and Hydra returns to itself.",
  "when_to_visit": {
   "summary": "The season runs May to October; the chora is busy weekends year-round because it's an Athenian favourite. Good Friday's Epitaphios procession into the sea is unforgettable.",
   "summary_el": "Η σεζόν κρατάει Μάιο–Οκτώβριο· η Χώρα έχει κίνηση τα σαββατοκύριακα όλο τον χρόνο, γιατί είναι αγαπημένη των Αθηναίων. Η περιφορά του Επιταφίου μέσα στη θάλασσα τη Μεγάλη Παρασκευή δεν ξεχνιέται.",
@@ -82,7 +82,6 @@
     "title": "Hydra Town & Vlychos",
     "color": "#1B4F8A",
     "km": 5,
-    "drive_mins": 45,
     "overnight": "Hydra Town",
     "stops": [
      {
@@ -131,9 +130,9 @@
       "type": "beach",
       "time": "15:30",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJWata-oR2nxQR88nsnk_b_jo",
-      "desc": "Pebble beach 30 minutes walk along the coastal path. Clear water, sunbeds, and the excellent Taverna Marina right behind the beach. The last beach reachable on foot.",
+      "desc": "Pebble beach 30 minutes walk along the coastal path. Clear water, sunbeds, and the excellent Taverna Marina right behind the beach. The pebble beach of Plakes is a short walk further on.",
       "name_el": "Παραλία Βλυχός",
-      "desc_el": "Παραλία με βότσαλα, 30 λεπτά με τα πόδια στο παράκτιο μονοπάτι. Διαυγή νερά, ξαπλώστρες, και η εξαιρετική Ταβέρνα Μαρίνα ακριβώς πίσω από την παραλία. Η τελευταία παραλία προσβάσιμη με τα πόδια.",
+      "desc_el": "Παραλία με βότσαλα, 30 λεπτά με τα πόδια στο παράκτιο μονοπάτι. Διαυγή νερά, ξαπλώστρες, και η εξαιρετική Ταβέρνα Μαρίνα ακριβώς πίσω από την παραλία. Λίγο πιο πέρα, με τα πόδια, είναι και η βοτσαλωτή παραλία Πλάκες.",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1798588083/%CE%B2%CE%BB%CF%85%CF%87%CE%BF%CF%82_e8jcat.jpg",
       "photo_credit": null
      },
@@ -181,7 +180,6 @@
     "title": "Bisti or Mandraki & Departure",
     "color": "#C0522A",
     "km": 8,
-    "drive_mins": 20,
     "overnight": null,
     "stops": [
      {
@@ -240,7 +238,7 @@
    "depth": "Shallow to medium — calm, clear water",
    "facing": "West-facing — sheltered by the coast",
    "facilities": "Good: sunbeds, two excellent tavernas (Marina and Enalion), drinks served to the beach.",
-   "desc": "The best beach on Hydra accessible on foot — a 30-minute walk along the coastal path from the harbour, past a 17th-century stone bridge. Pebble beach with calm clear water and two of the island's best tavernas immediately behind.",
+   "desc": "The best beach on Hydra accessible on foot — a 30-minute walk along the coastal path from the harbour, past an old stone bridge. Pebble beach with calm clear water and two of the island's best tavernas immediately behind.",
    "commons": null,
    "lat": 37.3375,
    "lng": 23.4394,
@@ -249,7 +247,7 @@
    "depth_el": "Ρηχά έως μέτρια — ήρεμα, διαυγή νερά",
    "facing_el": "Δυτικά — προστατευμένη από την ακτή",
    "facilities_el": "Καλές παροχές: ξαπλώστρες, δύο εξαιρετικές ταβέρνες (Μαρίνα και Ενάλιον), σερβίρισμα ποτών στην παραλία.",
-   "desc_el": "Η καλύτερη παραλία της Ύδρας προσβάσιμη με τα πόδια — 30 λεπτά με τα πόδια στο παράκτιο μονοπάτι από το λιμάνι, μετά από ένα πέτρινο γεφύρι του 17ου αιώνα. Παραλία με βότσαλα, ήρεμα διαυγή νερά και δύο από τις καλύτερες ταβέρνες του νησιού ακριβώς πίσω.",
+   "desc_el": "Η καλύτερη παραλία της Ύδρας προσβάσιμη με τα πόδια — 30 λεπτά με τα πόδια στο παράκτιο μονοπάτι από το λιμάνι, μετά από ένα παλιό πέτρινο γεφύρι. Παραλία με βότσαλα, ήρεμα διαυγή νερά και δύο από τις καλύτερες ταβέρνες του νησιού ακριβώς πίσω.",
    "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1798588084/%CE%B2%CE%BB%CF%85%CF%87%CE%BF%CF%82_2_dyf4ae.jpg",
    "photo_credit": null
   },
@@ -303,7 +301,7 @@
  "name_genitive_el": "Ύδρας",
  "gender_el": "f",
  "subtitle_el": "Χωρίς αυτοκίνητα, χωρίς θόρυβο — το νησί των καλλιτεχνών στον Σαρωνικό",
- "intro_el": "Η Ύδρα απαγορεύει όλα τα μηχανοκίνητα οχήματα — μετακινείσαι μόνο με τα πόδια, με γαϊδούρι ή με θαλάσσιο ταξί. Το αποτέλεσμα είναι η πιο ήσυχη πόλη του Σαρωνικού: ένα λιμάνι σε σχήμα μισοφέγγαρου με πέτρινα καπετανόσπιτα, χτισμένα με τα λεφτά ενός στόλου που έδωσε στην Επανάσταση περισσότερα πλοία από κάθε άλλο νησί — μια ιστορία που το Ιστορικό Αρχείο-Μουσείο στην προκυμαία την αφηγείται σωστά. Είναι και νησί καλλιτεχνών, και το ανέβασμα στα πάνω σοκάκια ως το παλιό σπίτι του Λέοναρντ Κοέν στο Μερκουράκι είναι ένα συνηθισμένο απόγευμα. Δεν είναι νησί για παραλίες. Το μπάνιο γίνεται από τα βράχια: στις πλάκες της Σπηλιάς κάτω από το καφέ, ή στο Βλυχό, μισή ώρα περπάτημα δυτικά στο παραλιακό μονοπάτι, περνώντας ένα πέτρινο γεφύρι του 17ου αιώνα, εκεί που η Μαρίνα και το Ενάλιον σερβίρουν φαγητό πίσω από τη βοτσαλωτή παραλία. Το Μανδράκι είναι η μόνη αμμουδιά του νησιού και έρχεται με ξενοδοχειακό συγκρότημα από πάνω. Άσε την Ύδρα αν θέλεις αμμουδιές και beach bars, γιατί δεν έχει ούτε τα μεν ούτε τα δε, και άσε την αν ταξιδεύεις με βαριές βαλίτσες και περιμένεις ταξί — εδώ όλα κινούνται με τα πόδια ή με μουλάρι. Απόφυγε τον Αύγουστο, όταν τα μεγαγιότ γεμίζουν το μικρό λιμάνι και οι τιμές στις ταβέρνες διπλασιάζονται. Ο Σεπτέμβριος είναι η ανταμοιβή: τα σκάφη αραιώνουν και η Ύδρα ξαναγίνεται ο εαυτός της.",
+ "intro_el": "Η Ύδρα απαγορεύει όλα τα μηχανοκίνητα οχήματα — μετακινείσαι μόνο με τα πόδια, με γαϊδούρι ή με θαλάσσιο ταξί. Το αποτέλεσμα είναι η πιο ήσυχη πόλη του Σαρωνικού: ένα λιμάνι σε σχήμα μισοφέγγαρου με πέτρινα καπετανόσπιτα, χτισμένα με τα λεφτά ενός στόλου που έδωσε στην Επανάσταση περισσότερα πλοία από κάθε άλλο νησί — μια ιστορία που το Ιστορικό Αρχείο-Μουσείο στην προκυμαία την αφηγείται σωστά. Είναι και νησί καλλιτεχνών, και το ανέβασμα στα πάνω σοκάκια ως το παλιό σπίτι του Λέοναρντ Κοέν στο Μερκουράκι είναι ένα συνηθισμένο απόγευμα. Δεν είναι νησί για παραλίες. Το μπάνιο γίνεται από τα βράχια: στις πλάκες της Σπηλιάς κάτω από το καφέ, ή στο Βλυχό, μισή ώρα περπάτημα δυτικά στο παραλιακό μονοπάτι, περνώντας ένα παλιό πέτρινο γεφύρι, εκεί που η Μαρίνα και το Ενάλιον σερβίρουν φαγητό πίσω από τη βοτσαλωτή παραλία. Το Μανδράκι είναι η μόνη αμμουδιά του νησιού και έρχεται με ξενοδοχειακό συγκρότημα από πάνω. Άσε την Ύδρα αν θέλεις αμμουδιές και beach bars, γιατί δεν έχει ούτε τα μεν ούτε τα δε, και άσε την αν ταξιδεύεις με βαριές βαλίτσες και περιμένεις ταξί — εδώ όλα κινούνται με τα πόδια ή με μουλάρι. Απόφυγε τον Αύγουστο, όταν τα μεγαγιότ γεμίζουν το μικρό λιμάνι και οι τιμές στις ταβέρνες διπλασιάζονται. Ο Σεπτέμβριος είναι η ανταμοιβή: τα σκάφη αραιώνουν και η Ύδρα ξαναγίνεται ο εαυτός της.",
  "suited_for": {
   "good": [
    "Travellers who want atmosphere, art and absolute quiet — no cars, no scooters, ever",
@@ -344,8 +342,8 @@
    "name_el": "Μιαούλεια",
    "when": "Last weekend of June",
    "when_el": "Τελευταίο σαββατοκύριακο Ιουνίου",
-   "desc": "Annual reenactment of Admiral Miaoulis's 1822 victory against the Ottoman fleet. Fireboat burned in the harbour, naval parade, fireworks. The most spectacular event in the Saronic.",
-   "desc_el": "Ετήσια αναπαράσταση της νίκης του ναυάρχου Μιαούλη το 1822. Πυρπολούμενο σκάφος στο λιμάνι, ναυτική παρέλαση, πυροτεχνήματα. Το πιο εντυπωσιακό γεγονός του Σαρωνικού."
+   "desc": "A celebration of Admiral Andreas Miaoulis that ends with a re-enactment of the 1824 Battle of Gerontas: a model of the Ottoman flagship is burned at the harbour mouth, followed by fireworks. The most spectacular event in the Saronic.",
+   "desc_el": "Γιορτή για τον ναύαρχο Ανδρέα Μιαούλη που κλείνει με αναπαράσταση της ναυμαχίας του Γέροντα (1824): ένα ομοίωμα της τουρκικής ναυαρχίδας καίγεται στην είσοδο του λιμανιού και ακολουθούν πυροτεχνήματα. Το πιο εντυπωσιακό γεγονός του Σαρωνικού."
   }
  ],
  "getting_there": {

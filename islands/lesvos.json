@@ -39,13 +39,13 @@
    },
    {
     "tag": "great",
-    "why": "Hot, peak Greek summer. Skala Eressou (gay-friendly beach town) busy, Molyvos castle queue in midday sun. Inland villages and the western volcanic zone stay much cooler.",
-    "why_el": "Ζέστη, κορύφωση ελληνικού καλοκαιριού. Σκάλα Ερεσσού (φιλικό προς ομοφυλόφιλους θέρετρο) γεμάτο, ουρά στο κάστρο της Μολύβου στον μεσημεριάτικο ήλιο. Τα μεσογειακά χωριά και η δυτική ηφαιστειακή ζώνη μένουν πολύ πιο δροσερά."
+    "why": "Hot, peak Greek summer. Skala Eressou (gay-friendly beach town) busy, Molyvos castle queue in midday sun. The mountain villages stay cooler.",
+    "why_el": "Ζέστη, κορύφωση ελληνικού καλοκαιριού. Σκάλα Ερεσσού (φιλικό προς ομοφυλόφιλους θέρετρο) γεμάτο, ουρά στο κάστρο της Μολύβου στον μεσημεριάτικο ήλιο. Τα ορεινά χωριά μένουν πιο δροσερά."
    },
    {
     "tag": "ok",
-    "why": "Peak season — Mytilene heaving, charter flights from Athens daily, the popular beaches packed by 10am. Lesvos is huge (1,633 km², third-largest); the north (Petra, Sigri) and the central plain stay manageable.",
-    "why_el": "Κορύφωση — η Μυτιλήνη ξεχειλίζει, καθημερινές τσάρτερ από Αθήνα, οι δημοφιλείς παραλίες γεμάτες μέχρι τις 10. Η Λέσβος είναι τεράστια (1.633 χλμ², τρίτη μεγαλύτερη)· ο βορράς (Πέτρα, Σίγρι) και ο κεντρικός κάμπος μένουν διαχειρίσιμα."
+    "why": "Peak season — Mytilene heaving, the popular beaches packed by 10am. Lesvos is huge (1,633 km², third-largest); the far west around Sigri and the mountain villages stay manageable.",
+    "why_el": "Κορύφωση — η Μυτιλήνη ξεχειλίζει, οι δημοφιλείς παραλίες γεμάτες μέχρι τις 10. Η Λέσβος είναι τεράστια (1.633 χλμ², τρίτη μεγαλύτερη)· η δυτική άκρη γύρω από το Σίγρι και τα ορεινά χωριά μένουν διαχειρίσιμα."
    },
    {
     "tag": "perfect",
@@ -159,8 +159,8 @@
     "day": 2,
     "title": "Plomari, Ouzo & West to Skala Eresou",
     "color": "#C0522A",
-    "km": 95,
-    "drive_mins": 110,
+    "km": 140,
+    "drive_mins": 190,
     "overnight": "Skala Eresou",
     "stops": [
      {
@@ -204,12 +204,12 @@
       "lat": 39.0184,
       "lng": 26.2184,
       "type": "beach",
-      "time": "16:00",
+      "time": "14:30",
       "wiki": "https://www.google.com/maps/search/Vatera+Beach+Lesvos",
-      "desc": "8 km of uninterrupted dark, fine pebble. Long afternoon swim, then drive west along the southern coast to Skala Eresou — about 50 minutes.",
+      "desc": "About 8 km of sand with some fine pebble. Leave by 16:00: there is no road along the south coast, so Skala Eresou means driving up around the Gulf of Kalloni, about an hour and three-quarters. If that is too much, sleep here and move on in the morning.",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/w_800,q_auto,f_auto/v1776895439/vatera_f641je.jpg",
       "name_el": "Παραλία Βατερών",
-      "desc_el": "8 χιλιόμετρα συνεχόμενου σκούρου, ψιλού βότσαλου. Μακρύ απογευματινό μπάνιο, και μετά οδική διαδρομή δυτικά κατά μήκος της νότιας ακτής προς τη Σκάλα Ερεσού — περίπου 50 λεπτά."
+      "desc_el": "Περίπου 8 χιλιόμετρα άμμου με λίγο ψιλό βότσαλο. Φύγε ως τις 16:00: δρόμος από τη νότια ακτή δεν υπάρχει, οπότε για Σκάλα Ερεσού κάνεις τον γύρο από τον κόλπο της Καλλονής, περίπου μία ώρα και τρία τέταρτα. Αν σου πέφτει πολύ, κοιμήσου εδώ και συνέχισε το πρωί."
      },
      {
       "name": "Skala Eresou",
@@ -361,9 +361,9 @@
       "type": "village",
       "time": "13:30",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJw23dP6bsuhQRhUzjgGT7OSI",
-      "desc": "Quiet village on the northern shore of the gulf. Coffee stop.",
+      "desc": "Quiet village on the west side of the Gulf of Kalloni. Coffee stop in the square.",
       "name_el": "Παράκοιλα",
-      "desc_el": "Μικρό παραδοσιακό χωριό στους λόφους. Σύντομη στάση για καφέ στην πλατεία.",
+      "desc_el": "Ήσυχο χωριό στη δυτική πλευρά του κόλπου της Καλλονής. Στάση για καφέ στην πλατεία.",
       "photo": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Parakoila_Lesvos_autumn_landscape.jpg",
       "photo_credit": {
        "artist": "Enginius1",
@@ -455,9 +455,9 @@
       "type": "beach",
       "time": "14:00",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJ7UXTvN6RuhQR4mrsc7TfX_k",
-      "desc": "Long sandy beach facing southwest, with clear views of Molyvos castle. Afternoon swim.",
+      "desc": "Sandy beach just west of Petra, facing northwest, with views of Molyvos castle. It catches the afternoon breeze and the sunset.",
       "name_el": "Παραλία Ανάξου",
-      "desc_el": "Μακριά αμμώδης παραλία με νότιο-δυτικό προσανατολισμό και εκπληκτική θέα στο κάστρο του Μολύβου. Απογευματινό μπάνιο.",
+      "desc_el": "Αμμώδης παραλία λίγο δυτικά της Πέτρας, με βορειοδυτικό προσανατολισμό και θέα στο κάστρο του Μολύβου. Το απόγευμα έχει αεράκι και ηλιοβασίλεμα.",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1778706558/%CE%B1%CE%BD%CE%B1%CE%BE_y40psh.jpg"
      },
      {
@@ -614,12 +614,12 @@
   {
    "name": "Vatera Beach",
    "wiki": "https://www.google.com/maps/search/Vatera+Beach+Lesvos",
-   "type": "Dark fine pebble",
+   "type": "Sand with some fine pebble",
    "length": "8 km",
    "depth": "Medium depth — gradually deepening",
    "facing": "South-facing — sheltered from the prevailing north winds (meltemi)",
    "facilities": "Well-developed: tavernas, sunbeds & umbrellas, showers, parking, accommodation nearby",
-   "desc": "The longest beach on Lesvos — 8 uninterrupted kilometres of dark, fine pebble. Exceptionally calm water. The best choice for families or those wanting full facilities and space.",
+   "desc": "The longest beach on Lesvos — about 8 kilometres of sand with some fine pebble. Exceptionally calm water. The best choice for families or those wanting full facilities and space.",
    "lat": 39.0184,
    "lng": 26.2184,
    "commons": "Vatera_Beach_Lesvos.jpg",
@@ -627,8 +627,8 @@
    "rating": 5,
    "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/w_800,q_auto,f_auto/v1776897264/3_uoqkqy.webp",
    "name_el": "Παραλία Βατερών",
-   "desc_el": "Η μεγαλύτερη παραλία της Λέσβου — 8 αδιάκοπα χιλιόμετρα σκούρου, ψιλού βότσαλου. Εκπληκτικά ρηχά νερά, πολλά εστιατόρια στη σειρά.",
-   "type_el": "Σκούρο ψιλό βότσαλο",
+   "desc_el": "Η μεγαλύτερη παραλία της Λέσβου — περίπου 8 χιλιόμετρα άμμου με λίγο ψιλό βότσαλο. Εκπληκτικά ρηχά νερά, πολλά εστιατόρια στη σειρά.",
+   "type_el": "Άμμος με λίγο ψιλό βότσαλο",
    "length_el": "8 χλμ",
    "depth_el": "Μέτριο βάθος — βαθαίνει σταδιακά",
    "facing_el": "Νότιος προσανατολισμός — απάνεμη από τον μελτέμι",
@@ -637,12 +637,12 @@
   {
    "name": "Anaxos Beach",
    "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJ7UXTvN6RuhQR4mrsc7TfX_k",
-   "type": "Fine sand",
-   "length": "1.5 km",
+   "type": "Coarse sand",
+   "length": "550 m",
    "depth": "Shallow — very gradual slope, excellent for children",
-   "facing": "Southwest-facing — protected from north and east winds",
+   "facing": "Northwest-facing — calm in the morning, breezy in the afternoon",
    "facilities": "Well-equipped: sunbeds, umbrellas, beach bars, tavernas, showers, small shops",
-   "desc": "A long fine sandy beach 5 km south of Petra with stunning views of Molyvos castle. Shallow, calm water and good facilities. One of the most consistently calm beaches on the island.",
+   "desc": "A resort beach of coarse sand a few kilometres west of Petra, with views of Molyvos castle and good sunsets. Shallow water and good facilities. The sea is calmest in the morning; the northwest breeze picks up in the afternoon.",
    "lat": 39.3199,
    "lng": 26.1487,
    "commons": null,
@@ -650,11 +650,11 @@
    "rating": 4,
    "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/w_800,q_auto,f_auto/v1776897264/4_zzwdy9.jpg",
    "name_el": "Παραλία Ανάξου",
-   "desc_el": "Μακριά παραλία με λεπτή άμμο, 5 χλμ νότια της Πέτρας, με εκπληκτική θέα στο κάστρο του Μολύβου στον ορίζοντα.",
-   "type_el": "Λεπτή άμμος",
-   "length_el": "1,5 χλμ",
+   "desc_el": "Οργανωμένη παραλία με χοντρή άμμο, λίγα χιλιόμετρα δυτικά της Πέτρας, με θέα στο κάστρο του Μολύβου και ωραίο ηλιοβασίλεμα. Το πρωί η θάλασσα είναι πιο ήρεμη· το απόγευμα σηκώνεται βορειοδυτικό αεράκι.",
+   "type_el": "Χοντρή άμμος",
+   "length_el": "550 μ.",
    "depth_el": "Ρηχά — πολύ σταδιακή κλίση, εξαιρετικό για παιδιά",
-   "facing_el": "Νοτιοδυτικός προσανατολισμός — προστατευμένη από βόρειους και ανατολικούς ανέμους",
+   "facing_el": "Βορειοδυτική — ήρεμη το πρωί, με αεράκι το απόγευμα",
    "facilities_el": "Καλά εξοπλισμένη: ξαπλώστρες, ομπρέλες, beach bars, ταβέρνες, ντους, μικρά καταστήματα"
   },
   {
@@ -697,8 +697,8 @@
   {
    "name": "Lesvos sardines",
    "name_el": "Σαρδέλες Λέσβου",
-   "desc": "Salted sardines from Kalloni Bay — PGI-protected. Eaten with ouzo and bread. The classic combination.",
-   "desc_el": "Παστές σαρδέλες από τον Κόλπο Καλλονής — με Π.Γ.Ε. (Προστατευόμενη Γεωγραφική Ένδειξη). Τρώγονται με ούζο και ψωμί. Ο κλασικός συνδυασμός."
+   "desc": "Salted sardines from the Gulf of Kalloni. Eaten with ouzo and bread. The classic combination.",
+   "desc_el": "Παστές σαρδέλες από τον Κόλπο της Καλλονής. Τρώγονται με ούζο και ψωμί. Ο κλασικός συνδυασμός."
   },
   {
    "name": "Mytilene olive oil",
