@@ -2,7 +2,7 @@
  "key": "samos",
  "name": "Samos",
  "subtitle": "Pythagoras, Hera and the greenest island in the eastern Aegean",
- "intro": "Forested mountains, Muscat vineyards, and the Turkish coast a kilometre off the east shore. Samos is the birthplace of Pythagoras and Epicurus, and home to the Heraion — one of the most important ancient sanctuaries in Greece — but the surprise is the landscape: green, wooded and nothing like the rocky Cyclades nearby. The 5.5-metre kouros from the Heraion stands in the Vathy archaeological museum, one of the finest in the Aegean, and the Eupalinos Tunnel at Pythagorion is the other thing worth building a day around. Psili Ammos, fine white sand near the southeastern tip, is the best beach; Potami, where a river meets the sea below a gorge with Byzantine ruins and a waterfall a thirty-minute walk up, is the more interesting one. Nightlife is thin — 3.0 — and you need a car, since this is 477 km² with three separate ports. Come in September, when the Muscat harvest begins at the Pythagorion cooperative, the sea is at its warmest and the charters have gone — less famous than it deserves to be.",
+ "intro": "Forested mountains, Muscat vineyards, and the Turkish coast a kilometre off the east shore. Samos is the birthplace of Pythagoras and Epicurus, and home to the Heraion — one of the most important ancient sanctuaries in Greece — but the surprise is the landscape: green, wooded and nothing like the rocky Cyclades nearby. The 5.5-metre kouros from the Heraion stands in the Vathy archaeological museum, one of the finest in the Aegean, and the Eupalinos Tunnel at Pythagorion is the other thing worth building a day around. Psili Ammos, fine white sand near the southeastern tip, is the best beach; Potami, where a river meets the sea below a gorge with Byzantine ruins and a waterfall a thirty-minute walk up, is the more interesting one. Nightlife is thin — 3.0 — and you need a car, since this is 477 km² with three separate ports. Come in September, when the Muscat harvest is on and the cooperative wineries are at work, the sea is at its warmest and the charters have gone — less famous than it deserves to be.",
  "when_to_visit": {
   "summary": "The season runs May to October. Karlovasi and Vathy live year-round; the smaller villages close from November.",
   "summary_el": "Η σεζόν κρατάει Μάιο–Οκτώβριο. Το Καρλόβασι και το Βαθύ ζουν όλο τον χρόνο· τα μικρότερα χωριά κλείνουν από τον Νοέμβριο.",
@@ -49,8 +49,8 @@
    },
    {
     "tag": "perfect",
-    "why": "Best month — Samos Muscat grape harvest beginning at the Pythagorion cooperative, sea at peak warmth, charters winding down, ancient sites returning to civilized visits.",
-    "why_el": "Καλύτερος μήνας — ξεκινάει ο τρύγος του Σαμιακού Μοσχάτου στον συνεταιρισμό Πυθαγορείου, η θάλασσα στο μέγιστο, τα τσάρτερ υποχωρούν, οι αρχαιολογικοί χώροι ξαναγίνονται πολιτισμένοι."
+    "why": "Best month — the Samos Muscat harvest in progress (it starts in August), sea at peak warmth, charters winding down, ancient sites returning to civilized visits.",
+    "why_el": "Καλύτερος μήνας — ο τρύγος του σαμιώτικου μοσχάτου σε εξέλιξη (αρχίζει τον Αύγουστο), η θάλασσα στο μέγιστο, τα τσάρτερ υποχωρούν, οι αρχαιολογικοί χώροι ξαναγίνονται πολιτισμένοι."
    },
    {
     "tag": "great",
@@ -197,9 +197,9 @@
       "type": "harbour",
       "time": "11:30",
       "wiki": "https://www.google.com/maps/search/Pythagorion+Samos",
-      "desc": "UNESCO-listed ancient harbour town — birthplace of Pythagoras, with a Roman tunnel built by the engineer Eupalinos still walkable today. The marble-paved waterfront is the finest in the eastern Aegean.",
+      "desc": "UNESCO-listed ancient harbour town — birthplace of Pythagoras, with the 6th-century BC water tunnel of the engineer Eupalinos, over a kilometre long, cut through the hill behind it. The marble-paved waterfront is the finest in the eastern Aegean.",
       "name_el": "Πυθαγόρειο",
-      "desc_el": "Αρχαία πόλη-λιμάνι στη λίστα της UNESCO — γενέτειρα του Πυθαγόρα, με μια ρωμαϊκή σήραγγα χτισμένη από τον μηχανικό Ευπαλίνο που ακόμα βαδίζεται σήμερα. Η μαρμαρόστρωτη παραλιακή είναι η καλύτερη του ανατολικού Αιγαίου.",
+      "desc_el": "Αρχαία πόλη-λιμάνι στη λίστα της UNESCO — γενέτειρα του Πυθαγόρα, με τη σήραγγα ύδρευσης του μηχανικού Ευπαλίνου, έργο του 6ου αιώνα π.Χ. πάνω από ένα χιλιόμετρο, σκαμμένη στον λόφο από πίσω. Η μαρμαρόστρωτη παραλιακή είναι η καλύτερη του ανατολικού Αιγαίου.",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1791105243/%CF%80%CF%85%CE%B8%CE%B1%CE%B3%CE%BF%CF%81%CE%B5%CE%B9%CE%BF_x64n0l.jpg",
       "photo_credit": null
      },
@@ -218,11 +218,11 @@
      },
      {
       "name": "Psili Ammos Beach",
-      "lat": 37.7031,
-      "lng": 26.6438,
+      "lat": 37.7079,
+      "lng": 27.0175,
       "type": "beach",
       "time": "16:00",
-      "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJFbGZp5sivBQRrn1WiOxrYz0",
+      "wiki": "https://www.google.com/maps/search/?api=1&query=37.7079,27.0175",
       "desc": "The finest beach on Samos — fine white sand and shallow turquoise water in a sheltered bay near the southeastern tip. Calm, organised and beautiful.",
       "name_el": "Παραλία Ψιλή Άμμος",
       "desc_el": "Η καλύτερη παραλία της Σάμου — λεπτή λευκή άμμος και ρηχά τιρκουάζ νερά σε προστατευμένο κόλπο κοντά στο νοτιοανατολικό άκρο. Ήρεμη, οργανωμένη και όμορφη.",
@@ -307,15 +307,15 @@
       "photo_credit": null
      },
      {
-      "name": "Sea Cave of Pythagoras",
+      "name": "Cave of Pythagoras",
       "lat": 37.7277706,
       "lng": 26.6588205,
       "type": "nature",
       "time": "16:00",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJ2wZ1QU5bvBQR7qHe0vSnKG4",
-      "desc": "Sea cave on the southwest coast where Pythagoras is said to have lived and taught. Accessible by boat from Karlovasi or by a coastal path.",
-      "name_el": "Θαλάσσια Σπηλιά του Πυθαγόρα",
-      "desc_el": "Θαλάσσια σπηλιά στη νοτιοδυτική ακτή όπου λέγεται ότι έζησε και δίδαξε ο Πυθαγόρας. Προσβάσιμη με βάρκα από το Καρλόβασι ή με παράκτιο μονοπάτι.",
+      "desc": "A cave on the southeast slope of Mount Kerkis, about 350 m up, where Pythagoras is said to have hidden from the tyrant Polycrates and taught. Drive up from Votsalakia to the end of the road, then climb the last few hundred steep steps. Wear proper shoes and bring water; the view reaches the sea.",
+      "name_el": "Σπηλιά του Πυθαγόρα",
+      "desc_el": "Σπηλιά στη νοτιοανατολική πλαγιά του Κέρκη, σε υψόμετρο περίπου 350 μέτρων, όπου λέγεται ότι ο Πυθαγόρας κρύφτηκε από τον τύραννο Πολυκράτη και δίδαξε. Ανέβα με το αυτοκίνητο από τα Βοτσαλάκια ως το τέλος του δρόμου και μετά μερικές εκατοντάδες απότομα σκαλιά. Φόρα κλειστά παπούτσια και πάρε νερό· η θέα φτάνει ως τη θάλασσα.",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1791105245/%CF%83%CF%80%CE%B7%CE%BB%CE%B9%CE%B1_%CF%80%CF%85%CE%B8%CE%B1%CE%B3%CE%BF%CF%81%CE%B1_klhmx2.jpg",
       "photo_credit": null
      },
@@ -343,7 +343,7 @@
       "area_el": "Πλάτανος",
       "desc": "<a href=\"https://www.google.com/maps/search/Orizontas+Platanos+Samos\" target=\"_blank\" rel=\"noopener\">Orizontas</a> in the mountain village of Platanos, western Samos — sweeping sunset views and hearty local plates.",
       "desc_el": "Το <a href=\"https://www.google.com/maps/search/Orizontas+Platanos+Samos\" target=\"_blank\" rel=\"noopener\">Orizontas</a> στο ορεινό χωριό Πλάτανος, στη δυτική Σάμο — απέραντη θέα στο ηλιοβασίλεμα και χορταστικά ντόπια πιάτα.",
-      "after": "Sea Cave of Pythagoras"
+      "after": "Cave of Pythagoras"
      }
     ]
    },
@@ -362,9 +362,9 @@
       "type": "winery",
       "time": "10:00",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJQ2LKzQlCvBQROHM4FF9djLU",
-      "desc": "The famous Samos Muscat — one of the most celebrated dessert wines in the world, praised by Byron and Napoleon. The cooperative in Vathy offers tastings and bottles at excellent prices.",
+      "desc": "The famous Samos Muscat — one of the most celebrated dessert wines in the world, toasted by Byron in Don Juan. The cooperative in Vathy offers tastings and bottles at excellent prices.",
       "name_el": "Οινοποιητικός Συνεταιρισμός Σάμου",
-      "desc_el": "Το διάσημο μοσχάτο Σάμου — ένα από τα πιο φημισμένα επιδόρπια κρασιά του κόσμου, επαινεμένο από τον Βύρωνα και τον Ναπολέοντα. Ο συνεταιρισμός στο Βαθύ προσφέρει γευσιγνωσίες και φιάλες σε εξαιρετικές τιμές.",
+      "desc_el": "Το διάσημο μοσχάτο Σάμου — ένα από τα πιο φημισμένα επιδόρπια κρασιά του κόσμου, που ύμνησε ο Βύρωνας στον Δον Ζουάν. Ο συνεταιρισμός στο Βαθύ προσφέρει γευσιγνωσίες και φιάλες σε εξαιρετικές τιμές.",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1791105242/%CE%BF%CE%B9%CE%BD%CE%BF%CF%80%CE%BF%CE%B9%CE%B9%CF%84%CE%B9%CE%BA%CE%BF%CF%82_%CF%83%CF%85%CE%BD%CE%B5%CF%84%CE%B1%CE%B9%CF%81%CE%B9%CF%83%CE%BC%CE%BF%CF%82_ap0yeb.jpg",
       "photo_credit": null
      },
@@ -375,9 +375,9 @@
       "type": "beach",
       "time": "12:00",
       "wiki": "https://www.google.com/maps/search/?api=1&query=37.71,26.7139",
-      "desc": "Long sandy beach on the south coast near Votsalakia. Calm water facing Turkey, good facilities, one of the better family beaches on the island.",
+      "desc": "Long sandy beach on the south coast near Votsalakia. Calm water looking out to the open sea, good facilities, one of the better family beaches on the island.",
       "name_el": "Παραλία Μαραθόκαμπου",
-      "desc_el": "Μακριά αμμώδης παραλία στη νότια ακτή κοντά στα Βοτσαλάκια. Ήρεμα νερά με όψη στην Τουρκία, καλές ανέσεις, μία από τις καλύτερες οικογενειακές παραλίες του νησιού.",
+      "desc_el": "Μακριά αμμώδης παραλία στη νότια ακτή κοντά στα Βοτσαλάκια. Ήρεμα νερά με θέα στο ανοιχτό πέλαγος, καλές ανέσεις, μία από τις καλύτερες οικογενειακές παραλίες του νησιού.",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1791105243/marathokampos_c5jri8.jpg",
       "photo_credit": null
      },
@@ -388,9 +388,9 @@
       "type": "harbour",
       "time": "16:00",
       "wiki": null,
-      "desc": "Ferry to Piraeus, Chios, Ikaria or Kusadasi (Turkey, 1.5 hours). The ferry from Vathy is spectacular — it passes within metres of the Turkish coast.",
+      "desc": "Ferry to Piraeus, Chios, Ikaria or Kusadasi (Turkey, 1.5 hours). The Turkish mountains stay in view as you sail out of Vathy.",
       "name_el": "Βαθύ — Αναχώρηση",
-      "desc_el": "Πλοίο προς Πειραιά, Χίο, Ικαρία ή Κουσάντασι (Τουρκία, 1,5 ώρα). Το πλοίο από το Βαθύ είναι εντυπωσιακό — περνά μέσα σε μέτρα από την τουρκική ακτή.",
+      "desc_el": "Πλοίο προς Πειραιά, Χίο, Ικαρία ή Κουσάντασι (Τουρκία, 1,5 ώρα). Βγαίνοντας από το Βαθύ έχεις απέναντι τα βουνά της Τουρκίας.",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1791105244/%CE%B2%CE%B1%CE%B8%CF%85_ulvfne.jpg",
       "photo_credit": null
      }
@@ -404,7 +404,7 @@
  "beaches": [
   {
    "name": "Psili Ammos Beach",
-   "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJFbGZp5sivBQRrn1WiOxrYz0",
+   "wiki": "https://www.google.com/maps/search/?api=1&query=37.7079,27.0175",
    "rating": 5,
    "type": "Fine white sand",
    "length": "600 m",
@@ -413,8 +413,8 @@
    "facilities": "Good: sunbeds, beach bar, taverna. Best beach on the island.",
    "desc": "The finest beach on Samos — fine white sand and shallow turquoise water near the southeastern tip. The most photogenic beach on the island and consistently the calmest. The view toward Turkey from the water is striking.",
    "commons": null,
-   "lat": 37.7031,
-   "lng": 26.6438,
+   "lat": 37.7079,
+   "lng": 27.0175,
    "name_el": "Παραλία Ψιλή Άμμος",
    "desc_el": "Η καλύτερη παραλία της Σάμου — λεπτή λευκή άμμος και ρηχά τιρκουάζ νερά κοντά στο νοτιοανατολικό άκρο. Η πιο φωτογενής παραλία του νησιού και σταθερά η πιο ήρεμη. Η θέα προς την Τουρκία από το νερό είναι εντυπωσιακή.",
    "type_el": "Λεπτή λευκή άμμος",
@@ -453,17 +453,17 @@
    "type": "Sand and fine pebble",
    "length": "2 km",
    "depth": "Shallow — calm south coast",
-   "facing": "South-facing — views toward Turkey, calm water",
+   "facing": "South-facing — open sea views, calm water",
    "facilities": "Good: sunbeds, tavernas, parking. Family-friendly.",
-   "desc": "Long south-coast beach facing Turkey — calm, organised and good for families. The Kerkis mountain backdrop makes it one of the most dramatic beach settings on the island.",
+   "desc": "Long south-coast beach — calm, organised and good for families. The Kerkis mountain backdrop makes it one of the most dramatic beach settings on the island.",
    "commons": null,
    "lat": 37.71,
    "lng": 26.7139,
    "name_el": "Παραλία Μαραθόκαμπου",
-   "desc_el": "Μακριά παραλία της νότιας ακτής με όψη στην Τουρκία — ήρεμη, οργανωμένη και καλή για οικογένειες. Το φόντο του βουνού Κέρκι την κάνει ένα από τα πιο εντυπωσιακά παραλιακά σκηνικά του νησιού.",
+   "desc_el": "Μακριά παραλία της νότιας ακτής — ήρεμη, οργανωμένη και καλή για οικογένειες. Το φόντο του βουνού Κέρκι την κάνει ένα από τα πιο εντυπωσιακά παραλιακά σκηνικά του νησιού.",
    "type_el": "Άμμος και λεπτό βότσαλο",
    "depth_el": "Ρηχά — ήρεμη νότια ακτή",
-   "facing_el": "Νότιος προσανατολισμός — θέα προς Τουρκία, ήρεμα νερά",
+   "facing_el": "Νότιος προσανατολισμός — θέα στο ανοιχτό πέλαγος, ήρεμα νερά",
    "facilities_el": "Καλές παροχές: ξαπλώστρες, ταβέρνες, parking. Οικογενειακή.",
    "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1791105242/marathokampos_2_elsgsi.jpg",
    "photo_credit": null
@@ -474,7 +474,7 @@
  "name_genitive_el": "Σάμου",
  "gender_el": "f",
  "subtitle_el": "Ο Πυθαγόρας, η Ήρα και το πιο πράσινο νησί του ανατολικού Αιγαίου",
- "intro_el": "Δασωμένα βουνά, αμπελώνες μοσχάτου και τα τουρκικά παράλια ένα χιλιόμετρο από την ανατολική ακτή. Η Σάμος είναι η γενέτειρα του Πυθαγόρα και του Επίκουρου, και εδώ βρίσκεται το Ηραίο — ένα από τα σημαντικότερα αρχαία ιερά της Ελλάδας — αλλά η έκπληξη είναι το τοπίο: πράσινο, δασωμένο, τίποτα σαν τις βραχώδεις Κυκλάδες δίπλα. Ο κούρος των 5,5 μέτρων από το Ηραίο στέκεται στο Αρχαιολογικό Μουσείο του Βαθέος, από τα καλύτερα του Αιγαίου, και το Ευπαλίνειο όρυγμα στο Πυθαγόρειο αξίζει ολόκληρη μέρα. Η Ψιλή Άμμος, ψιλή λευκή άμμος στη νοτιοανατολική άκρη, είναι η καλύτερη παραλία· το Ποτάμι, όπου ένα ποτάμι συναντά τη θάλασσα και μισή ώρα με τα πόδια πιο πάνω βρίσκεις βυζαντινά ερείπια κι έναν καταρράκτη, είναι η πιο ενδιαφέρουσα. Νυχτερινή ζωή σχεδόν δεν υπάρχει, και θέλεις αυτοκίνητο: 477 τ.χλμ. με τρία διαφορετικά λιμάνια. Πήγαινε Σεπτέμβρη, όταν αρχίζει ο τρύγος του μοσχάτου στον συνεταιρισμό του Πυθαγορείου, η θάλασσα είναι στα ζεστά της και τα charter έχουν φύγει. Λιγότερο διάσημη από όσο της αξίζει.",
+ "intro_el": "Δασωμένα βουνά, αμπελώνες μοσχάτου και τα τουρκικά παράλια ένα χιλιόμετρο από την ανατολική ακτή. Η Σάμος είναι η γενέτειρα του Πυθαγόρα και του Επίκουρου, και εδώ βρίσκεται το Ηραίο — ένα από τα σημαντικότερα αρχαία ιερά της Ελλάδας — αλλά η έκπληξη είναι το τοπίο: πράσινο, δασωμένο, τίποτα σαν τις βραχώδεις Κυκλάδες δίπλα. Ο κούρος των 5,5 μέτρων από το Ηραίο στέκεται στο Αρχαιολογικό Μουσείο του Βαθέος, από τα καλύτερα του Αιγαίου, και το Ευπαλίνειο όρυγμα στο Πυθαγόρειο αξίζει ολόκληρη μέρα. Η Ψιλή Άμμος, ψιλή λευκή άμμος στη νοτιοανατολική άκρη, είναι η καλύτερη παραλία· το Ποτάμι, όπου ένα ποτάμι συναντά τη θάλασσα και μισή ώρα με τα πόδια πιο πάνω βρίσκεις βυζαντινά ερείπια κι έναν καταρράκτη, είναι η πιο ενδιαφέρουσα. Νυχτερινή ζωή σχεδόν δεν υπάρχει, και θέλεις αυτοκίνητο: 477 τ.χλμ. με τρία διαφορετικά λιμάνια. Πήγαινε Σεπτέμβρη, με τον τρύγο του μοσχάτου σε εξέλιξη και τα οινοποιεία του συνεταιρισμού να δουλεύουν, η θάλασσα είναι στα ζεστά της και τα charter έχουν φύγει. Λιγότερο διάσημη από όσο της αξίζει.",
  "specialties": [
   {
    "name": "Samos sweet wine",
@@ -530,12 +530,12 @@
   "good": [
    "Anyone serious about antiquity — the Heraion, the Eupalinos Tunnel and the 5.5-metre kouros in the Vathy museum",
    "Walkers who want green — forested mountains, the wine villages of Manolates and Vourliotes, the gorge walk above Potami",
-   "September travellers — the Muscat harvest starts at the Pythagorion cooperative, the sea is warmest and the charters have gone"
+   "September travellers — the Muscat harvest is on, the sea is warmest and the charters have gone"
   ],
   "good_el": [
    "Όσους ενδιαφέρονται σοβαρά για την αρχαιότητα — το Ηραίο, το Ευπαλίνειο Όρυγμα και ο κούρος των 5,5 μέτρων στο μουσείο του Βαθέος",
    "Περιπατητές που θέλουν πράσινο — δασωμένα βουνά, τα κρασοχώρια Μανωλάτες και Βουρλιώτες, το φαράγγι πάνω από το Ποτάμι",
-   "Ταξιδιώτες του Σεπτεμβρίου — ο τρύγος του μοσχάτου ξεκινά στον συνεταιρισμό Πυθαγορείου, η θάλασσα είναι στα ζεστά της και τα charter έχουν φύγει"
+   "Ταξιδιώτες του Σεπτεμβρίου — ο τρύγος του μοσχάτου είναι σε εξέλιξη, η θάλασσα είναι στα ζεστά της και τα charter έχουν φύγει"
   ],
   "skip": [
    "If you want nightlife — it is thin on Samos, and thinner still in the mountain villages",
