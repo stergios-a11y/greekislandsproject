@@ -259,6 +259,7 @@ const UI_TEXT = {
   // Footer
   'footer.copyright': { en: '\u00A9 ' + new Date().getFullYear() + ' Aegean Blueprint', el: '\u00A9 ' + new Date().getFullYear() + ' Aegean Blueprint' },
   'footer.privacy':   { en: 'Privacy', el: 'Απόρρητο' },
+  'footer.compare': { en: 'Island comparisons', el: 'Συγκρίσεις νησιών' },
   'footer.credits': { en: 'Photo credits', el: 'Πηγές φωτογραφιών' },
   'hopping.crosslink_intl': { en: 'Continuing beyond Greece? See the ', el: 'Συνεχίζεις εκτός Ελλάδας; Δες τις ' },
   'hopping.crosslink_intl_label': { en: 'international ferry routes from Greek islands', el: 'διεθνείς ακτοπλοϊκές συνδέσεις από τα νησιά' },
@@ -285,6 +286,7 @@ const UI_TEXT = {
 
   // Compare page
   'compare.title': { en: 'Compare Islands', el: 'Σύγκριση Νησιών' },
+  'compare.all': { en: 'See all our comparisons, by region →', el: 'Δες όλες τις συγκρίσεις, ανά περιοχή →' },
   'compare.intro': { en: 'Select two islands to compare side-by-side.', el: 'Επίλεξε δύο νησιά για σύγκριση.' },
   'compare.optionA': { en: '— Island A —', el: '— Νησί Α —' },
   'compare.optionB': { en: '— Island B —', el: '— Νησί Β —' },

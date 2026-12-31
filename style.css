@@ -635,6 +635,9 @@ body.home-view-active {
    COMPARE VIEW
 ---------------------------------------------------------- */
 .compare-intro { font-size: var(--text-small); margin-bottom: 20px; }
+.content-page > p.compare-intro:has(+ .compare-all) { margin-bottom: 2px; }
+.compare-all { font-size: var(--text-small); margin: 0 0 14px; }
+.compare-all a { display: inline-block; padding: 8px 0; color: var(--primary-dark); font-weight: 700; }
 .compare-selectors {
   display: flex; align-items: center; gap: 10px;
   margin-bottom: 24px; flex-wrap: wrap;
@@ -6883,7 +6886,7 @@ html.dark .leaflet-control-scale-line {
   /* the band search is always on screen: no second search in the filter bar */
   #view-home .mf-search-btn, #view-home .mf-search-divider { display: none; }
   #view-home .map-top-btn, #view-home .bp-map-jump, #view-home .map-zoom-hint { display: none !important; }
-  .map-foot { position: absolute; left: 10px; bottom: 34px; z-index: 400; font-size: 11px; color: var(--ink-3);
+  .map-foot { position: absolute; left: 10px; bottom: 34px; z-index: 620; white-space: nowrap; font-size: 11px; color: var(--ink-3);
     background: rgba(255,255,255,.88); padding: 3px 8px; border-radius: 6px; }
   .map-foot a { color: var(--primary-dark); text-decoration: none; }
   .map-foot a:hover { text-decoration: underline; }
@@ -8166,9 +8169,10 @@ html.dark .qz-save { background: #1F2530; border-color: #22C0E0; }
   .dh-br .mf-layer-seg .mf-seg { border-radius: 9px; padding: 8px 13px; }
   .dh-br .leaflet-control-zoom { border: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(26,35,50,.16); }
   .dh-br .leaflet-control-zoom a { width: 42px; height: 40px; line-height: 40px; font-size: 22px; }
-  body.dh-on #main-map .map-foot { left: 50%; transform: translateX(-50%); bottom: 6px; }
+  body.dh-on #main-map .map-foot { left: 50%; transform: translateX(-50%); bottom: 1px; padding: 2px 8px; }
   /* narrower desktops: smaller panels, three picks */
   @media (max-width: 1180px) {
+    .map-foot > span:first-child, .map-foot .mf-sep { display: none; }
     .dh-panel { width: min(440px, calc(100% - 270px)); }
     .dh-panel .bp-hero-title { font-size: 22px; }
     .dh-side #bp-picks { width: 200px; }
