@@ -2,7 +2,7 @@
  "key": "iraklia",
  "name": "Iraklia",
  "subtitle": "The quietest of the Small Cyclades — 140 residents, a cave, deserted beaches",
- "intro": "Iraklia is the first stop on the Express Skopelitis ferry south from Naxos — a tiny island of 140 residents with a single port, two small beaches near the village, and a third (one of the finest in the Cyclades) reached only on foot. The Cave of Agios Ioannis is the largest cave in the Cyclades. The island has almost no tourist development: a handful of rooms to let, two or three tavernas, no hotels. For travellers who want the authentic Small Cyclades experience without spending a full week.",
+ "intro": "Iraklia is the first stop on the Express Skopelitis ferry south from Naxos — a tiny island of 140 residents with one port, Agios Georgios, one inland village, Panagia (Chora), 4 km up the only road, one long sandy beach at Livadi and a small pebble cove at Tourkopigado. The Cave of Agios Ioannis is one of the largest in the Cyclades. The island has very little tourist development: rooms to let, a couple of small hotels and a handful of tavernas. For travellers who want the authentic Small Cyclades experience without spending a full week.",
  "when_to_visit": {
   "summary": "Open May-September. August is the only crowd you'll ever see.",
   "summary_el": "Ανοιχτή Μάιο–Σεπτέμβριο· ο Αύγουστος είναι ο μόνος συνωστισμός που θα δεις ποτέ.",
@@ -79,7 +79,7 @@
  },
  "itinerary": {
   "title": "1-Day Iraklia Itinerary",
-  "subtitle": "The village of Agios Georgios, Livadi beach, and the hike to Tourkopigado.",
+  "subtitle": "The village of Agios Georgios, Livadi beach, Tourkopigado cove and the cave above Panagia.",
   "days": [
    {
     "day": 1,
@@ -95,9 +95,9 @@
       "type": "harbour",
       "time": "09:00",
       "wiki": "https://www.google.com/maps/search/Agios+Georgios+(Port)+Iraklia",
-      "desc": "The only village and port — 140 residents, two tavernas, a bakery, a small church. Arrive by Express Skopelitis from Naxos (1.5 hrs) or Amorgos. The village is immediately behind the harbour.",
+      "desc": "The port and the bigger of the island's two villages, with a few tavernas, a bakery and a small church. The other village, Panagia (Chora), is 4 km inland. Arrive by Express Skopelitis from Naxos (1.5 hrs) or Amorgos. The village is immediately behind the harbour.",
       "name_el": "Άγιος Γεώργιος (Λιμάνι)",
-      "desc_el": "Το μοναδικό χωριό και λιμάνι — 140 κάτοικοι, δύο ταβέρνες, φούρνος, μικρή εκκλησία. Άφιξη με Express Σκοπελίτη από τη Νάξο (1,5 ώρα) ή την Αμοργό. Το χωριό είναι ακριβώς πίσω από το λιμάνι.",
+      "desc_el": "Το λιμάνι και το μεγαλύτερο από τα δύο χωριά, με λίγες ταβέρνες, φούρνο και μια μικρή εκκλησία. Το άλλο χωριό, η Παναγιά (Χώρα), είναι 4 χλμ. στην ενδοχώρα. Άφιξη με Express Σκοπελίτη από τη Νάξο (1,5 ώρα) ή την Αμοργό. Το χωριό είναι ακριβώς πίσω από το λιμάνι.",
       "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Iraklia_2023_19.jpg/1920px-Iraklia_2023_19.jpg",
       "photo_credit": {
        "artist": "Sgroey",
@@ -114,9 +114,9 @@
       "type": "beach",
       "time": "10:00",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJ_RmfH9YZmBQRn6n6JChAxSs",
-      "desc": "The closest beach to the village — a short walk south. Fine sand, crystal clear shallow water, a handful of sunbeds and a simple beach bar. One of the most unaffected family beaches in the Cyclades.",
+      "desc": "The biggest beach on the island, about 1.5 km from the port: a 20-minute walk along the road to Panagia. Fine sand, crystal clear shallow water, a handful of sunbeds and a simple beach bar. One of the most unaffected family beaches in the Cyclades.",
       "name_el": "Παραλία Λιβάδι",
-      "desc_el": "Η πιο κοντινή παραλία στο χωριό — λίγα λεπτά με τα πόδια νότια. Λεπτή άμμος, κρυστάλλινα ρηχά νερά, μια χούφτα ξαπλώστρες και ένα απλό beach bar. Μία από τις πιο ανεπηρέαστες οικογενειακές παραλίες των Κυκλάδων.",
+      "desc_el": "Η μεγαλύτερη παραλία του νησιού, περίπου 1,5 χλμ. από το λιμάνι: 20 λεπτά με τα πόδια στον δρόμο για την Παναγιά. Λεπτή άμμος, κρυστάλλινα ρηχά νερά, μια χούφτα ξαπλώστρες και ένα απλό beach bar. Μία από τις πιο ανεπηρέαστες οικογενειακές παραλίες των Κυκλάδων.",
       "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Pub_Machyva_near_beach_Livadi%2C_Iraklia%2C_084774.jpg/1920px-Pub_Machyva_near_beach_Livadi%2C_Iraklia%2C_084774.jpg",
       "photo_credit": {
        "artist": "Zde",
@@ -133,9 +133,9 @@
       "type": "beach",
       "time": "15:00",
       "wiki": "https://www.google.com/maps/search/?api=1&query=36.83314,25.47432",
-      "desc": "The finest beach on Iraklia — a wild south-coast bay with fine pebbles and extraordinary water clarity. Reached by a 40-minute walking path from the village. No facilities, total peace.",
-      "name_el": "Παραλία Τουρκοπηγάδο",
-      "desc_el": "Η καλύτερη παραλία της Ηρακλειάς — ένας άγριος νότιος κόλπος με λεπτά βότσαλα και εξαιρετική διαύγεια νερού. Προσβάσιμη με 40λεπτη πεζοπορία από το χωριό. Χωρίς υποδομές, απόλυτη ηρεμία."
+      "desc": "A small, wild pebble cove on the southeast coast with very clear water. The road goes there through Panagia, about 15 to 20 minutes by car or scooter from the port; on foot it is a proper hike. No facilities, total peace.",
+      "name_el": "Παραλία Τουρκοπήγαδο",
+      "desc_el": "Ένας μικρός, άγριος βοτσαλωτός όρμος στη νοτιοανατολική ακτή με πολύ καθαρά νερά. Ο δρόμος φτάνει ως εκεί μέσω Παναγιάς, 15 με 20 λεπτά με αυτοκίνητο ή μηχανάκι από το λιμάνι· με τα πόδια είναι κανονική πεζοπορία. Χωρίς υποδομές, απόλυτη ηρεμία."
      },
      {
       "name": "Cave of Agios Ioannis",
@@ -144,9 +144,9 @@
       "type": "nature",
       "time": "17:00",
       "wiki": "https://www.google.com/maps/search/?api=1&query=36.8287,25.43671",
-      "desc": "The largest cave in the Cyclades — a two-chamber cave with stalactites, a chapel at the entrance, and remarkable acoustic properties. Access is only on foot from a trailhead near Panagia. Guided visits on August 29 (local feast day).",
+      "desc": "One of the largest caves in the Cyclades — two chambers with stalactites and a chapel at the entrance, which you enter almost crawling. The path starts at Panagia and takes about an hour each way; bring a torch and water. On the evening of 28 August the islanders walk up for the feast of Saint John and light the cave with candles.",
       "name_el": "Σπηλιά του Αγίου Ιωάννη",
-      "desc_el": "Η μεγαλύτερη σπηλιά των Κυκλάδων — σπηλιά δύο θαλάμων με σταλακτίτες, εκκλησάκι στην είσοδο, και αξιοθαύμαστες ακουστικές ιδιότητες. Η πρόσβαση είναι μόνο με τα πόδια από μονοπάτι κοντά στην Παναγιά. Ξεναγήσεις στις 29 Αυγούστου (τοπικό πανηγύρι)."
+      "desc_el": "Από τις μεγαλύτερες σπηλιές των Κυκλάδων — δύο θάλαμοι με σταλακτίτες και ένα εκκλησάκι στην είσοδο, που την περνάς σχεδόν μπουσουλώντας. Το μονοπάτι ξεκινά από την Παναγιά και θέλει περίπου μία ώρα πήγαινε και άλλη μία έλα· πάρε φακό και νερό. Το βράδυ της 28ης Αυγούστου οι ντόπιοι ανεβαίνουν για τη γιορτή του Αϊ-Γιάννη και φωτίζουν τη σπηλιά με κεριά."
      },
      {
       "name": "Departure or 2nd Night",
@@ -176,7 +176,7 @@
    }
   ],
   "title_el": "Πρόγραμμα 1 Ημέρας στην Ηρακλειά",
-  "subtitle_el": "Το χωριό του Αγίου Γεωργίου, η παραλία Λιβάδι, και η πεζοπορία στο Τουρκοπηγάδο."
+  "subtitle_el": "Το χωριό του Αγίου Γεωργίου, η παραλία Λιβάδι, ο όρμος στο Τουρκοπήγαδο και η σπηλιά πάνω από την Παναγιά."
  },
  "beaches": [
   {
@@ -186,17 +186,17 @@
    "type": "Fine pebble",
    "length": "150 m",
    "depth": "Medium — crystal clear water",
-   "facing": "South-facing — sheltered",
-   "facilities": "None — bring everything. 40-minute walk from the village.",
+   "facing": "Southeast-facing — sheltered from the meltemi",
+   "facilities": "None — bring everything. By road through Panagia, 15–20 minutes from the port.",
    "desc": "The finest beach on Iraklia — a remote south-coast bay reached only on foot. Fine pebbles, extraordinary water clarity, and no facilities of any kind. Among the most peaceful beaches in the entire Cyclades.",
    "commons": null,
    "lat": 36.83314,
    "lng": 25.47432,
-   "name_el": "Παραλία Τουρκοπηγάδο",
+   "name_el": "Παραλία Τουρκοπήγαδο",
    "type_el": "Λεπτά βότσαλα",
    "depth_el": "Μέτρια — κρυστάλλινα νερά",
-   "facing_el": "Νότια — προστατευμένη",
-   "facilities_el": "Καμία παροχή — πάρε ό,τι χρειάζεσαι. 40 λεπτά με τα πόδια από το χωριό.",
+   "facing_el": "Νοτιοανατολική — προστατευμένη από το μελτέμι",
+   "facilities_el": "Καμία παροχή — πάρε ό,τι χρειάζεσαι. Οδικώς μέσω Παναγιάς, 15–20 λεπτά από το λιμάνι.",
    "desc_el": "Η καλύτερη παραλία της Ηρακλειάς — ένας απομακρυσμένος νότιος κόλπος προσβάσιμος μόνο με τα πόδια. Λεπτά βότσαλα, εξαιρετική διαύγεια νερού, και καμία υποδομή. Ανάμεσα στις πιο ήσυχες παραλίες ολόκληρων των Κυκλάδων."
   },
   {
@@ -206,18 +206,18 @@
    "type": "Fine sand",
    "length": "300 m",
    "depth": "Shallow — family-friendly",
-   "facing": "Southeast-facing — sheltered",
-   "facilities": "Basic: simple beach bar, some sunbeds, short walk from village.",
-   "desc": "The village beach of Iraklia — fine sand, shallow water, a short walk from Agios Georgios. The easiest beach to combine with a ferry arrival, and better than most beaches on much more famous islands.",
+   "facing": "Northeast-facing — shallow, breezy when the meltemi is strong",
+   "facilities": "Basic: simple beach bar, some sunbeds, 20-minute walk from the port.",
+   "desc": "The main beach of Iraklia — long, fine sand, shallow water, 20 minutes on foot from Agios Georgios. The easiest beach to combine with a ferry arrival, and better than most beaches on much more famous islands.",
    "commons": null,
    "lat": 36.8512494,
    "lng": 25.4735245,
    "name_el": "Παραλία Λιβάδι",
    "type_el": "Λεπτή άμμος",
    "depth_el": "Ρηχή — οικογενειακή",
-   "facing_el": "Νοτιοανατολικά — προστατευμένη",
-   "facilities_el": "Στοιχειώδεις παροχές: απλό beach bar, μερικές ξαπλώστρες, λίγα λεπτά με τα πόδια από το χωριό.",
-   "desc_el": "Η παραλία του χωριού της Ηρακλειάς — λεπτή άμμος, ρηχά νερά, λίγα λεπτά με τα πόδια από τον Άγιο Γεώργιο. Η πιο εύκολη παραλία να συνδυαστεί με άφιξη πλοίου, και καλύτερη από τις περισσότερες παραλίες σε πολύ πιο διάσημα νησιά.",
+   "facing_el": "Βορειοανατολική — ρηχή, με αέρα όταν δυναμώνει το μελτέμι",
+   "facilities_el": "Στοιχειώδεις παροχές: απλό beach bar, μερικές ξαπλώστρες, 20 λεπτά με τα πόδια από το λιμάνι.",
+   "desc_el": "Η κύρια παραλία της Ηρακλειάς — μακριά, με λεπτή άμμο και ρηχά νερά, 20 λεπτά με τα πόδια από τον Άγιο Γεώργιο. Η πιο εύκολη παραλία να συνδυαστεί με άφιξη πλοίου, και καλύτερη από τις περισσότερες παραλίες σε πολύ πιο διάσημα νησιά.",
    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Pub_Machyva_near_beach_Livadi%2C_Iraklia%2C_084774.jpg/1920px-Pub_Machyva_near_beach_Livadi%2C_Iraklia%2C_084774.jpg",
    "photo_credit": {
     "artist": "Zde",
@@ -232,7 +232,7 @@
  "name_accusative_el": "Ηρακλειά",
  "gender_el": "f",
  "subtitle_el": "Το πιο ήσυχο από τις Μικρές Κυκλάδες — 140 κάτοικοι, μια σπηλιά, έρημες παραλίες",
- "intro_el": "Η Ηρακλειά είναι η πρώτη στάση του Express Σκοπελίτης νότια από τη Νάξο — ένα μικροσκοπικό νησί 140 κατοίκων με ένα μοναδικό λιμάνι, δύο μικρές παραλίες κοντά στο χωριό, και μια τρίτη (μία από τις καλύτερες των Κυκλάδων) προσβάσιμη μόνο με τα πόδια. Η Σπηλιά του Αγίου Ιωάννη είναι η μεγαλύτερη σπηλιά των Κυκλάδων. Το νησί δεν έχει σχεδόν καθόλου τουριστική ανάπτυξη: μια χούφτα δωμάτια, δύο ή τρεις ταβέρνες, χωρίς ξενοδοχεία. Για ταξιδιώτες που θέλουν την αυθεντική εμπειρία Μικρών Κυκλάδων χωρίς να ξοδέψουν ολόκληρη εβδομάδα.",
+ "intro_el": "Η Ηρακλειά είναι η πρώτη στάση του Express Σκοπελίτης νότια από τη Νάξο — ένα μικροσκοπικό νησί 140 κατοίκων με ένα λιμάνι, τον Άγιο Γεώργιο, ένα χωριό στην ενδοχώρα, την Παναγιά (Χώρα), 4 χλμ. πάνω στον μοναδικό δρόμο, μια μεγάλη αμμουδιά στο Λιβάδι και έναν μικρό βοτσαλωτό όρμο στο Τουρκοπήγαδο. Η Σπηλιά του Αγίου Ιωάννη είναι από τις μεγαλύτερες των Κυκλάδων. Η τουριστική ανάπτυξη είναι ελάχιστη: ενοικιαζόμενα δωμάτια, ένα-δυο μικρά ξενοδοχεία και λίγες ταβέρνες. Για ταξιδιώτες που θέλουν την αυθεντική εμπειρία Μικρών Κυκλάδων χωρίς να ξοδέψουν ολόκληρη εβδομάδα.",
  "getting_there": {
   "pills": [
    "⛵ Piraeus/Naxos",
@@ -255,13 +255,13 @@
  "suited_for": {
   "good": [
    "Travellers who want the Small Cyclades without giving them a full week — Iraklia is the first Skopelitis stop south of Naxos",
-   "Walkers who will earn a beach — Tourkopigado is 40 minutes on foot from the village, with no facilities of any kind",
-   "Anyone drawn to the Cave of Agios Ioannis, the largest cave in the Cyclades"
+   "Walkers — the path from Panagia up to the cave is an hour each way, and Livadi is waiting at the end of the day",
+   "Anyone drawn to the Cave of Agios Ioannis, one of the largest in the Cyclades"
   ],
   "good_el": [
    "Ταξιδιώτες που θέλουν τις Μικρές Κυκλάδες χωρίς να τους αφιερώσουν ολόκληρη βδομάδα — η Ηρακλειά είναι η πρώτη στάση του Σκοπελίτη νότια της Νάξου",
-   "Περιπατητές που κερδίζουν την παραλία τους — το Τουρκοπηγάδο θέλει 40 λεπτά με τα πόδια από το χωριό, χωρίς καμία παροχή",
-   "Όσους τραβά το σπήλαιο του Αγίου Ιωάννη, το μεγαλύτερο των Κυκλάδων"
+   "Περιπατητές — το μονοπάτι από την Παναγιά ως τη σπηλιά θέλει μία ώρα πήγαινε και μία έλα, και στο τέλος της μέρας περιμένει το Λιβάδι",
+   "Όσους τραβά το σπήλαιο του Αγίου Ιωάννη, από τα μεγαλύτερα των Κυκλάδων"
   ],
   "skip": [
    "If you want easy access — it is 7–9 hours direct from Piraeus, or a change at Naxos onto a small ferry",

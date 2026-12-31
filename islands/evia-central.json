@@ -66,7 +66,7 @@
    {
     "tag": "great",
     "why": "Eretria empty",
-    "why_el": "Πεζοπορία peak"
+    "why_el": "Ερέτρια χωρίς κόσμο"
    },
    {
     "tag": "ok",
@@ -156,8 +156,8 @@
    },
    {
     "day": 2,
-    "title": "Eretria & the Petrified Forest",
-    "title_el": "Ερέτρια & Απολιθωμένο Δάσος",
+    "title": "Eretria & a Wine Stop",
+    "title_el": "Ερέτρια & Στάση για Κρασί",
     "overnight": "Chalkida",
     "overnight_el": "Χαλκίδα",
     "drive_km": 80,
@@ -178,13 +178,13 @@
      },
      {
       "time": "15:30",
-      "name": "Folklore Museum of Chalkida (or Aliveri vineyards)",
+      "name": "Folklore Museum of Chalkida (or a winery visit)",
       "lat": 38.464,
       "lng": 23.594,
       "type": "museum",
-      "desc": "If museums: the Folklore Museum (in Chalkida) is small but excellent on Evia's textile traditions. If wine: drive 25min east to Aliveri's wineries (Lykos, Avantis) for tastings — Evia is an underrated wine region.",
-      "name_el": "Λαογραφικό Μουσείο Χαλκίδας (ή αμπελώνες Αλιβερίου)",
-      "desc_el": "Αν μουσεία: το Λαογραφικό (Χαλκίδα) μικρό αλλά εξαιρετικό για ευβοϊκή υφαντική. Αν κρασί: 25λ ανατολικά στα οινοποιεία Αλιβερίου (Λύκος, Avantis) για γευσιγνωσία — η Εύβοια είναι υποτιμημένη οινική περιοχή.",
+      "desc": "If museums: the Folklore Museum (in Chalkida) is small but excellent on Evia's textile traditions. If wine: Lykos is at Malakonta, 4.5 km west of Eretria, and Avantis at Mytikas, close to Chalkida. Book a tasting first — Evia is an underrated wine region.",
+      "name_el": "Λαογραφικό Μουσείο Χαλκίδας (ή επίσκεψη σε οινοποιείο)",
+      "desc_el": "Αν μουσεία: το Λαογραφικό (Χαλκίδα) μικρό αλλά εξαιρετικό για ευβοϊκή υφαντική. Αν κρασί: το κτήμα Λύκος είναι στη Μαλακώντα, 4,5 χλμ. δυτικά της Ερέτριας, και το Avantis στον Μύτικα, κοντά στη Χαλκίδα. Κλείσε πρώτα γευσιγνωσία — η Εύβοια είναι υποτιμημένη οινική περιοχή.",
       "wiki": "https://www.google.com/maps/place/?q=place_id:ChIJMRfZtE0WoRQRAgtbi0gAnbY",
       "photo": "https://res.cloudinary.com/dothbs5hs/image/upload/v1798281808/%CE%BB%CE%B1%CE%BF%CE%B3%CF%81%CE%B1%CF%86%CE%B9%CE%BA%CE%BF_zaqtkd.jpg",
       "photo_credit": null
@@ -208,7 +208,7 @@
       "area_el": "Χαλκίδα",
       "desc": "<a href=\"https://www.google.com/maps/search/Stavento+Chalkida\" target=\"_blank\" rel=\"noopener\">Stavento</a> is modern Greek on the strait — sit outside if the weather's kind.",
       "desc_el": "Το <a href=\"https://www.google.com/maps/search/Stavento+Chalkida\" target=\"_blank\" rel=\"noopener\">Stavento</a> είναι μοντέρνα ελληνική κουζίνα πάνω στον πορθμό — κάτσε έξω αν το επιτρέπει ο καιρός.",
-      "after": "Folklore Museum of Chalkida (or Aliveri vineyards)"
+      "after": "Folklore Museum of Chalkida (or a winery visit)"
      }
     ]
    },
@@ -377,14 +377,14 @@
  "getting_there": {
   "pills": [
    "🚗 Drive 1h from Athens",
-   "⛵ Agia Marina ferry 30min"
+   "⛵ Oropos–Eretria ferry 25min"
   ],
   "pills_el": [
    "🚗 Οδικώς 1h από Αθήνα",
-   "⛵ Πλοίο Αγίας Μαρίνας 30λ"
+   "⛵ Πλοίο Ωρωπός–Ερέτρια 25λ"
   ],
-  "summary": "The simplest entry to Evia. Drive from Athens to Chalkida in 1 hour over the bridge — no ferry needed. Alternatively, the Agia Marina ferry to Nea Styra (~30 min) shortcuts to the southern half if you're heading to Eretria first.",
-  "summary_el": "Η πιο απλή είσοδος στην Εύβοια. Οδικώς από Αθήνα στη Χαλκίδα σε 1 ώρα μέσω γέφυρας — δεν χρειάζεται πλοίο. Εναλλακτικά, το πλοίο Αγίας Μαρίνας προς Νέα Στύρα (~30λ) συντομεύει αν πας πρώτα Ερέτρια.",
+  "summary": "The simplest entry to Evia. Drive from Athens to Chalkida in 1 hour over the bridge — no ferry needed. If you're heading to Eretria first, take the ferry from Skala Oropou: 25 minutes, about every half hour in summer, and it carries cars. The Agia Marina–Nea Styra ferry suits the south of the island.",
+  "summary_el": "Η πιο απλή είσοδος στην Εύβοια. Οδικώς από Αθήνα στη Χαλκίδα σε 1 ώρα μέσω γέφυρας — δεν χρειάζεται πλοίο. Αν πας πρώτα στην Ερέτρια, πάρε το φεριμπότ από τη Σκάλα Ωρωπού: 25 λεπτά, περίπου κάθε μισή ώρα το καλοκαίρι, και παίρνει αυτοκίνητα. Το πλοίο Αγία Μαρίνα–Νέα Στύρα βολεύει για τον νότο του νησιού.",
   "tip": "If you've got time, take the old narrow Euripus bridge into Chalkida instead of the modern highway one — better arrival, same time.",
   "tip_el": "Αν έχεις χρόνο, πέρασε από την παλιά στενή γέφυρα του Ευρίπου, όχι τη μοντέρνα — καλύτερη άφιξη, ίδιος χρόνος."
  },
