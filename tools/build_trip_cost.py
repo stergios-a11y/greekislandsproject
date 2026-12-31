@@ -177,7 +177,7 @@ STR = {
         'empty_trip': 'Your route is empty — add an island below to start.',
         'departure': 'departure', 'back_to': 'back to', 'ferry_to': 'ferry to',
         'via_mainland': 'via mainland — no direct ferry likely', 'fly_hint': '✈ flying is often cheaper',
-        'ionian_gate': 'nearest mainland port (drive or KTEL bus from Athens)',
+        'ionian_gate': 'nearest mainland port (drive or KTEL bus from Athens)', 'far_port': 'drive or KTEL bus from Athens',
         'nights': 'nights', 'night': 'night', 'car': '🚗 car', 'boat_day': '⛵ boat day',
         'rooms_per_night': 'rooms', 'per_night': '/night',
         'carless_note': 'No car on {n} (car-reliant) — we price a central room so you can walk to things (+{p}%).',
@@ -260,7 +260,7 @@ STR = {
         'empty_trip': 'Η διαδρομή σου είναι άδεια — πρόσθεσε ένα νησί για να ξεκινήσεις.',
         'departure': 'αναχώρηση', 'back_to': 'επιστροφή', 'ferry_to': 'πλοίο προς',
         'via_mainland': 'μέσω στεριάς — μάλλον χωρίς απευθείας πλοίο', 'fly_hint': '✈ συχνά συμφέρει αεροπορικώς',
-        'ionian_gate': 'κοντινότερο λιμάνι στεριάς (οδικώς / ΚΤΕΛ από Αθήνα)',
+        'ionian_gate': 'κοντινότερο λιμάνι στεριάς (οδικώς / ΚΤΕΛ από Αθήνα)', 'far_port': 'οδικώς ή ΚΤΕΛ από Αθήνα',
         'nights': 'νύχτες', 'night': 'νύχτα', 'car': '🚗 αυτοκίνητο', 'boat_day': '⛵ ημέρα σκάφους',
         'rooms_per_night': 'δωμάτια', 'per_night': '/νύχτα',
         'carless_note': 'Χωρίς αυτοκίνητο στη {n} (το χρειάζεται) — υπολογίζουμε κεντρικό δωμάτιο για να πηγαίνεις παντού με τα πόδια (+{p}%).',
@@ -335,7 +335,7 @@ def render_page(lang, meta, data):
 
     # strings needed inside JS
     js_t = {k: t[k] for k in (
-        'departure', 'back_to', 'ferry_to', 'via_mainland', 'fly_hint', 'ionian_gate',
+        'departure', 'back_to', 'ferry_to', 'via_mainland', 'fly_hint', 'ionian_gate', 'far_port',
         'nights', 'night', 'car', 'boat_day', 'rooms_per_night', 'per_night', 'carless_note',
         'estimate', 'li_ferries', 'li_legs', 'li_pax', 'book_ferry', 'li_rooms', 'central', 'rooms_word', 'by_road', 'no_car_note', 'road_to', 'road_note', 'li_bus', 'via', 'est_fare',
         'li_car', 'days', 'book_car', 'li_fuel', 'li_boat', 'boat_rec', 'li_food', 'food_s',
@@ -737,7 +737,30 @@ const LOCAL_PORTS={{
   'evia-north':  {{f:[3,5],   en:'Arkitsa → Aidipsos',             el:'Αρκίτσα → Αιδηψός'}},
   'evia-central':{{f:[0,0],bus:9,   en:'by road (Chalkida bridge)',      el:'οδικώς (γέφυρα Χαλκίδας)'}},
   'evia-south':  {{f:[8,12],  en:'Rafina → Marmari',               el:'Ραφήνα → Μαρμάρι'}},
-  'lefkada':     {{f:[0,0],bus:37,   en:'by road (Lefkada causeway)',     el:'οδικώς (πλωτή γέφυρα Λευκάδας)'}}
+  'lefkada':     {{f:[0,0],bus:37,   en:'by road (Lefkada causeway)',     el:'οδικώς (πλωτή γέφυρα Λευκάδας)'}},
+  // Dec 2026: these used to be priced and labelled as Piraeus or Volos sailings.
+  // fly:1 = keep the 'flying is often cheaper' hint (a long way by boat, has an airport).
+  'kea':         {{f:[10,16], en:'Lavrio',                         el:'Λαύριο'}},
+  'andros':      {{f:[18,28], en:'Rafina',                         el:'Ραφήνα'}},
+  'tinos':       {{f:[25,45], en:'Rafina',                         el:'Ραφήνα'}},
+  'skyros':      {{f:[10,15], en:'Kymi (Evia)',                    el:'Κύμη (Εύβοια)'}},
+  'lemnos':      {{f:[23,45], fly:1, en:'Lavrio',                  el:'Λαύριο'}},
+  'agios-efstratios':{{f:[24,40], en:'Lavrio',                     el:'Λαύριο'}},
+  'salamis':     {{f:[1,2],   en:'Perama (Athens)',                el:'Πέραμα (Αθήνα)'}},
+  'gavdos':      {{f:[60,90], en:'Piraeus, via Chania and Chora Sfakion (bus included)', el:'Πειραιάς, μέσω Χανίων και Χώρας Σφακίων (μαζί με το λεωφορείο)'}},
+  // The Ionian had one flat €15–40 'nearest port' fare. far:1 adds 'drive or KTEL bus from Athens'.
+  'antikythera': {{f:[19,33], en:'Neapoli (Laconia), via Kythira', el:'Νεάπολη (Λακωνία), μέσω Κυθήρων'}},
+  'corfu':       {{f:[11,18], far:1, en:'Igoumenitsa',             el:'Ηγουμενίτσα'}},
+  'paxos':       {{f:[14,22], far:1, en:'Igoumenitsa',             el:'Ηγουμενίτσα'}},
+  'erikousa':    {{f:[19,34], far:1, en:'Igoumenitsa, via Corfu',  el:'Ηγουμενίτσα, μέσω Κέρκυρας'}},
+  'mathraki':    {{f:[22,36], far:1, en:'Igoumenitsa, via Corfu',  el:'Ηγουμενίτσα, μέσω Κέρκυρας'}},
+  'othonoi':     {{f:[22,36], far:1, en:'Igoumenitsa, via Corfu',  el:'Ηγουμενίτσα, μέσω Κέρκυρας'}},
+  'kefalonia':   {{f:[11,18], far:1, en:'Kyllini',                 el:'Κυλλήνη'}},
+  'zakynthos':   {{f:[9,15],  far:1, en:'Kyllini',                 el:'Κυλλήνη'}},
+  'ithaca':      {{f:[14,22], far:1, en:'Patras',                  el:'Πάτρα'}},
+  'meganisi':    {{f:[4,7],   far:1, en:'Nydri, Lefkada',          el:'Νυδρί Λευκάδας'}},
+  'kalamos':     {{f:[4,8],   far:1, en:'Mytikas',                 el:'Μύτικας'}},
+  'kastos':      {{f:[6,10],  far:1, en:'Mytikas',                 el:'Μύτικας'}}
 }};
 // A leg whose fare is zero is a road link (bridge/causeway): no ferry, no car
 // deck, no vehicle fee. Islands that do not admit visitors' cars: your car
@@ -753,16 +776,20 @@ function gateOf(k){{const g=ISL[k].g;
   if(g==='Sporades')return GATES.Volos;
   if(g==='Ionian')return null; // local mainland port, priced flat
   return GATES.Piraeus;}}
-// Ferry graph shared with the planner: cheapest fare path between two stops (≤3 boats).
+// Ferry graph shared with the planner: the direct boat when there is one, otherwise the cheapest
+// path (≤3 boats), counting €8 for each change of boat and €40 for a change back on the mainland.
+// Without that, Paros to Santorini was sent via Folegandros to save €3. Same rule in script.js (qzGraphFare).
+const change=n=>ISL[n]?8:40;
 const FADJ={{}};FG.forEach(([a,b,lo,hi])=>{{(FADJ[a]=FADJ[a]||[]).push([b,lo,hi]);(FADJ[b]=FADJ[b]||[]).push([a,lo,hi]);}});
 const pname=k=>ISL[k]?iname(k):(PORTN[k]?PORTN[k][LANG==='el'?1:0]:k);
 function graphFare(a,b){{
   if(!FADJ[a]||!FADJ[b])return null;
+  const d=FADJ[a].find(e=>e[0]===b);if(d)return{{f:[d[1],d[2]],via:null}};
   const q=[[a,0,0,[a],[0,0]]];
   while(q.length){{q.sort((x,y)=>x[1]-y[1]);const [n,c,h,path,f]=q.shift();
     if(n===b){{const via=path.slice(1,-1).map(pname);return{{f:f,via:via.length?via.join(', '):null}};}}
     if(h>=3)continue;
-    for(const [to,lo,hi] of FADJ[n]){{if(!path.includes(to))q.push([to,c+(lo+hi)/2,h+1,path.concat(to),[f[0]+lo,f[1]+hi]]);}}
+    for(const [to,lo,hi] of FADJ[n]){{if(!path.includes(to))q.push([to,c+(lo+hi)/2+(h?change(n):0),h+1,path.concat(to),[f[0]+lo,f[1]+hi]]);}}
   }}
   return null;
 }}
@@ -773,7 +800,7 @@ function legInfo(a,b){{
   const isl=a==='M'?b:a, other=a==='M'?a:b;
   if(a==='M'||b==='M'){{
     const k=a==='M'?b:a, lp=LOCAL_PORTS[k], gate=gateOf(k);
-    if(lp)return{{f:lp.f,label:lp[LANG],fly:false,road:isRoad(lp.f),bus:lp.bus||0}};
+    if(lp)return{{f:lp.f,label:lp[LANG]+(lp.far?' ('+T.far_port+')':''),fly:!!(lp.fly&&ISL[k].air),road:isRoad(lp.f),bus:lp.bus||0}};
     if(!gate)return{{f:[15,40],label:T.ionian_gate,fly:false}};
     const f=nmFare(haversine(gate,ISL[k]));
     const fly=ISL[k].air&&f[1]>=60;
@@ -813,7 +840,9 @@ const mid=f=>(f[0]+f[1])/2;
 // Own car on the ferry: vehicle fee ≈ 2.3× the passenger fare, clamped to
 // real-world car-deck pricing (short hop ≥ €25, long haul ≤ €130).
 const carFee=f=>isRoad(f)?0:Math.min(130,Math.max(25,mid(f)*2.3));
-const fareTxt=f=>isRoad(f)?'🚗 '+T.by_road:'€'+rnd(mid(f))+' pp';
+const PP=LANG==='el'?'/άτομο':' pp';
+// one leg, per person: whole euros under €20 (rounding to fives turned a €1.50 crossing into €0)
+const fareTxt=f=>isRoad(f)?'🚗 '+T.by_road:'€'+(mid(f)<20?Math.round(mid(f)):rnd(mid(f)))+PP;
 // ---- exact dates (optional): per-island check-in/out derived from nights ----
 const MKEYS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
 const isoD=d=>{{const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}};
@@ -949,10 +978,10 @@ function render(){{
   const first=state.trip[0].k,last=state.trip[state.trip.length-1].k;
   const flyIn=state.fly&&!state.own&&ISL[first].air,flyOut=state.fly&&!state.own&&ISL[last].air;
   if(flyIn){{
-    h+=`<div class="tc-leg"><span class="l">✈</span> ${{GATES.Piraeus[LANG].replace(/\s*\(.*\)/,'')}} (ATH) — ${{T.departure}}<span class="fp">€${{rnd(flightFare(first))}} pp</span></div>`;
+    h+=`<div class="tc-leg"><span class="l">✈</span> ${{GATES.Piraeus[LANG].replace(/\s*\(.*\)/,'')}} (ATH) — ${{T.departure}}<span class="fp">€${{rnd(flightFare(first))}}${{PP}}</span></div>`;
   }}else{{
     const dep=legInfo('M',first);
-    h+=`<div class="tc-leg"><span class="l">🛳</span> ${{dep.label||''}} — ${{T.departure}} ${{(dep.fly&&!state.own)?'<span class="hint">'+T.fly_hint+'</span>':''}}<span class="fp">${{(dep.road&&!state.own&&dep.bus)?'🚌 €'+dep.bus+' pp':fareTxt(dep.f)}}${{(state.own&&carFee(dep.f)&&!NO_CAR[first])?' + 🚗 €'+Math.round(carFee(dep.f)):''}}</span></div>`;
+    h+=`<div class="tc-leg"><span class="l">🛳</span> ${{dep.label||''}} — ${{T.departure}} ${{(dep.fly&&!state.own)?'<span class="hint">'+T.fly_hint+'</span>':''}}<span class="fp">${{(dep.road&&!state.own&&dep.bus)?'🚌 €'+dep.bus+PP:fareTxt(dep.f)}}${{(state.own&&carFee(dep.f)&&!NO_CAR[first])?' + 🚗 €'+Math.round(carFee(dep.f)):''}}</span></div>`;
   }}
   state.trip.forEach((t,i)=>{{
     const isl=ISL[t.k],rn=roomNight(t.k,i),ld=legDates(i);
@@ -972,20 +1001,20 @@ function render(){{
       <button class="tc-x" data-a="rm" data-i="${{i}}" title="${{T.remove}}">✕</button>
     </div>`;
     if(open){{h+=`<div class="tc-exp">
-      ${{isl.boat?`<div><button type="button" role="switch" aria-checked="${{t.b?'true':'false'}}" class="tc-sw ${{t.b?'on':''}}" data-a="boat" data-i="${{i}}"><span class="s" aria-hidden="true"></span> ${{LANG==='el'?(isl.boat.nel||T.boat_day):(isl.boat.n||T.boat_day)}}</button><span class="amt">€${{isl.boat.pp}} pp</span></div>`:''}}
+      ${{isl.boat?`<div><button type="button" role="switch" aria-checked="${{t.b?'true':'false'}}" class="tc-sw ${{t.b?'on':''}}" data-a="boat" data-i="${{i}}"><span class="s" aria-hidden="true"></span> ${{LANG==='el'?(isl.boat.nel||T.boat_day):(isl.boat.n||T.boat_day)}}</button><span class="amt">€${{isl.boat.pp}}${{PP}}</span></div>`:''}}
       <div>${{T.rooms_l}}<a href="${{bookUrl(i)}}" target="_blank" rel="noopener sponsored">${{T.see_prices}}</a></div>
       <div>${{T.guide_l.replace('{{isl}}',iname(t.k))}}<a href="${{guide}}">${{T.open_l}}</a></div></div>`;}}
     if(state.own&&NO_CAR[t.k])h+=`<div class="tc-warn">🚫 ${{T.no_car_note.replace('{{isl}}',iname(t.k))}}</div>`;
     if(!state.own&&!t.v&&isl.cn>=4&&isl.car)h+=`<div class="tc-warn">${{T.carless_note.replace('{{n}}',iname(t.k)).replace('{{p}}',Math.round((CFG.carless_central_premium-1)*100))}}</div>`;
     const next=state.trip[i+1];
     if(next){{const li=legInfo(t.k,next.k);
-      h+=li.road?`<div class="tc-leg"><span class="l">🚗</span> ${{T.road_to}} ${{iname(next.k)}} <small>(${{li.label}})</small><span class="fp">${{state.own?T.by_road:'🚌 €'+li.bus+' pp'}}</span></div>`:`<div class="tc-leg"><span class="l">⛴</span> ${{T.ferry_to}} ${{iname(next.k)}}${{li.label?' <small>('+li.label+')</small>':''}} ${{(li.fly&&!state.own)?'<span class="hint">'+T.fly_hint+'</span>':''}}<span class="fp">${{fareTxt(li.f)}}${{(state.own&&carFee(li.f)&&!NO_CAR[next.k]&&!NO_CAR[t.k])?' + 🚗 €'+Math.round(carFee(li.f)):''}}</span></div>`;}}
+      h+=li.road?`<div class="tc-leg"><span class="l">🚗</span> ${{T.road_to}} ${{iname(next.k)}} <small>(${{li.label}})</small><span class="fp">${{state.own?T.by_road:'🚌 €'+li.bus+PP}}</span></div>`:`<div class="tc-leg"><span class="l">⛴</span> ${{T.ferry_to}} ${{iname(next.k)}}${{li.label?' <small>('+li.label+')</small>':''}} ${{(li.fly&&!state.own)?'<span class="hint">'+T.fly_hint+'</span>':''}}<span class="fp">${{fareTxt(li.f)}}${{(state.own&&carFee(li.f)&&!NO_CAR[next.k]&&!NO_CAR[t.k])?' + 🚗 €'+Math.round(carFee(li.f)):''}}</span></div>`;}}
   }});
   if(flyOut){{
-    h+=`<div class="tc-leg"><span class="l">✈</span> ${{T.back_to}} ${{GATES.Piraeus[LANG].replace(/\s*\(.*\)/,'')}} (ATH)<span class="fp">€${{rnd(flightFare(last))}} pp</span></div>`;
+    h+=`<div class="tc-leg"><span class="l">✈</span> ${{T.back_to}} ${{GATES.Piraeus[LANG].replace(/\s*\(.*\)/,'')}} (ATH)<span class="fp">€${{rnd(flightFare(last))}}${{PP}}</span></div>`;
   }}else{{
     const ret=legInfo(last,'M');
-    h+=`<div class="tc-leg"><span class="l">🛳</span> ${{T.back_to}} ${{ret.label||''}}<span class="fp">${{(ret.road&&!state.own&&ret.bus)?'🚌 €'+ret.bus+' pp':fareTxt(ret.f)}}${{(state.own&&carFee(ret.f)&&!NO_CAR[last])?' + 🚗 €'+Math.round(carFee(ret.f)):''}}</span></div>`;
+    h+=`<div class="tc-leg"><span class="l">🛳</span> ${{T.back_to}} ${{ret.label||''}}<span class="fp">${{(ret.road&&!state.own&&ret.bus)?'🚌 €'+ret.bus+PP:fareTxt(ret.f)}}${{(state.own&&carFee(ret.f)&&!NO_CAR[last])?' + 🚗 €'+Math.round(carFee(ret.f)):''}}</span></div>`;
   }}
   if(PLAN_LEFT.length){{const nm=PLAN_LEFT.map(iname).join(', ');
     h=`<div class="tc-plan">ℹ️ <span>${{T.plan_sep.replace('{{isl}}','<b>'+nm+'</b>')}}</span><a href="?plan=${{PLAN_LEFT.join(',')}}">${{T.plan_other}}</a></div>`+h;}}
@@ -1012,7 +1041,7 @@ function render(){{
   legs.forEach(([a,b])=>{{fsum+=mid(legInfo(a,b).f)*state.pax;}});
   if(legs.length){{
     const portOf=k=>{{if(LOCAL_PORTS[k])return LOCAL_PORTS[k][LANG];const g=gateOf(k);return g?g[LANG]:T.ionian_gate_s;}};
-    const ports=[...new Set(legs.filter(([a,b])=>a==='M'||b==='M').map(([a,b])=>portOf(a==='M'?b:a)))];
+    const ports=[...new Set(legs.filter(([a,b])=>(a==='M'||b==='M')&&!legInfo(a,b).road).map(([a,b])=>portOf(a==='M'?b:a)))];
     const portsTxt=ports.length?`${{T.from_port}} ${{ports.join(' & ')}} · `:'';
     let fast=0;legs.forEach(([a,b])=>{{const l=legInfo(a,b);if(l.road)return;const m=mid(l.f);fast+=(m>=20?m*1.8:m)*state.pax;}});
     const fastTxt=(fast-fsum>=20)?'<br>⚡ '+T.fast_note.replace('{{x}}',eur(rnd(fast))):'';
@@ -1055,7 +1084,7 @@ function render(){{
   // food
   let msum=0;
   state.trip.forEach(t=>{{msum+=mealDay(t.k)*state.pax*t.n;}});
-  li+=line('🍴',T.li_food,`${{eur(Math.round(mealDay(first)))}} ${{T.food_s}}`,msum,null);
+  li+=line('🍴',T.li_food,`${{state.trip.length>1?'≈ ':''}}${{eur(Math.round(msum/(state.pax*nightsTotal)))}} ${{T.food_s}}`,msum,null);
   tot+=msum;
   // non-EU extras
   if(state.esim){{const esim=state.pax*18;li+=line('📶',T.li_esim,`${{state.pax}}× ${{T.esim_s}}<br>${{T.eu_roam}}`,esim,T.book_esim,'https://yesim.tech/country/greece/');tot+=esim;}}

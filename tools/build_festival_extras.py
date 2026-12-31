@@ -217,9 +217,9 @@ def build_month_hubs(fests, names):
             else:
                 _ev_en = 'event' if n == 1 else 'events'
                 title = f'Greek Island Festivals in {en} {yr}: {n} {_ev_en} & Dates'
-                desc = f'Every island festival and panigiri in {en}: dates, which island, and what to expect. {n} events across the Greek islands, updated for {yr}.'
+                desc = f'Every island festival and panigiri in {en}: dates, which island, and what to expect. {n} {_ev_en} across the Greek islands, updated for {yr}.'
                 h1 = f'Greek island festivals in {en}'
-                intro = f'{n} festivals and panigiria across the islands in {en} — with dates and a link to each island’s full guide. Movable feasts are pinned to {yr} dates.'
+                intro = f'{n} {"festival" if n == 1 else "festivals and panigiria"} across the islands in {en} — with dates and a link to each island’s full guide. Movable feasts are pinned to {yr} dates.'
             entries = '\n'.join(fest_entry(f, names, lang, mnum) for f in flist)
             html = (page_head(title, desc, path_en, path_el, lang)
                     + header_nav(lang, (path_en if is_el else path_el))

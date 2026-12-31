@@ -241,7 +241,7 @@ def render(key, data, meta, lang):
         chips.append(f'☀️ {L(lang, "Best", "Καλύτερα")} {months}')
     chips_html = ''.join(f'<span class="it-chip">{esc(c)}</span>' for c in chips)
     if beaches:
-        chips_html += f'<a class="it-chip it-chip-go" href="{guide}#sec-beaches">🏖 {len(beaches)} {L(lang, "beaches, ranked", "παραλίες, με κατάταξη")} →</a>'
+        chips_html += f'<a class="it-chip it-chip-go" href="{guide}#sec-beaches">🏖 {len(beaches)} {L(lang, "beach", "παραλία") if len(beaches) == 1 else L(lang, "beaches, ranked", "παραλίες, με κατάταξη")} →</a>'
 
     # sticky bar
     bar = ''.join(f'<a href="#day-{d["day"]}">{L(lang, "Day", "Μέρα")} {d["day"]}</a>' for d in days)

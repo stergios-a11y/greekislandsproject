@@ -8111,6 +8111,9 @@ html.dark .qz-save { background: #1F2530; border-color: #22C0E0; }
   .dh-panel #group-select { flex: 1 1 0; min-width: 0; }
   .dh-panel .mf-group { flex: 1.3 1 0; min-width: 0; height: 38px; border-radius: 10px; background: var(--primary-pale); padding-left: 4px; }
   .dh-panel .mf-group .filter-select { flex: 1; min-width: 0; background-color: transparent; }
+  /* A chosen region or month: this panel keeps its pale fields, so dark text and a ring (the bar's white-on-teal style left white on pale blue). */
+  .dh-panel .map-filterbar .filter-select.active { color: var(--primary-dark); box-shadow: inset 0 0 0 1.5px var(--primary); border-radius: 10px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6"><path d="M0 0l5 6 5-6z" fill="%23076880"/></svg>'); }
   .dh-panel .map-filterbar .vibe-filter-btn { flex: none; height: 38px; border-radius: 10px; padding: 0 15px; }
   .dh-panel .vibe-panel, #main-map .dh-panel .vibe-panel { position: static; transform: none; width: auto; margin: 12px -4px 0; padding: 12px 4px 4px;
     background: none; backdrop-filter: none; box-shadow: none; border-radius: 0; border-top: 1px solid var(--border); max-height: calc(100vh - 360px); overflow-y: auto; }
@@ -8167,6 +8170,7 @@ html.dark .qz-save { background: #1F2530; border-color: #22C0E0; }
   html.dark .dh-panel .bp-hero-search { border-color: #2E3644; }
   html.dark .dh-panel .map-filterbar .filter-select, html.dark .dh-panel .mf-group { background-color: #0A2A35; }
   html.dark .dh-panel .mf-group .filter-select { background-color: transparent; }
+  html.dark .dh-panel .map-filterbar .filter-select.active { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6"><path d="M0 0l5 6 5-6z" fill="%2360D8F0"/></svg>'); }
   html.dark .dh-chip, html.dark .dh-br .leaflet-control-scale, html.dark .dh-br .mf-layer-seg { background: #1F2530; }
   html.dark .dh-br .leaflet-control-scale-line { border-color: #EEF2F5; color: #EEF2F5; }
   html.dark .dh-chip { color: #60D8F0; }

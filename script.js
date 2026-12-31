@@ -102,6 +102,7 @@ function scoreToColor(s) {
 function fmt(n, d = 1) { return Number(n).toFixed(d); }
 function fmtNum(n) { return Number(n).toLocaleString(typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG === 'el' ? 'el-GR' : 'en-GB'); }
 function daysTxt(n) { return n + ' ' + t(n === 1 ? 'common.day' : 'common.days'); }
+function quizFitsTxt(n) { return n === 1 ? t('quiz.why.fits.one') : t('quiz.why.fits').replace('{n}', n); }
 
 /* ============================================================
    URL ROUTING
@@ -1014,12 +1015,11 @@ function setupLanguageToggle() {
         return;
       }
       track('lang_switch', { to: targetLang, from: CURRENT_LANG, view: (window.location.hash || '#map').slice(1) });
-      const currentHash = window.location.hash;
-      if (targetLang === 'el') {
-        window.location.href = '/el/' + currentHash;
-      } else {
-        window.location.href = '/' + currentHash;
-      }
+      // The page names its twin in the other language (hreflang), so a comparison
+      // stays on the same two islands instead of landing on the homepage.
+      const twin = document.querySelector(`link[rel="alternate"][hreflang="${targetLang}"]`);
+      const path = twin ? new URL(twin.href).pathname : (targetLang === 'el' ? '/el/' : '/');
+      window.location.href = path + window.location.hash;
     });
   });
 
@@ -2493,36 +2493,16 @@ async function renderIslandPage(key) {
     // %3A not ':' — a literal colon makes Cloudflare 301 to the encoded form,
     // which showed up as 200+ 'Page with redirect' URLs in Search Console.
     costBtn.href = `${CURRENT_LANG === 'el' ? '/el' : ''}/trip-cost/?i=${key}%3A${d}`;
-    costBtn.textContent = t('detail.tripcost').replace('{d}', d);
+    costBtn.textContent = d === 1 ? t('detail.tripcost.one') : t('detail.tripcost').replace('{d}', d);
     setCostPillHint(costBtn, key);
   }
   
-  // Set ferry booking link based on island
+  // Ferry tickets: the island's own page on Ferryhopper; no button where they have none
   const ferryBtn = document.getElementById('detail-ferry-btn');
   if (ferryBtn) {
-    // Map island keys to Ferryhopper URL slugs where they differ
-    const ferrySlugMap = {
-      'chania': 'chania', 'heraklion': 'heraklion', 'rethymno': 'rethymno',
-      'lasithi': 'agios-nikolaos', // Lasithi region -> Agios Nikolaos is closest
-      'lefkada': 'lefkada', 'kefalonia': 'kefalonia-sami',
-      'zakynthos': 'zakynthos', 'ithaca': 'ithaki',
-      'meganisi': 'meganisi', 'kythira': 'kythira', 'elafonisos': 'elafonisos',
-      'santorini': 'santorini', 'mykonos': 'mykonos', 'naxos': 'naxos',
-      'paros': 'paros', 'milos': 'milos', 'ios': 'ios',
-      'sifnos': 'sifnos', 'folegandros': 'folegandros', 'amorgos': 'amorgos',
-      'rhodes': 'rhodes', 'corfu': 'corfu',
-      'skiathos': 'skiathos', 'skopelos': 'skopelos', 'alonnisos': 'alonnisos',
-      'lesvos': 'mytilene', 'samos': 'samos', 'chios': 'chios', 'ikaria': 'ikaria',
-      'hydra': 'hydra', 'spetses': 'spetses', 'aegina': 'aegina',
-      'poros': 'poros', 'salamis': 'salamina',
-      'agios-efstratios': 'agios-efstratios', 'psara': 'psara',
-      'oinousses': 'oinousses', 'iraklia': 'iraklia',
-      'tinos': 'tinos', 'syros': 'syros', 'andros': 'andros', 'serifos': 'serifos',
-      'kythnos': 'kythnos', 'kea': 'kea-tzia', 'paxos': 'paxos',
-      'thasos': 'thassos', 'samothrace': 'samothraki', 'skyros': 'skyros'
-    };
-    const slug = ferrySlugMap[island.key] || island.key;
-    ferryBtn.href = `https://www.ferryhopper.com/en/ferries-to/${slug}`;
+    const url = ferryhopperUrl(key);
+    if (url) ferryBtn.href = url;
+    ferryBtn.style.display = url ? '' : 'none';
   }
 
   // Rent-a-car affiliate (DiscoverCars). Hidden on car-free / fully walkable islands
@@ -3110,7 +3090,7 @@ function _compactIslandMobile(root, key) {
     fold(sec, tx);
   });
   const loc = root.querySelector('.local-section');
-  if (loc) fold(loc, [...loc.querySelectorAll('.local-heading')].map(h => h.textContent.replace(/^\W+/u, '').trim()).join(' · '));
+  if (loc) fold(loc, [...loc.querySelectorAll('.local-heading')].map(h => h.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim()).join(' · '));
 }
 
 function buildIslandPage(data, key) {
@@ -5502,13 +5482,21 @@ const FERRY_VISUAL_EDGE_SET = buildVisualEdgeSet();
 
 /* MAINLAND_PORTS: moved to markets/greece/ferries.json — served via market-data.js. */
 
-// Ferryhopper slug conversions (some islands have non-obvious slugs there)
+// A place's page on Ferryhopper is ferries/greece/<slug>, the slug being our own key unless
+// ferries.json (ferryhopper_slugs) gives another one, a full path (has a '/'), or null = no page.
+// Checked Dec 2026: an unknown slug there opens a generic list, not an error, so test new ones by eye.
 /* FERRYHOPPER_SLUGS: moved to markets/greece/ferries.json — served via market-data.js. */
-function ferryhopperSlug(key) {
-  return FERRYHOPPER_SLUGS[key] || key;
+function ferryhopperPath(path) {
+  return `https://www.ferryhopper.com/${CURRENT_LANG === 'el' ? 'el' : 'en'}/${path}`;
 }
+function ferryhopperUrl(key) {
+  const s = key in FERRYHOPPER_SLUGS ? FERRYHOPPER_SLUGS[key] : key;
+  return s ? ferryhopperPath(s.includes('/') ? s : `ferries/greece/${s}`) : '';
+}
+// Planner button: the page of the trip's island end (the destination when both ends are islands).
 function ferryhopperRouteUrl(fromKey, toKey) {
-  return `https://www.ferryhopper.com/en/ferries/${ferryhopperSlug(fromKey)}/${ferryhopperSlug(toKey)}`;
+  const [first, second] = !ISLANDS_DATA[toKey] && ISLANDS_DATA[fromKey] ? [fromKey, toKey] : [toKey, fromKey];
+  return ferryhopperUrl(first) || ferryhopperUrl(second) || ferryhopperPath('');
 }
 
 // Build adjacency map for pathfinding (each edge stored with explicit `to`)
@@ -5518,9 +5506,9 @@ function buildFerryAdj() {
     if (!adj[e.a]) adj[e.a] = [];
     if (!adj[e.b]) adj[e.b] = [];
     // forward: a → b
-    adj[e.a].push({ to: e.b, dur: e.dur, freq: e.freq, plo: e.plo, phi: e.phi, note: e.note });
+    adj[e.a].push({ to: e.b, dur: e.dur, freq: e.freq, plo: e.plo, phi: e.phi, note: e.note, note_el: e.note_el });
     // reverse: b → a
-    adj[e.b].push({ to: e.a, dur: e.dur, freq: e.freq, plo: e.plo, phi: e.phi, note: e.note });
+    adj[e.b].push({ to: e.a, dur: e.dur, freq: e.freq, plo: e.plo, phi: e.phi, note: e.note, note_el: e.note_el });
   });
   return adj;
 }
@@ -5738,7 +5726,7 @@ function runPlannerSearch() {
         <span class="planner-hop-freq planner-freq-${h.freq}">${freqLabel}</span>
         <span class="planner-hop-price">€${h.plo}–${h.phi}</span>
       </div>
-      <div class="planner-hop-note">${h.note}</div>
+      <div class="planner-hop-note">${pickLang(h, 'note')}</div>
     </div>`;
   }).join('');
 
@@ -5873,7 +5861,7 @@ function renderFerryMap() {
   if (!mapEl) return;
   if (!FERRY_SEA_PATHS && !_ferrySeaLoading) {
     _ferrySeaLoading = true;
-    fetch('/ferry-paths.json?v=7').then(r => r.ok ? r.json() : null)
+    fetch('/ferry-paths.json?v=8').then(r => r.ok ? r.json() : null)
       .then(j => { if (j) { FERRY_SEA_PATHS = j; renderFerryMap(); } }).catch(() => {});
   }
 
@@ -5948,7 +5936,7 @@ function renderFerryMap() {
     const toName   = ferryPortDisplayName(edge.b);
     return `<strong>${fromName} ↔ ${toName}</strong><br>` +
       `<span style="font-size:11px;color:var(--ink-3)">⏱ ${formatDuration(edge.dur)} · ${t(`planner.freq.${edge.freq}`)} · €${edge.plo}–${edge.phi}</span><br>` +
-      `<span style="font-size:11px;color:var(--ink-3)">${edge.note}</span>`;
+      `<span style="font-size:11px;color:var(--ink-3)">${pickLang(edge, 'note')}</span>`;
   };
   const drawEdge = (edge) => {
     const coords = segCoords(edge.a, edge.b, 12);
@@ -6131,13 +6119,14 @@ function updateFerryFocusBanner() {
   const isIsland = !!ISLANDS_DATA[FERRY_FOCUS_PORT];
   const directEdges = (FERRY_ADJ[FERRY_FOCUS_PORT] || []).filter(e => FERRY_MAP_FILTERS.has(e.freq));
   const countLabel = directEdges.length === 1
-    ? t('hopping.focus.one')
+    ? `1 ${t('hopping.focus.one')}`
     : `${directEdges.length} ${t('hopping.focus.many')}`;
   const guideBtn = isIsland
     ? `<button class="ferry-focus-btn" onclick="navigateTo('island', '${FERRY_FOCUS_PORT}')">${t('hopping.focus.guide')}</button>`
     : '';
-  const bookBtn = isIsland
-    ? `<a class="ferry-focus-btn" href="https://www.ferryhopper.com/en/ferries-to/${ferryhopperSlug(FERRY_FOCUS_PORT)}" target="_blank" rel="noopener">${t('detail.bookferry')}</a>`
+  const bookUrl = isIsland ? ferryhopperUrl(FERRY_FOCUS_PORT) : '';
+  const bookBtn = bookUrl
+    ? `<a class="ferry-focus-btn" href="${bookUrl}" target="_blank" rel="noopener">${t('detail.bookferry')}</a>`
     : '';
   banner.innerHTML = `
     <div class="ferry-focus-text">
@@ -6372,8 +6361,8 @@ function renderInternationalList() {
     const stars = Array.from({length: 5}, (_, i) =>
       `<span class="intl-star ${i < rating ? 'on' : ''}">★</span>`
     ).join('');
-    // Ferryhopper search-URL pattern (works as search prefill)
-    const ferryhopperUrl = `https://www.ferryhopper.com/en/ferry-routes/direct/${r.from}-${r.to}`;
+    // The route's own Ferryhopper page (ferries.json); without one, the island's page
+    const scheduleUrl = r.ferryhopper ? ferryhopperPath(r.ferryhopper) : ferryhopperUrl(r.from);
     return `
       <div class="intl-route-card">
         <div class="intl-route-header">
@@ -6400,7 +6389,7 @@ function renderInternationalList() {
         </div>
         <div class="intl-route-footer">
           <p class="intl-route-note">${pickLang(r, 'note')}</p>
-          <a class="intl-schedule-btn" href="${ferryhopperUrl}" target="_blank" rel="noopener">🗓 ${t('international.schedule.btn')}</a>
+          <a class="intl-schedule-btn" href="${scheduleUrl}" target="_blank" rel="noopener">🗓 ${t('international.schedule.btn')}</a>
         </div>
       </div>
     `;
@@ -6954,7 +6943,9 @@ const QZ_MONTH = ['may', 'jul', 'sep', 'oct'];
 const QZ_LANDMASS = { chania: 'crete', rethymno: 'crete', heraklion: 'crete', lasithi: 'crete',
   'evia-north': 'evia', 'evia-central': 'evia', 'evia-south': 'evia' };   // keep in step with market.json landmasses
 const QZ_LOCAL = { elafonisos: [1, 2], kythira: [12, 18], ammouliani: [3, 5], thasos: [4, 7], samothrace: [12, 18], 'evia-north': [3, 5],
-  'evia-central': [0, 0, 9], 'evia-south': [8, 12], lefkada: [0, 0, 37] };  // LOCAL_PORTS in build_trip_cost.py: [lo, hi, bus]
+  'evia-central': [0, 0, 9], 'evia-south': [8, 12], lefkada: [0, 0, 37], kea: [10, 16], andros: [18, 28], tinos: [25, 45], skyros: [10, 15],
+  lemnos: [23, 45], 'agios-efstratios': [24, 40], salamis: [1, 2], gavdos: [60, 90], antikythera: [19, 33], corfu: [11, 18], paxos: [14, 22],
+  erikousa: [19, 34], mathraki: [22, 36], othonoi: [22, 36], kefalonia: [11, 18], zakynthos: [9, 15], ithaca: [14, 22], meganisi: [4, 7], kalamos: [4, 8], kastos: [6, 10] };  // LOCAL_PORTS in build_trip_cost.py: [lo, hi, bus]
 // grouped for browsing only: no ferry network with the rest of their group (LOOSE in build_trip_cost.py)
 const QZ_LOOSE = { thasos: 1, samothrace: 1, ammouliani: 1, elafonisos: 1, kythira: 1, antikythera: 1 };
 const QZ_NO_CAR = { hydra: 1, spetses: 1 };
@@ -6975,12 +6966,15 @@ const qzRnd = n => n < 100 ? Math.round(n / 5) * 5 : Math.round(n / 10) * 10;
 function qzGate(k) { const g = ISLANDS_DATA[k].island_group; return g === 'Sporades' ? QZ_GATES.Volos : g === 'Ionian' ? null : QZ_GATES.Piraeus; }
 function qzGraphFare(a, b) {
   if (!FERRY_ADJ[a] || !FERRY_ADJ[b]) return null;
+  const direct = FERRY_ADJ[a].find(e => e.to === b);
+  if (direct) return [direct.plo, direct.phi];
+  const change = k => ISLANDS_DATA[k] ? 8 : 40;   // a change of boat, or one back on the mainland (graphFare in build_trip_cost.py)
   const q = [[a, 0, 0, [a], [0, 0]]];
   while (q.length) {
     q.sort((x, y) => x[1] - y[1]); const [n, c, h, path, f] = q.shift();
     if (n === b) return f;
     if (h >= 3) continue;
-    for (const e of FERRY_ADJ[n]) if (!path.includes(e.to)) q.push([e.to, c + (e.plo + e.phi) / 2, h + 1, path.concat(e.to), [f[0] + e.plo, f[1] + e.phi]]);
+    for (const e of FERRY_ADJ[n]) if (!path.includes(e.to)) q.push([e.to, c + (e.plo + e.phi) / 2 + (h ? change(n) : 0), h + 1, path.concat(e.to), [f[0] + e.plo, f[1] + e.phi]]);
   }
   return null;
 }
@@ -7247,7 +7241,7 @@ function computeQuizResults() {
     if (budgetMod > 0 && island.afford >= 4 && priority !== 'afford') reasons.push(t('quiz.why.affordable'));
     if (scenePref >= 2 && island.pop < 5000 && priority !== 'nature') reasons.push(t('quiz.why.lowcrowds'));
     if (scenePref === 0 && island.night >= 4.5 && priority !== 'night') reasons.push(t('quiz.why.scene'));
-    if (tripDays !== undefined && island.days && island.days <= tripDays) reasons.push(t('quiz.why.fits').replace('{n}', island.days));
+    if (tripDays !== undefined && island.days && island.days <= tripDays) reasons.push(quizFitsTxt(island.days));
     if (seasonIdx !== undefined && WTV_TAGS[island.key]) {
       const months = seasonMonths[seasonIdx] || [];
       const allPerfect = months.every(mi => WTV_TAGS[island.key][mi] === 3);
@@ -7299,7 +7293,7 @@ function computeQuizResults() {
     }
     const nts = S.nights, dd = D.days || isl.days;
     if (nts && dd) {
-      if (dd <= nts) ok.push(t('quiz.why.fits').replace('{n}', dd));
+      if (dd <= nts) ok.push(quizFitsTxt(dd));
       else if (dd >= nts + 2) bad.push({ stay: 1, sev: 1, txt: qzL(`it deserves ${dd} days; you have ${nts} nights`, `θέλει ${dd} μέρες· έχεις ${nts} νύχτες`),
         sub: qzL('Pick one area and skip the far side.', 'Διάλεξε μία περιοχή και άφησε την άλλη άκρη.'), short: qzL(`best with ${dd} days`, `ιδανικά ${dd} μέρες`),
         need: qzL(`Fits ${nts} nights?`, `Για ${nts} νύχτες;`), test: s => (ISLANDS_DATA[s.key].days || 9) <= nts + 1 });

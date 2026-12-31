@@ -93,7 +93,7 @@ def gen_with_article(key, name_el):
     g = GEN_EL.get(key)
     if not g:
         return ''
-    if g.endswith('ων'):
+    if g.endswith(('ων', 'ών')):   # Κυθήρων, but also Παξών, Ψαρών, Σπετσών, Λειψών
         art = 'των'
     elif key in _MASC or name_el.endswith(('ο', 'ι')):
         art = 'του'
@@ -874,18 +874,20 @@ def build_islands(flat, names, heroes):
                                          f.get('type') == 'panigiri', f.get('confidence') == 'high', len(f.get('desc', ''))))
             if is_el:
                 gen = GEN_EL.get(k) or ''
-                title = (f'Πανηγύρια {gen} {SEASON_YEAR}: {n} {"γιορτή" if n == 1 else "γιορτές"} με ημερομηνίες & χωριά' if gen
-                         else f'Πανηγύρια & γιορτές — {nm} {SEASON_YEAR}: {n} με ημερομηνίες & χωριά')
-                desc = (f'Όλα τα πανηγύρια και οι γιορτές {gen_with_article(k, nm) or ("στο νησί " + nm)} για το {SEASON_YEAR}: {n} καταχωρήσεις με ημερομηνία, '
+                title = (f'Πανηγύρια {gen} {SEASON_YEAR}: {n} {"γιορτή με ημερομηνία & χωριό" if n == 1 else "γιορτές με ημερομηνίες & χωριά"}' if gen
+                         else f'Πανηγύρια & γιορτές — {nm} {SEASON_YEAR}: {"ημερομηνία & χωριό" if n == 1 else f"{n} με ημερομηνίες & χωριά"}')
+                desc = (f'Όλα τα πανηγύρια και οι γιορτές {gen_with_article(k, nm) or ("στο νησί " + nm)} για το {SEASON_YEAR}: {n} {"καταχώρηση" if n == 1 else "καταχωρήσεις"} με ημερομηνία, '
                         f'χωριό και τι γίνεται, {span}.')
                 h1 = f'Πανηγύρια &amp; γιορτές: {esc(nm)} {SEASON_YEAR}'
-                lede = (f'{n} πανηγύρια και γιορτές, {span}' + (f', σε {len(villages)} χωριά' if len(villages) > 1 else '') +
+                lede = (f'Μία γιορτή, {span}: {esc(big.get("name_el") or big["name"])} ({esc(big["when_el"])}).' + ('' if 'approx' in (big.get('date') or {}) else f' Η ημερομηνία είναι υπολογισμένη για το {SEASON_YEAR}.') if n == 1 else
+                        f'{n} πανηγύρια και γιορτές, {span}' + (f', σε {len(villages)} χωριά' if len(villages) > 1 else '') +
                         f'. Το μεγάλο: {esc(big.get("name_el") or big["name"])} ({esc(big["when_el"])}). Οι ημερομηνίες είναι υπολογισμένες για το {SEASON_YEAR}.')
             else:
-                title = f'{nm} Festivals {SEASON_YEAR}: {n} {"Panigiri" if n == 1 else "Panigiria"} with Dates & Villages'
-                desc = f'Every panigiri and festival on {nm} in {SEASON_YEAR}: {n} entries with date, village and what happens, {span}.'
+                title = f'{nm} Festivals {SEASON_YEAR}: {n} {"Panigiri with Date & Village" if n == 1 else "Panigiria with Dates & Villages"}'
+                desc = f'Every panigiri and festival on {nm} in {SEASON_YEAR}: {n} {"entry" if n == 1 else "entries"} with date, village and what happens, {span}.'
                 h1 = f'{esc(nm)} festivals &amp; panigiria, {SEASON_YEAR}'
-                lede = (f'{n} feasts and festivals, {span}' + (f', across {len(villages)} villages' if len(villages) > 1 else '') +
+                lede = (f'One feast, {span}: {esc(big["name"])} ({esc(big["when_en"])}).' + ('' if 'approx' in (big.get('date') or {}) else f' The date is computed for {SEASON_YEAR}.') if n == 1 else
+                        f'{n} feasts and festivals, {span}' + (f', across {len(villages)} villages' if len(villages) > 1 else '') +
                         f'. The big one: {esc(big["name"])} ({esc(big["when_en"])}). Dates are computed for {SEASON_YEAR}.')
             fc = focus(k, lang)
             if fc:

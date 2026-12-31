@@ -758,7 +758,10 @@ def festivals_page_link(key, lang):
     if not n:
         return ''
     href = ('/el' if lang == 'el' else '') + f'/festivals/{key}/'
-    label = f'Όλα τα {n} πανηγύρια & γιορτές, με ημερομηνίες →' if lang == 'el' else f'All {n} festivals & panigiria, with dates →'
+    if n == 1:
+        label = 'Η γιορτή του νησιού, με ημερομηνία →' if lang == 'el' else 'The island’s festival, with its date →'
+    else:
+        label = f'Όλα τα {n} πανηγύρια & γιορτές, με ημερομηνίες →' if lang == 'el' else f'All {n} festivals & panigiria, with dates →'
     return f'<p class="seo-local-more"><a href="{href}">{label}</a></p>'
 
 
@@ -1131,6 +1134,7 @@ def build_structured_data(key, data, meta, lang='en'):
     intro_plain = strip_html(intro)
     # Pull the last-modified date from git log (or mtime fallback)
     last_modified = file_lastmod(ISLANDS_DIR / f'{key}.json')
+    _nd = len((data.get("itinerary") or {}).get("days") or [])
 
     destination = {
         "@context": "https://schema.org",
@@ -1149,8 +1153,8 @@ def build_structured_data(key, data, meta, lang='en'):
         },
         "hasPart": {
             "@type": "TouristTrip",
-            "name": (f'{name} in {len((data.get("itinerary") or {}).get("days") or [])} days' if lang == 'en'
-                     else f'{name}: πρόγραμμα {len((data.get("itinerary") or {}).get("days") or [])} ημερών'),
+            "name": (f'{name} in {_nd} day{"" if _nd == 1 else "s"}' if lang == 'en'
+                     else f'{name}: πρόγραμμα {_nd} {"ημέρας" if _nd == 1 else "ημερών"}'),
             "url": (f'{SITE_URL}/island/{key}/itinerary/' if lang == 'en' else f'{SITE_URL}/el/island/{key}/programma/'),
         },
     }
@@ -2069,8 +2073,12 @@ _GATES = {'Piraeus': (37.942, 23.646), 'Volos': (39.362, 22.942)}
 # Islands with their own mainland port (no Piraeus/Volos sailing) — keep in
 # step with LOCAL_PORTS in tools/build_trip_cost.py.
 _LOCAL_PORT_FARES = {'elafonisos': (1, 2), 'kythira': (12, 18), 'ammouliani': (3, 5), 'thasos': (4, 7), 'samothrace': (12, 18),
-                     'evia-north': (3, 5), 'evia-central': (0, 0), 'evia-south': (8, 12),
-                     'lefkada': (0, 0)}   # causeway: by road, no ferry
+                     'evia-north': (3, 5), 'evia-central': (0, 0, 9), 'evia-south': (8, 12),
+                     'lefkada': (0, 0, 37),   # causeway: by road, no ferry (third figure = the bus)
+                     'kea': (10, 16), 'andros': (18, 28), 'tinos': (25, 45), 'skyros': (10, 15), 'lemnos': (23, 45),
+                     'agios-efstratios': (24, 40), 'salamis': (1, 2), 'gavdos': (60, 90), 'antikythera': (19, 33),
+                     'corfu': (11, 18), 'paxos': (14, 22), 'erikousa': (19, 34), 'mathraki': (22, 36), 'othonoi': (22, 36),
+                     'kefalonia': (11, 18), 'zakynthos': (9, 15), 'ithaca': (14, 22), 'meganisi': (4, 7), 'kalamos': (4, 8), 'kastos': (6, 10)}
 
 
 def _haversine(a, b):
@@ -2091,8 +2099,8 @@ def _nm_fare_mid(km):
 
 
 def _rnd(n):
-    """Mirrors rnd() in the calculator."""
-    return round(n / 5) * 5 if n < 100 else round(n / 10) * 10
+    """Mirrors rnd() in the calculator: JS rounds halves up, Python's round() to even."""
+    return math.floor(n / 5 + 0.5) * 5 if n < 100 else math.floor(n / 10 + 0.5) * 10
 
 
 def cost_hint(key, meta):
@@ -2113,8 +2121,8 @@ def cost_hint(key, meta):
     # Mirrors LOCAL_PORTS / gateOf() in build_trip_cost.py.
     g = meta.get('group') or ''
     if key in _LOCAL_PORT_FARES:
-        lo_, hi_ = _LOCAL_PORT_FARES[key]
-        leg = (lo_ + hi_) / 2.0
+        lo_, hi_, *bus_ = _LOCAL_PORT_FARES[key]
+        leg = (lo_ + hi_) / 2.0 + sum(bus_)
     elif g == 'Ionian':
         leg = (15 + 40) / 2.0
     else:
@@ -2138,16 +2146,16 @@ def cost_pill_html(key, meta, lang):
     href = f"{'/el' if lang == 'el' else ''}/trip-cost/?i={key}%3A{d0}"
     onclick = f"track('cost_click',{{island:'{key}'}})"
     if not h:
-        label = (f'💶 Κόστος για {d0} μέρες' if lang == 'el' else f'💶 Cost for {d0} days')
+        label = (f'💶 Κόστος για {d0} {"μέρα" if d0 == 1 else "μέρες"}' if lang == 'el' else f'💶 Cost for {d0} day{"" if d0 == 1 else "s"}')
         return f'<a class="cost-btn" id="detail-cost-btn" href="{href}" onclick="{onclick}">{label}</a>'
     if lang == 'el':
         days = '1 μέρα' if h['d'] == 1 else f"{h['d']} μέρες"
         label = f"💶 ≈ €{_fmt_eur(h['total'], 'el')} · {days} για 2 →"
-        title = 'Ιούνιος, μεσαία κατηγορία, 2 άτομα, με πλοίο από τον Πειραιά — άλλαξέ τα στον υπολογιστή'
+        title = 'Ιούνιος, μεσαία κατηγορία, 2 άτομα, μαζί με τη μετάβαση — άλλαξέ τα στον υπολογιστή'
     else:
         days = '1 day' if h['d'] == 1 else f"{h['d']} days"
         label = f"💶 ≈ €{_fmt_eur(h['total'], 'en')} · {days} for 2 →"
-        title = 'June, mid-range, 2 people, ferry from Piraeus — change any of it in the calculator'
+        title = 'June, mid-range, 2 people, getting there included — change any of it in the calculator'
     return (f'<a class="cost-btn" id="detail-cost-btn" href="{href}" title="{title}" '
             f'onclick="{onclick}" data-total="{h["total"]}" data-d="{h["d"]}">{label}</a>')
 
@@ -2556,8 +2564,8 @@ def render_page(key, data, meta, lang='en'):
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="{asset_prefix}market-data.js?v={_market.version()}"></script>
-<script src="{asset_prefix}i18n.js?v=66"></script>
-<script src="{asset_prefix}script.js?v=221"></script>
+<script src="{asset_prefix}i18n.js?v=67"></script>
+<script src="{asset_prefix}script.js?v=222"></script>
 <script>
   // Static-page hydration handoff: once script.js loads and renderIslandPage
   // populates view-detail, hide the SEO fallback and show view-detail.
@@ -2670,67 +2678,73 @@ def _intl_section(intl, lang, island_link):
 
 
 def generate_ferries_page(island_keys):
-    """Build a static ferries hub page (EN + EL) at /ferries/index.html.
+    """Static ferries hub (EN + EL) at /ferries/: every island of the guide, under the
+    port its boats leave from.
 
-    Pulls the FERRY_GRAPH array out of script.js by regex — single source of
-    truth, no data duplication. Builds a sortable table of all ferry routes
-    departing from each mainland port (Piraeus, Rafina, Lavrio, Patras, etc.).
+    Same graph as the app's planner (markets/<market>/ferries.json). Sections: ports
+    with several routes, the one-route mainland ports together, islands reached only
+    from another island, places reached by road, and the crossings to other countries.
 
     Why static HTML rather than another SPA view: this page targets generic
     queries like "ferries from Athens to Greek islands" and needs to be a
     real indexable URL, not a `#hash`. Same approach as /festivals/.
     """
-    # Route graph from the market's ferries.json (same entries the app's planner uses).
-    routes = [{'a': e['a'], 'b': e['b'], 'dur': int(e['dur']), 'freq': e['freq'],
-               'plo': int(e['plo']), 'phi': int(e['phi']), 'note': e.get('note') or ''}
-              for e in _market.ferries().get('graph', [])
-              if all(k in e for k in ('a', 'b', 'dur', 'freq', 'plo', 'phi'))]
+    _f = _market.ferries()
+    routes = [e for e in _f.get('graph', []) if all(k in e for k in ('a', 'b', 'dur', 'freq', 'plo', 'phi'))]
     if not routes:
         print('  ⚠  FERRY_GRAPH parsed empty — skipping ferries page')
         return 0
-
-    # Pull a mapping of island-key → display name from ISLANDS_DATA (also in script.js).
-    # Quick-and-dirty: regex out each `"key": { name:"Name", ...`.
     name_map = {k: d.get('name', k) for k, d in _market.destinations().items()}
-
-    # Hand-curated mainland-port labels (these aren't in ISLANDS_DATA — they're departure ports)
-    PORT_LABELS = {
-        'piraeus':  {'en': 'Piraeus',  'el': 'Πειραιάς'},
-        'rafina':   {'en': 'Rafina',   'el': 'Ραφήνα'},
-        'lavrio':   {'en': 'Lavrio',   'el': 'Λαύριο'},
-        'patras':   {'en': 'Patras',   'el': 'Πάτρα'},
-        'kyllini':  {'en': 'Kyllini',  'el': 'Κυλλήνη'},
-        'igoumenitsa': {'en': 'Igoumenitsa', 'el': 'Ηγουμενίτσα'},
-        'alexandroupoli': {'en': 'Alexandroupoli', 'el': 'Αλεξανδρούπολη'},
-        'kavala':   {'en': 'Kavala',   'el': 'Καβάλα'},
-        'volos':    {'en': 'Volos',    'el': 'Βόλος'},
-        'agios-konstantinos': {'en': 'Agios Konstantinos', 'el': 'Άγιος Κωνσταντίνος'},
-        'thessaloniki': {'en': 'Thessaloniki', 'el': 'Θεσσαλονίκη'},
-        'neapoli':  {'en': 'Neapoli (Voion)', 'el': 'Νεάπολη (Βοιών)'},
-        'gythio':   {'en': 'Gythio',   'el': 'Γύθειο'},
-        'pounta':   {'en': 'Pounta',   'el': 'Πούντα'},
-        'perama':   {'en': 'Perama',   'el': 'Πέραμα'},
+    ports = _f.get('mainland_ports', {})
+    # Fuller names than the map's own labels, where a reader needs the region
+    PORT_NAME = {
+        'neapoli': ('Neapoli (Peloponnese)', 'Νεάπολη (Πελοπόννησος)'), 'pounta': ('Pounta (Peloponnese)', 'Πούντα (Πελοπόννησος)'),
+        'keramoti': ('Keramoti (Kavala)', 'Κεραμωτή (Καβάλα)'), 'mytikas': ('Mytikas (Aetolia-Acarnania)', 'Μύτικας (Αιτωλοακαρνανία)'),
+        'arkitsa': ('Arkitsa (Fthiotida)', 'Αρκίτσα (Φθιώτιδα)'), 'glyfa': ('Glyfa (Fthiotida)', 'Γλύφα (Φθιώτιδα)'),
+        'agia-marina': ('Agia Marina (Attica)', 'Αγία Μαρίνα (Αττική)'),
     }
+    # Harbours that are not islands themselves: whose page they belong to
+    PORT_ISLAND = {'souda': 'chania', 'aidipsos': 'evia-north', 'nea-styra': 'evia-south', 'sfakia': 'chania', 'kissamos': 'chania', 'sitia': 'lasithi'}
+    # A section each; the rest of the mainland ports share one table. Order matters.
+    BIG_PORTS = ['piraeus', 'rafina', 'lavrio', 'patras', 'kyllini', 'igoumenitsa', 'agios-konstantinos', 'volos', 'kavala']
+    SMALL_PORTS = ['keramoti', 'alexandroupoli', 'tripiti', 'kymi', 'arkitsa', 'glyfa', 'agia-marina', 'perama', 'neapoli', 'pounta', 'mytikas']
+    BY_ROAD = {'lefkada', 'evia-central', 'rethymno', 'lasithi'}   # in the 'no boat needed' text
 
-    # The mainland ports we care about — order matters for the page sections
-    MAINLAND_ORDER = ['piraeus', 'rafina', 'lavrio', 'patras', 'kyllini',
-                      'igoumenitsa', 'agios-konstantinos', 'volos',
-                      'thessaloniki', 'kavala', 'alexandroupoli',
-                      'neapoli', 'gythio']
-    # Routes grouped by origin (mainland port)
-    routes_by_origin = {}
-    for r in routes:
-        if r['a'] in MAINLAND_ORDER:
-            routes_by_origin.setdefault(r['a'], []).append(r)
-    # Sort each origin's routes by duration ascending (quickest first)
-    for o in routes_by_origin:
-        routes_by_origin[o].sort(key=lambda r: r['dur'])
+    def from_port(port):
+        """[(other end, edge)] for one mainland port, quickest first."""
+        out = []
+        for e in routes:
+            other = e['b'] if e['a'] == port else e['a'] if e['b'] == port else None
+            if other is None or (port, other) == ('piraeus', 'salamis'):   # that boat leaves from Perama, listed there
+                continue
+            if other in island_keys or other in PORT_ISLAND:
+                out.append((other, e))
+        return sorted(out, key=lambda x: x[1]['dur'])
 
-    def fmt_duration(mins):
-        if mins < 60:
-            return f'{mins} min'
-        h = mins // 60
-        m = mins % 60
+    by_port = {p: from_port(p) for p in BIG_PORTS + SMALL_PORTS}
+    has_mainland = {PORT_ISLAND.get(o, o) for rs in by_port.values() for o, _ in rs}
+    # Islands with no mainland boat: up to two ways in from a place that has one
+    # (or, failing that, from any neighbour), the most frequent first.
+    _rank = {'high': 0, 'med': 1, 'low': 2}
+    hops = {}
+    for k in island_keys:
+        if k in has_mainland or k in BY_ROAD:
+            continue
+        near = [(e['b'] if e['a'] == k else e['a'], e) for e in routes if k in (e['a'], e['b'])]
+        near.sort(key=lambda x: (_rank.get(x[1]['freq'], 3), x[1]['dur']))
+        hops[k] = ([x for x in near if x[0] in has_mainland or x[0] in PORT_ISLAND] or near)[:2]
+    lost = [k for k, v in hops.items() if not v]
+    if lost:
+        print(f'  ⚠  ferries page: no way in listed for {", ".join(lost)}')
+
+    def fmt_duration(mins, lang):
+        h, m = divmod(int(mins), 60)
+        if lang == 'el':
+            if not h:
+                return f'{m} λεπτά'
+            return f'{h}ω {m:02d}λ' if m else ('1 ώρα' if h == 1 else f'{h} ώρες')
+        if not h:
+            return f'{m} min'
         return f'{h}h {m:02d}m' if m else f'{h}h'
 
     def fmt_freq(freq, lang):
@@ -2740,123 +2754,117 @@ def generate_ferries_page(island_keys):
         }
         return labels[lang].get(freq, freq)
 
+    def port_name(key, lang):
+        if key in PORT_NAME:
+            return PORT_NAME[key][1 if lang == 'el' else 0]
+        p = ports.get(key) or {}
+        return (p.get('name_el') if lang == 'el' else None) or p.get('name') or key
+
+    def island_name(key, lang):
+        return GREEK_NAMES.get(key) or name_map.get(key, key) if lang == 'el' else name_map.get(key, key)
+
     def island_link(key, lang):
-        """Return an HTML link to the island detail page; falls back to plain text."""
-        name = name_map.get(key, key.title())
-        # Mainland port — render as plain text
-        if key in PORT_LABELS:
-            return esc(PORT_LABELS[key][lang])
-        # Some island keys are valid; some (eg 'piraeus') aren't
+        """Link to the island's page; a mainland (or Cretan) harbour stays plain text."""
         if key in island_keys:
             path = f'/el/island/{key}/' if lang == 'el' else f'/island/{key}/'
-            return f'<a href="{path}">{esc(name)}</a>'
-        return esc(name)
+            return f'<a href="{path}">{esc(island_name(key, lang))}</a>'
+        return esc(port_name(key, lang))
+
+    def dest_link(key, lang):
+        """Where a mainland boat takes you: Souda is shown (and linked) as Chania, Aidipsos as North Evia."""
+        return island_link(PORT_ISLAND.get(key, key), lang)
+
+    def row(first, e, lang):
+        note = (e.get('note_el') if lang == 'el' else None) or e.get('note') or ''
+        return (f'<tr><td class="ferry-dest">{first}</td><td>{fmt_duration(e["dur"], lang)}</td><td>{fmt_freq(e["freq"], lang)}</td>'
+                f'<td>€{int(e["plo"])}–{int(e["phi"])}</td><td class="ferry-note">{esc(note)}</td></tr>')
+
+    def table(rows, first_head, lang):
+        heads = (first_head,) + (('Διάρκεια', 'Συχνότητα', 'Τιμή', 'Σημείωση') if lang == 'el' else ('Duration', 'Frequency', 'Price', 'Notes'))
+        # colgroup makes table-layout:fixed work — column widths come
+        # from the col elements, not from inspecting cell content.
+        return ('<div class="ferry-table-wrap"><table class="ferry-table"><colgroup>'
+                '<col class="ferry-col-dest"><col class="ferry-col-dur"><col class="ferry-col-freq"><col class="ferry-col-price"><col class="ferry-col-note">'
+                '</colgroup><thead><tr>' + ''.join(f'<th>{h}</th>' for h in heads) + '</tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table></div>')
+
+    def section(anchor, title, body, lead=''):
+        lead = f'<p class="ferry-lead">{lead}</p>' if lead else ''
+        return f'<section class="ferry-port" id="{anchor}"><h2>{esc(title)}</h2>{lead}{body}</section>'
+
+    import unicodedata
+    def by_name(k, lang):
+        return ''.join(c for c in unicodedata.normalize('NFD', island_name(k, lang)) if not unicodedata.combining(c)).lower()
 
     # Build the page for each language
     island_count = len(island_keys)
+    other_ports = len(BIG_PORTS) + len(SMALL_PORTS) - 3
+    season = _market.travel_year()
     for lang in _market.langs():
         is_el = (lang == 'el')
         if is_el:
             title = 'Πλοία από Αθήνα προς τα Νησιά: Όλες οι Διαδρομές'
-            description = f'Πλοία από Πειραιά, Ραφήνα και Λαύριο προς {island_count} νησιά. Διάρκεια, συχνότητα, τιμές. Ενημερωμένος οδηγός για το 2026.'
-            intro = ('Σχεδόν όλα τα νησιά του Αιγαίου και του Ιονίου είναι προσβάσιμα με πλοίο '
-                     'από την Αθήνα — αλλά το λιμάνι έναρξης κάνει μεγάλη διαφορά. Ο '
-                     '<strong>Πειραιάς</strong> εξυπηρετεί τα περισσότερα Κυκλάδες, Δωδεκάνησα, '
-                     'Κρήτη και την υπόλοιπη Ελλάδα — είναι το μεγάλο λιμάνι, με μεγαλύτερες '
-                     'ουρές και πιο αργές διαδρομές. Η <strong>Ραφήνα</strong> είναι μικρότερη, '
-                     'γρηγορότερη για τις βόρειες Κυκλάδες (Άνδρος, Τήνος, Μύκονος, Πάρος, Νάξος). '
-                     'Το <strong>Λαύριο</strong> εξυπηρετεί λίγες αλλά συγκεκριμένες προορισμούς '
-                     '(Κέα, Κύθνος και την οδηγική σύνδεση προς τις βόρειες Κυκλάδες).')
+            description = (f'Πλοία για {island_count} νησιά από Πειραιά, Ραφήνα, Λαύριο και {other_ports} ακόμα λιμάνια: '
+                           f'διάρκεια, πόσο συχνά φεύγουν και τυπικές τιμές. Οδηγός για το {season}.')
+            intro = (f'Και τα {island_count} νησιά του οδηγού, με το λιμάνι από όπου φεύγει το πλοίο τους. Ο <strong>Πειραιάς</strong> '
+                     'είναι το μεγάλο λιμάνι: οι περισσότερες Κυκλάδες, τα Δωδεκάνησα, η Κρήτη, ο Αργοσαρωνικός και το ανατολικό Αιγαίο. '
+                     'Η <strong>Ραφήνα</strong> είναι μικρότερη και πιο κοντά στο αεροδρόμιο· είναι το λιμάνι για Άνδρο, Τήνο και '
+                     'Μύκονο, με ταχύπλοα για Πάρο και Νάξο το καλοκαίρι. Το <strong>Λαύριο</strong> εξυπηρετεί Κέα, Κύθνο, Λήμνο και '
+                     'Άγιο Ευστράτιο. Τα Ιόνια, οι Σποράδες, η Θάσος και η Σαμοθράκη δεν έχουν πλοίο από την Αθήνα: τα δικά τους λιμάνια '
+                     'είναι πιο κάτω.')
             port_subtitle = 'Διαδρομές από κάθε λιμάνι'
-            head_dest = 'Προορισμός'
-            head_dur = 'Διάρκεια'
-            head_freq = 'Συχνότητα'
-            head_price = 'Τιμή (€)'
-            head_note = 'Σημείωση'
+            head_dest, head_route = 'Προορισμός', 'Διαδρομή'
+            t_small, t_hops, t_road = 'Τα υπόλοιπα λιμάνια της στεριάς', 'Από νησί σε νησί', 'Χωρίς πλοίο'
+            l_hops = 'Νησιά χωρίς πλοίο από τη στεριά: από πού τα πιάνεις.'
+            road = ('<p class="ferry-lead">Η <a href="/el/island/lefkada/">Λευκάδα</a> ενώνεται με τη στεριά με γέφυρα, περίπου 4 ώρες οδήγηση από την Αθήνα. '
+                    'Η <a href="/el/island/evia-central/">Κεντρική Εύβοια</a> απέχει μία ώρα από την Αθήνα, από τη γέφυρα της Χαλκίδας. Στην Κρήτη, το '
+                    '<a href="/el/island/rethymno/">Ρέθυμνο</a> είναι περίπου μία ώρα οδικώς από τα Χανιά ή μία και τέταρτο από το Ηράκλειο, και ο Άγιος Νικόλαος στο '
+                    '<a href="/el/island/lasithi/">Λασίθι</a> μία ώρα ανατολικά του Ηρακλείου· κάθε εβδομάδα πλοίο από Πειραιά πιάνει και στη Σητεία.</p>')
             booking_intro = ('<strong>Κρατήσεις:</strong> Για τις περισσότερες διαδρομές μπορείς '
                              'να αγοράσεις εισιτήριο επί τόπου στο λιμάνι την ίδια μέρα. Το '
                              'καλοκαίρι έχει κίνηση — έλα 60-90 λεπτά πριν την αναχώρηση. '
                              'Για κράτηση online συνιστούμε το ')
-            ferryhopper_link = '<a href="https://www.ferryhopper.com/" target="_blank" rel="noopener">Ferryhopper</a>.'
+            ferryhopper_link = '<a href="https://www.ferryhopper.com/el/" target="_blank" rel="noopener">Ferryhopper</a>.'
             crosslink_text = ('Σχεδιάζεις διαδρομή πολλαπλών νησιών; Δες τον '
                               '<a href="/el/#hopping">διαδραστικό χάρτη και σχεδιαστή διαδρομών</a> '
                               'και τις <a href="/el/#hopping">προτεινόμενες διαδρομές νησοπορίας</a>.')
         else:
             title = 'Ferries from Athens to the Greek Islands: All Routes'
-            description = f'Ferries from Piraeus, Rafina, and Lavrio to {island_count} islands. Duration, frequency, fare. Up-to-date guide for 2026.'
-            intro = ('Almost every Aegean and Ionian island is reachable by ferry from Athens — '
-                     'but the departure port matters. <strong>Piraeus</strong> serves most '
-                     'Cyclades, Dodecanese, Crete, and northern Aegean — it\'s the big port, '
-                     'with longer queues and (usually) slower overnight ferries. '
-                     '<strong>Rafina</strong> is smaller, quicker for the northern Cyclades '
-                     '(Andros, Tinos, Mykonos, Paros, Naxos), and worth the slight drive from '
-                     'central Athens if you\'re heading there. <strong>Lavrio</strong> serves '
-                     'a few specific destinations (Kea, Kythnos, and the driving connection '
-                     'to the northern Cyclades).')
+            description = (f'Ferries to {island_count} Greek islands from Piraeus, Rafina, Lavrio and {other_ports} other ports: '
+                           f'crossing time, how often boats sail and typical fares. Guide for {season}.')
+            intro = (f'All {island_count} islands in this guide, with the port their boats leave from. <strong>Piraeus</strong> is the big one: '
+                     'most of the Cyclades, the Dodecanese, Crete, the Saronic islands and the east Aegean. <strong>Rafina</strong> is smaller '
+                     'and closer to the airport; it is the port for Andros, Tinos and Mykonos, with fast boats to Paros and Naxos in summer. '
+                     '<strong>Lavrio</strong> serves Kea, Kythnos, Lemnos and Agios Efstratios. The Ionian islands, the Sporades, Thasos and '
+                     'Samothrace have no boat from Athens: their own ports are further down.')
             port_subtitle = 'Routes from each port'
-            head_dest = 'Destination'
-            head_dur = 'Duration'
-            head_freq = 'Frequency'
-            head_price = 'Price (€)'
-            head_note = 'Notes'
+            head_dest, head_route = 'Destination', 'Route'
+            t_small, t_hops, t_road = 'Other mainland ports', 'From another island', 'No boat needed'
+            l_hops = 'Islands with no boat from the mainland, and where to catch one.'
+            road = ('<p class="ferry-lead"><a href="/island/lefkada/">Lefkada</a> is joined to the mainland by a bridge, about 4 hours’ drive from Athens. '
+                    '<a href="/island/evia-central/">Central Evia</a> is an hour from Athens, over the bridge at Chalkida. In Crete, '
+                    '<a href="/island/rethymno/">Rethymno</a> is about an hour by road from Chania or an hour and a quarter from Heraklion, and Agios Nikolaos in '
+                    '<a href="/island/lasithi/">Lasithi</a> is an hour east of Heraklion; a boat from Piraeus also calls at Sitia every week.</p>')
             booking_intro = ('<strong>Booking:</strong> For most routes, you can buy your ticket '
                              'at the port the same day. Summer is busier — arrive 60-90 minutes '
                              'before departure. For online booking we recommend ')
-            ferryhopper_link = '<a href="https://www.ferryhopper.com/" target="_blank" rel="noopener">Ferryhopper</a>.'
+            ferryhopper_link = '<a href="https://www.ferryhopper.com/en/" target="_blank" rel="noopener">Ferryhopper</a>.'
             crosslink_text = ('Planning a multi-island hop? See our '
                               '<a href="/#hopping">interactive ferry network map and route planner</a> '
                               'and <a href="/#hopping">curated island-hopping itineraries</a>.')
 
-        # Build port sections
-        port_sections = []
-        for port in MAINLAND_ORDER:
-            port_routes = routes_by_origin.get(port, [])
-            if not port_routes:
-                continue
-            port_name = PORT_LABELS[port][lang]
-            rows = []
-            for r in port_routes:
-                # Skip mainland-to-mainland (e.g. Piraeus → Perama)
-                if r['b'] in PORT_LABELS and r['b'] not in island_keys:
-                    continue
-                rows.append(
-                    '<tr>'
-                    f'<td class="ferry-dest">{island_link(r["b"], lang)}</td>'
-                    f'<td>{fmt_duration(r["dur"])}</td>'
-                    f'<td>{fmt_freq(r["freq"], lang)}</td>'
-                    f'<td>€{r["plo"]}-{r["phi"]}</td>'
-                    f'<td class="ferry-note">{esc(r["note"])}</td>'
-                    '</tr>'
-                )
-            if not rows:
-                continue
-            port_anchor = f'port-{port}'
-            port_sections.append(
-                f'<section class="ferry-port" id="{port_anchor}">'
-                f'<h2>{esc(port_name)}</h2>'
-                '<div class="ferry-table-wrap"><table class="ferry-table">'
-                # colgroup makes table-layout:fixed work — column widths come
-                # from the col elements, not from inspecting cell content.
-                '<colgroup>'
-                '<col class="ferry-col-dest">'
-                '<col class="ferry-col-dur">'
-                '<col class="ferry-col-freq">'
-                '<col class="ferry-col-price">'
-                '<col class="ferry-col-note">'
-                '</colgroup>'
-                f'<thead><tr><th>{head_dest}</th><th>{head_dur}</th><th>{head_freq}</th><th>{head_price}</th><th>{head_note}</th></tr></thead>'
-                f'<tbody>{"".join(rows)}</tbody>'
-                '</table></div>'
-                '</section>'
-            )
-
-        # Quick-jump nav to each port section
-        port_nav_items = []
-        for port in MAINLAND_ORDER:
-            if routes_by_origin.get(port):
-                port_nav_items.append(
-                    f'<a href="#port-{port}">{esc(PORT_LABELS[port][lang])}</a>'
-                )
+        port_sections, port_nav_items = [], []
+        def add(anchor, name, body, lead=''):
+            port_sections.append(section(anchor, name, body, lead))
+            port_nav_items.append(f'<a href="#{anchor}">{esc(name)}</a>')
+        for port in BIG_PORTS:
+            if by_port[port]:
+                add(f'port-{port}', port_name(port, lang), table([row(dest_link(o, lang), e, lang) for o, e in by_port[port]], head_dest, lang))
+        small = [row(f'{dest_link(o, lang)} ↔ {esc(port_name(port, lang))}', e, lang) for port in SMALL_PORTS for o, e in by_port[port]]
+        add('other-ports', t_small, table(small, head_route, lang))
+        hop_rows = [row(f'{island_link(k, lang)} ↔ {island_link(o, lang)}', e, lang) for k in sorted(hops, key=lambda k: by_name(k, lang)) for o, e in hops[k]]
+        add('from-islands', t_hops, table(hop_rows, head_route, lang), l_hops)
+        add('by-road', t_road, road)
         intl = _load_intl_routes()
         if intl:
             port_nav_items.append('<a href="#across-border">' + ('Πέρα από τα σύνορα' if lang == 'el' else 'Across the border') + '</a>')
@@ -2896,6 +2904,8 @@ def generate_ferries_page(island_keys):
             '  .ferry-nav a:hover { text-decoration: underline; }\n'
             '  .ferry-port { margin-bottom: 40px; }\n'
             '  .ferry-port h2 { font-family: var(--font-display, Georgia), serif; font-size: 26px; margin: 0 0 16px; padding-bottom: 6px; border-bottom: 2px solid var(--primary, #0B8FAC); }\n'
+            '  .ferry-lead { font-size: 15px; color: var(--ink-1, #444); line-height: 1.6; margin: 0 0 14px; max-width: 760px; }\n'
+            '  .ferry-lead a { color: var(--primary-dark, #076880); font-weight: 600; }\n'
             '  .ferry-table-wrap { overflow-x: auto; }\n'
             '  /* table-layout: fixed + explicit column widths ensures all tables\n'
             '     across port sections share the same column proportions, regardless\n'
@@ -2914,6 +2924,7 @@ def generate_ferries_page(island_keys):
             '  .ferry-table a { color: var(--primary-dark, #076880); font-weight: 600; text-decoration: none; }\n'
             '  .ferry-table a:hover { text-decoration: underline; }\n'
             '  .ferry-dest { font-weight: 600; }\n'
+            '  .ferry-table tbody td:nth-child(4) { white-space: nowrap; }\n'
             '  .ferry-note { color: var(--ink-3, #888); font-size: 13px; }\n'
             '  .ferry-footer { background: var(--surface, #f6f4ee); padding: 20px 24px; border-radius: 12px; font-size: 15px; line-height: 1.6; color: var(--ink-1, #444); margin-top: 32px; }\n'
             '  .ferry-footer p { margin: 0; }\n'
@@ -2922,7 +2933,7 @@ def generate_ferries_page(island_keys):
             '    .ferry-page { padding: 20px 16px 48px; }\n'
             '    .ferry-page > h1 { font-size: 28px; }\n'
             '    .ferry-table thead th, .ferry-table tbody td { padding: 8px 6px; font-size: 13px; }\n'
-            '    .ferry-note { display: none; }\n'
+            '    .ferry-note, .ferry-table thead th:last-child { display: none; }\n'
             '    .ferry-table { table-layout: auto; }\n'  # fixed % columns squeeze 'Συχνότητα'; let headers size the columns
   # Notes are hidden on mobile — saves horizontal space.
             '  }\n'
