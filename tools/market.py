@@ -186,6 +186,7 @@ def render_js():
         f'const HOMEPAGE_FEATURED = {json.dumps(h["featured"], ensure_ascii=False, indent=2)};\n'
         f'const HOME_HERO_KEYS = {json.dumps(h["hero_keys"], ensure_ascii=False)};\n'
         f'const HOME_MAP = {json.dumps(h.get("map", {}), ensure_ascii=False)};\n'
+        f'const SEARCH_ALIASES = {json.dumps(h.get("search", {}), ensure_ascii=False)};\n'
         f'const WTV_TAGS = {_obj_lines(wtv_tags())};\n'
         + _ferry_js()
     )

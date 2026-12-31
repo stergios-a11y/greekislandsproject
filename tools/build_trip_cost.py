@@ -111,6 +111,8 @@ def build_dataset():
         data[key] = {
             'n': g['name'],
             'nel': ij.get('name_el') or g['name'],
+            'acc': ij.get('name_accusative_el') or ij.get('name_el') or g['name'],   # πλοίο προς Πάρο
+            'al': _market.home().get('search', {}).get(key, ''),
             'img': thumb(ij.get('hero_photo') or (heroes.get(key) or {}).get('url') or ''),
             'lat': g['lat'], 'lng': g['lng'],
             'g': g['group'], 'cn': g['car_need'], 'air': g['air'],
@@ -258,7 +260,7 @@ STR = {
         'add_island': 'Πρόσθεσε νησί:', 'add_ph': 'Διάλεξε νησί…',
         'add_far': 'Νησιά μακριά από τη διαδρομή σου κρύβονται — αφαίρεσε στάση για να αλλάξεις περιοχή.',
         'empty_trip': 'Η διαδρομή σου είναι άδεια — πρόσθεσε ένα νησί για να ξεκινήσεις.',
-        'departure': 'αναχώρηση', 'back_to': 'επιστροφή', 'ferry_to': 'πλοίο προς',
+        'departure': 'αναχώρηση', 'back_to': 'επιστροφή:', 'ferry_to': 'πλοίο προς',
         'via_mainland': 'μέσω στεριάς — μάλλον χωρίς απευθείας πλοίο', 'fly_hint': '✈ συχνά συμφέρει αεροπορικώς',
         'ionian_gate': 'κοντινότερο λιμάνι στεριάς (οδικώς / ΚΤΕΛ από Αθήνα)', 'far_port': 'οδικώς ή ΚΤΕΛ από Αθήνα',
         'nights': 'νύχτες', 'night': 'νύχτα', 'car': '🚗 αυτοκίνητο', 'boat_day': '⛵ ημέρα σκάφους',
@@ -370,6 +372,7 @@ def render_page(lang, meta, data):
 /* Dark theme: cards and chips on the site's dark surfaces. --card-bg was never
    defined, so every var(--card-bg,#fff) fell back to white under light text. */
 html.dark .tc-page,html.dark .tc-stick{{--card-bg:#1F2530;--line:rgba(255,255,255,.12);--card:#1F2530}}
+html.dark .tc-num{{color:#062A33}}
 html.dark .tc-chip,html.dark .tc-gopt,html.dark .tc-search{{border-color:rgba(255,255,255,.14)}}
 html.dark .tc-chip.on,html.dark .tc-gopt.on{{border-color:#22C0E0;background:rgba(34,192,224,.12);color:#EEF2F5}}
 html.dark .tc-step,html.dark .tc-seg,html.dark .tc-assume,html.dark .tc-addbtn{{background:rgba(255,255,255,.07)}}
@@ -720,6 +723,7 @@ const GATES={{'Piraeus':{{lat:37.942,lng:23.646,en:'Piraeus (Athens)',el:'Πει
 
 // ---------------- model ----------------
 const iname=k=>LANG==='el'?(ISL[k].nel||ISL[k].n):ISL[k].n;
+const toName=k=>LANG==='el'?ISL[k].acc:ISL[k].n;
 function haversine(a,b){{const R=6371,d=Math.PI/180;const dLat=(b.lat-a.lat)*d,dLng=(b.lng-a.lng)*d;
   const h=Math.sin(dLat/2)**2+Math.cos(a.lat*d)*Math.cos(b.lat*d)*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(h));}}
 function nmFare(km){{const nm=km/1.852;
@@ -1008,7 +1012,7 @@ function render(){{
     if(!state.own&&!t.v&&isl.cn>=4&&isl.car)h+=`<div class="tc-warn">${{T.carless_note.replace('{{n}}',iname(t.k)).replace('{{p}}',Math.round((CFG.carless_central_premium-1)*100))}}</div>`;
     const next=state.trip[i+1];
     if(next){{const li=legInfo(t.k,next.k);
-      h+=li.road?`<div class="tc-leg"><span class="l">🚗</span> ${{T.road_to}} ${{iname(next.k)}} <small>(${{li.label}})</small><span class="fp">${{state.own?T.by_road:'🚌 €'+li.bus+PP}}</span></div>`:`<div class="tc-leg"><span class="l">⛴</span> ${{T.ferry_to}} ${{iname(next.k)}}${{li.label?' <small>('+li.label+')</small>':''}} ${{(li.fly&&!state.own)?'<span class="hint">'+T.fly_hint+'</span>':''}}<span class="fp">${{fareTxt(li.f)}}${{(state.own&&carFee(li.f)&&!NO_CAR[next.k]&&!NO_CAR[t.k])?' + 🚗 €'+Math.round(carFee(li.f)):''}}</span></div>`;}}
+      h+=li.road?`<div class="tc-leg"><span class="l">🚗</span> ${{T.road_to}} ${{toName(next.k)}} <small>(${{li.label}})</small><span class="fp">${{state.own?T.by_road:'🚌 €'+li.bus+PP}}</span></div>`:`<div class="tc-leg"><span class="l">⛴</span> ${{T.ferry_to}} ${{toName(next.k)}}${{li.label?' <small>('+li.label+')</small>':''}} ${{(li.fly&&!state.own)?'<span class="hint">'+T.fly_hint+'</span>':''}}<span class="fp">${{fareTxt(li.f)}}${{(state.own&&carFee(li.f)&&!NO_CAR[next.k]&&!NO_CAR[t.k])?' + 🚗 €'+Math.round(carFee(li.f)):''}}</span></div>`;}}
   }});
   if(flyOut){{
     h+=`<div class="tc-leg"><span class="l">✈</span> ${{T.back_to}} ${{GATES.Piraeus[LANG].replace(/\s*\(.*\)/,'')}} (ATH)<span class="fp">€${{rnd(flightFare(last))}}${{PP}}</span></div>`;
@@ -1207,13 +1211,15 @@ document.getElementById('tc-swaps').addEventListener('click',e=>{{const b=e.targ
 const sIn=document.getElementById('tc-search'),sUl=document.getElementById('tc-sug');
 function norm(s){{return s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');}}
 function distTo(k){{return state.trip.length?Math.min(...state.trip.map(t=>haversine(ISL[t.k],ISL[k]))):0;}}
+// a name in full first, then names that start with it: 'thira' is Santorini before Kythira
+function rank(k,q){{const w=[norm(ISL[k].n),norm(ISL[k].nel),...(q.length>2?norm(ISL[k].al).split(' '):[])];return w.includes(q)?0:w.some(x=>x.startsWith(q))?1:2;}}
 function renderSug(){{
   const q=norm(sIn.value.trim());
   const pool=Object.keys(ISL).filter(k=>!state.trip.some(t=>t.k===k));
-  const raw=q?pool.filter(k=>norm(ISL[k].n).includes(q)||norm(ISL[k].nel).includes(q)):pool;
+  const raw=q?pool.filter(k=>norm(ISL[k].n).includes(q)||norm(ISL[k].nel).includes(q)||(q.length>2&&norm(ISL[k].al).split(' ').some(w=>w.startsWith(q)))):pool;
   let hits=raw.filter(nearTrip);
   hits=q
-    ?hits.sort((a,b)=>((norm(iname(a)).startsWith(q)?0:1)-(norm(iname(b)).startsWith(q)?0:1))||distTo(a)-distTo(b))
+    ?hits.sort((a,b)=>rank(a,q)-rank(b,q)||distTo(a)-distTo(b))
     :hits.sort((a,b)=>distTo(a)-distTo(b)||iname(a).localeCompare(iname(b), LANG));
   let html=hits.map(k=>`<button type="button" data-k="${{k}}">${{iname(k)}} <small style="color:var(--ink-4,#687482)">${{GNAME[ISL[k].g]||ISL[k].g}}</small></button>`).join('');
   if(raw.length&&!hits.length)html=`<div style="cursor:default;color:var(--ink-4,#687482);font-weight:600;font-size:12px">${{T.add_far}}</div>`;

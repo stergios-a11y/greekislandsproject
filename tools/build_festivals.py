@@ -20,6 +20,7 @@ build_festival_extras.py (Ikaria article, shared head/nav helpers).
 import json
 import re
 import sys
+import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -27,6 +28,12 @@ import market as _market  # noqa: E402  (tools/ is on sys.path)
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def abc(s):
+    """Sort key that ignores accents: Άνδρος belongs with Α, not before every other name."""
+    return ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if not unicodedata.combining(c)).replace('ς', 'σ')
+
 sys.path.insert(0, str(ROOT / 'tools'))
 from feasts import resolve, human_when, MONTHS_EN, MONTHS_EL_NOM, MONTHS_EL_GEN  # noqa: E402
 from build_festival_extras import (SITE_URL, esc, page_head, header_nav, FOOTER, MONTHS,  # noqa: E402
@@ -441,7 +448,7 @@ FILTER_JS = r'''<script>
 
 def controls(lang, fs, names, with_island=True):
     is_el = lang == 'el'
-    islands = sorted({f['island'] for f in fs}, key=lambda k: names[k][1 if is_el else 0])
+    islands = sorted({f['island'] for f in fs}, key=lambda k: abc(names[k][1 if is_el else 0]))
     types = [t for t in TYPES if any((f.get('type') or 'other') == t for f in fs)]
     sel = ''
     if with_island and len(islands) > 1:
@@ -500,7 +507,7 @@ def island_picker(lang, per_island, names):
     booked, not around festivals scattered across Greece."""
     is_el = lang == 'el'
     p = '/el' if is_el else ''
-    keys = sorted(per_island, key=lambda k: names[k][1 if is_el else 0])
+    keys = sorted(per_island, key=lambda k: abc(names[k][1 if is_el else 0]))
     opts = ''.join(f'<option value="{p}/festivals/{k}/">{esc(names[k][1 if is_el else 0])} ({len(per_island[k])})</option>' for k in keys)
     return (f'<section class="fv-pick"><label for="fv-pick">{L(lang, "Which island are you going to?", "Σε ποιο νησί πας;")}</label>'
             f'<div class="fv-pick-row"><select id="fv-pick"><option value="">{L(lang, "Choose an island…", "Διάλεξε νησί…")}</option>{opts}</select>'
@@ -581,7 +588,7 @@ def island_groups(lang, per_island, names):
         by.setdefault((dest.get(k) or {}).get('island_group') or 'Other', []).append(k)
     out = []
     for g, g_el in GROUPS + [(x, x) for x in sorted(by) if x not in dict(GROUPS)]:
-        ks = sorted(by.get(g, []), key=lambda k: names[k][1 if is_el else 0])
+        ks = sorted(by.get(g, []), key=lambda k: abc(names[k][1 if is_el else 0]))
         if not ks:
             continue
         chips = ''.join(f'<a href="{p}/festivals/{k}/" style="font-size:{13 + min(len(per_island[k]), 25) * .2:.1f}px">'
@@ -743,7 +750,7 @@ def build_hub(flat, names, heroes):
                             f'<div class="fv-grid">{"".join(card(f, names, lang) for f in pick)}</div></section>')
         # island directory
         dir_items = []
-        for k in sorted(per_island, key=lambda k: names[k][1 if is_el else 0]):
+        for k in sorted(per_island, key=lambda k: abc(names[k][1 if is_el else 0])):
             cnt = len(per_island[k])
             nm = esc(names[k][1 if is_el else 0])
             dir_items.append(f'<a href="{p}/festivals/{k}/">{nm}<span>{cnt}</span></a>')

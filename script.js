@@ -54,6 +54,8 @@ let compareSelection = (typeof window !== 'undefined'
   && window.__INITIAL_COMPARE_PAIR.length === 2)
   ? [window.__INITIAL_COMPARE_PAIR[0], window.__INITIAL_COMPARE_PAIR[1]]
   : ['mykonos', 'santorini'];
+// Picked by the reader (or by the page's address), unlike the two defaults: only these get the ✓ on their island page.
+const compareChosen = new Set((typeof window !== 'undefined' && window.__INITIAL_COMPARE_PAIR) || []);
 let sortState = { col: 'total', asc: false };
 let itinActiveDay = 'all';
 let itinRouteLayers = {};
@@ -571,6 +573,7 @@ function showView(view, param) {
       if (ISLANDS_DATA && ISLANDS_DATA[a] && ISLANDS_DATA[b]) {
         compareSelection[0] = a;
         compareSelection[1] = b;
+        compareChosen.add(a).add(b);
         // Push the dropdowns too — they're the visible source of truth and
         // their change events drive re-render; without this they'd still show
         // the default mykonos/santorini after setupCompare populated them.
@@ -1152,15 +1155,8 @@ async function initHomeHero() {
   const matches = (q) => {
     q = _foldName(q);
     if (!q) return [];
-    const first = [], rest = [];
-    Object.keys(ISLANDS_DATA).forEach(k => {
-      const en = _foldName(ISLANDS_DATA[k].name);
-      const el = (typeof ISLAND_NAMES_EL !== 'undefined' && ISLAND_NAMES_EL[k]) ? _foldName(ISLAND_NAMES_EL[k]) : '';
-      if (en.startsWith(q) || el.startsWith(q)) first.push(k);
-      else if (en.includes(q) || el.includes(q)) rest.push(k);
-    });
-    // names that start with it come first, so "παρος" means Πάρος, not Αντίπαρος
-    return [...first, ...rest].slice(0, 6);
+    // best match first, so "παρος" means Πάρος, not Αντίπαρος
+    return Object.keys(ISLANDS_DATA).map(k => [k, _islandMatch(k, q)]).filter(m => m[1]).sort((a, b) => b[1] - a[1]).map(m => m[0]).slice(0, 6);
   };
   const closeSug = () => { if (sug) { sug.innerHTML = ''; sug.hidden = true; } };
   const renderSug = () => {
@@ -1855,7 +1851,7 @@ function layoutHomeMap() {
   }
   todo.slice(FAMOUS).forEach(o => { const c = place(o, C, () => 0); if (c) C.push(c); });
   const circled = new Set(C.map(c => c.i.key));
-  const dots = todo.filter(o => !circled.has(o.i.key)).map(o => ({ i: o.i, kind: 'dot', p: { x: o.p.x, y: o.p.y }, t: o.p }));
+  const dots = todo.filter(o => !circled.has(o.i.key)).map(o => ({ i: o.i, n: o.n, kind: 'dot', p: { x: o.p.x, y: o.p.y }, t: o.p }));
   // A dot that would sit under a circle moves out to its rim, on its real side.
   dots.forEach(d => {
     const c = C.find(q => far(q.p, d.p) < RIM);
@@ -1878,11 +1874,7 @@ function _shownOnMap(key) {
   const isl = (typeof ISLANDS_DATA !== 'undefined') ? ISLANDS_DATA[key] : null;
   if (!isl) return false;
   const term = _foldName(((document.getElementById('islandSearch')?.value || document.getElementById('bp-hero-search')?.value) || ''));
-  if (term) {
-    const en = _foldName(isl.name);
-    const el = (typeof ISLAND_NAMES_EL !== 'undefined' && ISLAND_NAMES_EL[key]) ? _foldName(ISLAND_NAMES_EL[key]) : '';
-    if (!en.includes(term) && !el.includes(term)) return false;
-  }
+  if (term && !_islandMatch(key, term)) return false;
   return _passesGroupFilter(key);
 }
 
@@ -1931,18 +1923,19 @@ function renderMapMarkers() {
   drawClusterSpokes();
   const lay = _mapLay = layoutHomeMap(), drawn = new Set();
   _mapTip();
+  _mapNone(!lay.C.length && !lay.dots.length);
   [...lay.C, ...lay.dots, ...lay.off].forEach(o => {
     const key = o.i.key, score = getDisplayScore(o.i), b = o.box;
     drawn.add(key);
     const m = mapMarkers[key] || (mapMarkers[key] = _makeMapMarker(o, lay.R));
     // Markers live on between zooms, so keyboard focus and the hover card survive; only what changed is redrawn.
-    const sig = [o.kind, score, lay.R, _mapPicks.indexOf(key), b ? (b.x - o.p.x).toFixed(1) + ',' + (b.y - o.p.y).toFixed(1) : '', (o.p.x - o.t.x).toFixed(1), (o.p.y - o.t.y).toFixed(1)].join('|');
+    const sig = [o.kind, score, lay.R, o.n, _mapPicks.includes(key), b ? (b.x - o.p.x).toFixed(1) + ',' + (b.y - o.p.y).toFixed(1) : '', (o.p.x - o.t.x).toFixed(1), (o.p.y - o.t.y).toFixed(1)].join('|');
     if (m._sig === sig) return;
     const grown = m._kind === 'dot' && o.kind === 'circle';
     if (m._sig) m.setIcon(_mapIcon(o, lay.R));
     m._sig = sig; m._kind = o.kind;
     m.setOpacity(o.kind === 'off' ? DIM_OPACITY : 1);
-    m.setZIndexOffset(o.kind === 'circle' ? 1000 : o.kind === 'dot' ? 0 : -500);
+    m.setZIndexOffset(o.kind === 'circle' ? 1000 : o.kind === 'dot' ? Math.max(0, 400 - 4 * o.n) : -500);   // of two dots that touch, the better-known on top
     const pin = m.getElement();
     if (!pin) return;
     // Screen readers used to hear only '4.0'. Say the island and which score it is.
@@ -1951,6 +1944,22 @@ function renderMapMarkers() {
     pin.classList.toggle('mk-grow', grown);
   });
   Object.keys(mapMarkers).forEach(k => { if (!drawn.has(k)) { mapInstance.removeLayer(mapMarkers[k]); delete mapMarkers[k]; } });
+}
+
+/* Nothing matches: say so on the map, instead of leaving a field of grey dots. */
+function _mapNone(on) {
+  let el = document.getElementById('map-none');
+  if (!on) { if (el) el.remove(); return; }
+  const gr = CURRENT_LANG === 'el', filt = _filterCount() > 0;
+  if (!el) {
+    el = document.createElement('div'); el.id = 'map-none'; el.setAttribute('role', 'status');
+    L.DomEvent.disableClickPropagation(el);
+    mapInstance.getContainer().appendChild(el);
+  }
+  el.innerHTML = `<span>${gr ? 'Κανένα νησί δεν ταιριάζει' : 'No island matches'}</span>`
+    + (filt ? `<button type="button">${gr ? 'Καθάρισε τα φίλτρα' : 'Clear filters'}</button>` : '');
+  const b = el.querySelector('button');
+  if (b) b.addEventListener('click', clearVibeFilters);
 }
 
 function _makeMapMarker(o, R) {
@@ -2236,7 +2245,8 @@ function updateVibeMatchCount() {
   if (!_filterCount()) { el.textContent = ''; return; }
   const n = ISLANDS.filter(i => islandPassesVibeFilters(i)).length;
   const total = ISLANDS.length;
-  el.textContent = `${n} / ${total} islands`;
+  const gr = CURRENT_LANG === 'el';
+  el.textContent = n ? `${n} / ${total} ${gr ? 'νησιά' : 'islands'}` : gr ? 'Κανένα νησί δεν ταιριάζει. Βγάλε ένα φίλτρο.' : 'No island matches. Remove a filter.';
 }
 
 /* "Good now" / "Ideal now", ranked relative to the season rather than against
@@ -2472,7 +2482,7 @@ async function renderIslandPage(key) {
   if (compareBtn) {
     compareBtn.dataset.islandKey = key;
     // Icon-only glass control on the hero: ⇄ normally, ✓ when already in Compare.
-    const inCmp = compareSelection.includes(key);
+    const inCmp = compareSelection.includes(key) && compareChosen.has(key);
     compareBtn.textContent = inCmp ? '✓' : '⇄';
     compareBtn.title = inCmp ? (_isEl ? 'Στη σύγκριση' : 'In Compare') : (_isEl ? 'Σύγκριση' : 'Compare');
     compareBtn.classList.toggle('saved', inCmp);
@@ -4910,9 +4920,9 @@ function renderShortlist() {
     const island = ISLANDS_DATA[key];
     if (!island) return '';
     return `
-      <div class="shortlist-card" onclick="navigateTo('island','${key}')">
+      <div class="shortlist-card" onclick="if(event.target.closest('a')&&(event.metaKey||event.ctrlKey||event.shiftKey))return;event.preventDefault();navigateTo('island','${key}')">
         <div class="shortlist-card-body">
-          <h3>${islandName(key)}</h3>
+          <h3><a class="name-link" href="${CURRENT_LANG === 'el' ? '/el' : ''}/island/${key}/">${islandName(key)}</a></h3>
           <div class="shortlist-meta">
             <span class="group-tag">${groupName(island.island_group)}</span>
             <span>${island.days ? daysTxt(island.days) : ''}</span>
@@ -5023,9 +5033,7 @@ function renderTable() {
   const query = _foldName(document.getElementById('tableSearchInput')?.value);
   let list = ISLANDS.filter(i => {
     if (!query) return true;
-    const enName = _foldName(i.name);
-    const elName = (typeof ISLAND_NAMES_EL !== 'undefined' && ISLAND_NAMES_EL[i.key]) ? _foldName(ISLAND_NAMES_EL[i.key]) : '';
-    return enName.includes(query) || elName.includes(query) || i.island_group.toLowerCase().includes(query);
+    return _islandMatch(i.key, query) || i.island_group.toLowerCase().includes(query);
   });
   const col = sortState.col, asc = sortState.asc;
   list.sort((a, b) => {
@@ -5051,9 +5059,12 @@ function renderTable() {
   const tbody = document.getElementById('islands-table-body');
   if (!tbody) return;
   const _dl = k => String(t(k) || '').replace(/[\s↕]+$/, '').replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '');
-  tbody.innerHTML = list.map(i => `<tr data-key="${i.key}" class="table-row-clickable"><td data-label="${_dl('data.col.island')}" style="font-weight:600">${islandName(i.key)}</td><td data-label="${_dl('data.col.group')}" class="td-main"><span class="group-tag">${groupName(i.island_group)}</span></td><td data-label="${_dl('data.col.rating')}" class="td-main">${starsHtml(i.total)}</td><td data-label="${_dl('data.col.beach')}" class="td-dim">${starsHtml(i.beach)}</td><td data-label="${_dl('data.col.culture')}" class="td-dim">${starsHtml(i.hist)}</td><td data-label="${_dl('data.col.night')}" class="td-dim">${starsHtml(i.night)}</td><td data-label="${_dl('data.col.access')}" class="td-dim">${starsHtml(i.access)}</td><td data-label="${_dl('data.col.afford')}" class="td-dim">${starsHtml(i.afford)}</td><td data-label="${_dl('data.col.car')}" class="td-dim td-car" title="${t('dim.car.hint')}">${carNeedCompactHtml(i.car_need)}</td><td data-label="${_dl('data.col.days')}" class="td-main" style="font-weight:600;color:var(--primary)">${i.days ? daysTxt(i.days) : '—'}</td><td data-label="${_dl('data.col.airport')}" class="td-main td-airport">${i.has_airport ? '<span class="airport-yes" title="Commercial airport">✈</span>' : '<span class="airport-no">—</span>'}</td><td data-label="${_dl('data.col.area')}" class="td-main">${barStackedHtml(i.area, 3684, 'var(--primary)')}</td><td data-label="${_dl('data.col.pop')}" class="td-main">${barStackedHtml(i.pop, 305000, 'var(--secondary)')}</td></tr>`).join('');
+  tbody.innerHTML = list.map(i => `<tr data-key="${i.key}" class="table-row-clickable"><td data-label="${_dl('data.col.island')}" style="font-weight:600"><a class="name-link" href="${CURRENT_LANG === 'el' ? '/el' : ''}/island/${i.key}/">${islandName(i.key)}</a></td><td data-label="${_dl('data.col.group')}" class="td-main"><span class="group-tag">${groupName(i.island_group)}</span></td><td data-label="${_dl('data.col.rating')}" class="td-main">${starsHtml(i.total)}</td><td data-label="${_dl('data.col.beach')}" class="td-dim">${starsHtml(i.beach)}</td><td data-label="${_dl('data.col.culture')}" class="td-dim">${starsHtml(i.hist)}</td><td data-label="${_dl('data.col.night')}" class="td-dim">${starsHtml(i.night)}</td><td data-label="${_dl('data.col.access')}" class="td-dim">${starsHtml(i.access)}</td><td data-label="${_dl('data.col.afford')}" class="td-dim">${starsHtml(i.afford)}</td><td data-label="${_dl('data.col.car')}" class="td-dim td-car" title="${t('dim.car.hint')}">${carNeedCompactHtml(i.car_need)}</td><td data-label="${_dl('data.col.days')}" class="td-main" style="font-weight:600;color:var(--primary)">${i.days ? daysTxt(i.days) : '—'}</td><td data-label="${_dl('data.col.airport')}" class="td-main td-airport">${i.has_airport ? '<span class="airport-yes" title="Commercial airport">✈</span>' : '<span class="airport-no">—</span>'}</td><td data-label="${_dl('data.col.area')}" class="td-main">${barStackedHtml(i.area, 3684, 'var(--primary)')}</td><td data-label="${_dl('data.col.pop')}" class="td-main">${barStackedHtml(i.pop, 305000, 'var(--secondary)')}</td></tr>`).join('');
   tbody.querySelectorAll('.table-row-clickable').forEach(row => {
-    row.addEventListener('click', () => navigateTo('island', row.dataset.key));
+    row.addEventListener('click', e => {
+      if (e.target.closest('a') && (e.metaKey || e.ctrlKey || e.shiftKey)) return;   // new tab
+      e.preventDefault(); navigateTo('island', row.dataset.key);
+    });
   });
 }
 
@@ -5087,14 +5098,15 @@ function setupCompare() {
     const h = `#compare/${a}-vs-${b}`;
     if (location.hash !== h) { try { history.replaceState(history.state, '', location.pathname + location.search + h); } catch (_) {} }
   };
-  selA.addEventListener('change', () => { compareSelection[0] = selA.value || null; renderCompareView(); trackPair(); syncUrl(); });
-  selB.addEventListener('change', () => { compareSelection[1] = selB.value || null; renderCompareView(); trackPair(); syncUrl(); });
+  selA.addEventListener('change', () => { compareSelection[0] = selA.value || null; compareChosen.add(selA.value); renderCompareView(); trackPair(); syncUrl(); });
+  selB.addEventListener('change', () => { compareSelection[1] = selB.value || null; compareChosen.add(selB.value); renderCompareView(); trackPair(); syncUrl(); });
   // No initial render here: showView('compare') renders when the view is
   // actually opened. Rendering at boot pulled vs_verdicts.json (1.2 MB),
   // vs_faqs.json and two island JSONs into a hidden view on every page load.
 }
 
 function addToCompare(key) {
+  compareChosen.add(key);
   if (compareSelection.includes(key)) return;
   // Always set the clicked island as slot A, and ensure slot B has a default
   // for an immediate chart. If user clicked Rhodes, default the other slot to Chania.
@@ -7795,6 +7807,17 @@ function buildSectionNav() {
 function _mhNorm(s) { return _foldName(s); }
 /* Island names compare without accents, and ς = σ, so "μηλος" finds Μήλος (Dec 2026). */
 function _foldName(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ς/g, 'σ').trim(); }
+/* How well an island answers a search: 3 a name in full, 2 a name that starts with it, 1 a name that contains it, 0 no.
+   Names: English, Greek, and the other spellings people type (home.json "search": Zante, Thira, Mytilene…). q comes folded. */
+function _islandMatch(key, q) {
+  const own = [_foldName((ISLANDS_DATA[key] || {}).name), _foldName(typeof ISLAND_NAMES_EL !== 'undefined' ? ISLAND_NAMES_EL[key] : '')];
+  const other = q.length > 2 && typeof SEARCH_ALIASES !== 'undefined' && SEARCH_ALIASES[key] ? _foldName(SEARCH_ALIASES[key]).split(' ') : [];
+  q = q.replace(/\s+/g, ' ');
+  const q2 = q.replace(/ /g, '-');
+  if (own.includes(q) || other.includes(q2)) return 3;
+  if (own.some(n => n.startsWith(q)) || other.some(n => n.startsWith(q2))) return 2;
+  return own.some(n => n.includes(q)) ? 1 : 0;
+}
 let _whatsOn = null, _whatsOnMonth = 0;   // whats-on.json + month it was read for
 let _mhPicks = null;                       // phones: { keys, label, photos, lang } from renderMapRail
 let _mhPool = [];                          // every island tagged good this month, best first (picks follow the filters)
@@ -8183,8 +8206,7 @@ function setupMobileHome() {
   };
   const renderList = () => {
     const v = _mhNorm(q.value.trim()), filt = _filterCount() > 0;
-    const hits = ISLANDS.filter(i => ISLANDS_DATA[i.key] && islandPassesVibeFilters(i) && (!v ||
-      _mhNorm(islandName(i.key) + ' ' + (ISLANDS_DATA[i.key].name || '') + ' ' + elName(i.key)).includes(v)));
+    const hits = ISLANDS.filter(i => ISLANDS_DATA[i.key] && islandPassesVibeFilters(i) && (!v || _islandMatch(i.key, v)));
     const gs = {}; hits.forEach(i => { (gs[i.island_group || ''] = gs[i.island_group || ''] || []).push(i); });
     const sc = i => Number(getDisplayScore(i)) || 0;
     const order = Object.keys(gs).sort((a, b) => Math.max(...gs[b].map(sc)) - Math.max(...gs[a].map(sc)));

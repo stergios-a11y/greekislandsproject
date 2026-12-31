@@ -176,6 +176,9 @@ for f in h.get('featured', []):
 for k in h.get('hero_keys', []):
     if k not in dests:
         err(f'home.json: hero key "{k}" is not a destination')
+for k in h.get('search') or {}:
+    if k not in dests:
+        err(f'home.json: search names an unknown destination {k}')
 hm = h.get('map') or {}
 for k in list(hm.get('order', [])) + list(hm.get('labels', {})):
     if k not in dests:
