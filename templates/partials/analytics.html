@@ -1,2 +1,3 @@
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ga_id}}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ga_id}}');</script>
+<!-- Analytics and partner scripts wait for consent: see consent.js -->
+<script>try{var abC=JSON.parse(localStorage.getItem('ab-consent')||'null');if(abC&&abC.s&&Date.now()-abC.t<31536e6){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','{{ga_id}}')}}catch(e){}</script>
+<script defer src="/consent.js?v=1" data-ga="{{ga_id}}"{{partner}}></script>

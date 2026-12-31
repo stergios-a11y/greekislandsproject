@@ -30,7 +30,7 @@
     "theme_color": "#0B8FAC",
     "logo": "/logo-hero.svg",
     "og_image": "/og-image.png",
-    "head_extra": "<script async data-cfasync=\"false\" data-noptimize=\"1\" data-no-defer=\"1\" src=\"https://emrldtp.com/NTUxOTU3.js?t=551957\"></script>",
+    "partner_script": "https://emrldtp.com/NTUxOTU3.js?t=551957",
     "loading_logo": "/logo.svg"
   },
   "nav": [
@@ -154,7 +154,8 @@
     "compare": true,
     "itineraries": true,
     "collections": true,
-    "match": true
+    "match": true,
+    "ads": false
   },
   "landmasses": {
     "crete": [

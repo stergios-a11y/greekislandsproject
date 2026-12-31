@@ -49,7 +49,8 @@ def label(d, lang):
 
 def analytics():
     g = brand().get('ga_id')
-    return render('partials/analytics.html', ga_id=g) if g else ''
+    p = brand().get('partner_script')
+    return render('partials/analytics.html', ga_id=g, partner=f' data-partner="{esc(p)}"' if p else '') if g else ''
 
 
 def optional(_tpl, **kw):
@@ -77,7 +78,7 @@ def page_head(title, desc, urls, lang, style_v, og_title=None, og_image=None, ex
                  og_locale_alt='\n'.join(f'<meta property="og:locale:alternate" content="{l.get("og_locale", l["code"])}">'
                                          for l in M.languages() if l['code'] != lang and l['code'] in urls),
                  analytics=analytics() if analytics_tag else '', style_v=style_v, extra=extra,
-                 ads=optional('partials/ads_head.html') if ads else '', head_extra=b.get('head_extra', ''))
+                 ads=optional('partials/ads_head.html') if ads and M.feature('ads') else '', head_extra=b.get('head_extra', ''))
     return out + '\n</head>' if close else out
 
 

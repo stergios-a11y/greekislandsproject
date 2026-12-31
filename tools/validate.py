@@ -22,7 +22,7 @@ warn = warnings.append
 
 SCORE_DIMS = ('beach', 'hist', 'night', 'access', 'afford', 'car_need')
 REQUIRED_BRAND = ('site_name', 'site_url', 'author', 'theme_color', 'logo', 'og_image', 'brand_words')
-KNOWN_FEATURES = ('ferries', 'festivals', 'trip_cost', 'compare', 'itineraries', 'collections', 'match')
+KNOWN_FEATURES = ('ferries', 'festivals', 'trip_cost', 'compare', 'itineraries', 'collections', 'match', 'ads')
 THEME_TOKENS = ('primary', 'primary-mid', 'primary-light', 'primary-pale', 'primary-dark',
                 'surface', 'surface-2', 'surface-3', 'warm', 'warm-dark', 'warm-light', 'warm-pale',
                 'highlight', 'secondary', 'ink', 'ink-1', 'ink-2', 'ink-3', 'ink-4', 'ink-5',

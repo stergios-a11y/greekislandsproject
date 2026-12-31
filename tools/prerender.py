@@ -2207,10 +2207,9 @@ def render_page(key, data, meta, lang='en'):
               f'<meta property="article:modified_time" content="{modified_date}">'
               + (f'\n<link rel="preload" as="image" href="{esc(hero_src_1280(_hero_url))}" fetchpriority="high">' if _hero_url else ''))
     _extra = f'<script type="application/ld+json">{schema_json}</script>'
-    # Analytics for island pages loads deferred at the end of <body> (below), not in <head>.
     _head = shell.page_head(title, description, {'en': url_en, 'el': url_el}, lang, STYLE_V,
                             og_image=f'{SITE_URL}/og/{key}.jpg', extra=_extra, early=_early,
-                            analytics_tag=False, ads=True, close=False)
+                            ads=True, close=False)
     return f'''{_head}
 <style>
   /* Minimal SEO body styling — these elements exist only in pre-rendered pages */
@@ -2554,6 +2553,7 @@ def render_page(key, data, meta, lang='en'):
 
     </div>
   </div>
+  <footer id="site-footer"><div class="footer-line"><span class="footer-copy" data-i18n="footer.copyright">© {_date_mod.today().year} {shell.brand()['site_name']}</span> · {shell.footer_links(lang)}</div></footer>
 </main>
 
 <!-- SPA hydration — load Leaflet + Chart.js + i18n + script.js, then swap
@@ -2564,8 +2564,8 @@ def render_page(key, data, meta, lang='en'):
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="{asset_prefix}market-data.js?v={_market.version()}"></script>
-<script src="{asset_prefix}i18n.js?v=69"></script>
-<script src="{asset_prefix}script.js?v=224"></script>
+<script src="{asset_prefix}i18n.js?v=70"></script>
+<script src="{asset_prefix}script.js?v=225"></script>
 <script>
   // Static-page hydration handoff: once script.js loads and renderIslandPage
   // populates view-detail, hide the SEO fallback and show view-detail.
@@ -2611,22 +2611,6 @@ def render_page(key, data, meta, lang='en'):
       }}
     }}, 200);
   }})();
-</script>
-<script>
-// Track that someone viewed this page (same GA as main site)
-(function() {{
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id={GA_ID}';
-  document.head.appendChild(s);
-  window.dataLayer = window.dataLayer || [];
-  // Assigned to window, not declared: this snippet runs inside an IIFE, so a
-  // function declaration would be scoped to it and script.js could never see
-  // gtag — which is exactly how affiliate_click and section_view went missing.
-  window.gtag = window.gtag || function(){{ dataLayer.push(arguments); }};
-  gtag('js', new Date());
-  gtag('config', '{GA_ID}');
-}})();
 </script>
 
 </body>

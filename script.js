@@ -6458,6 +6458,7 @@ window.renderInternational = renderInternational;
 const QUIZ_QUESTIONS = [
   {
     id: 'party',
+    any: "Not sure yet", any_el: "Δεν ξέρω ακόμα",
     question: 'What kind of trip are you planning?',
     question_el: 'Τι είδους ταξίδι σχεδιάζεις;',
     options: ['Solo adventure', 'Couple getaway', 'Family vacation', 'Friend group'],
@@ -6471,6 +6472,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 'duration',
+    any: "Not decided yet", any_el: "Δεν έχω αποφασίσει",
     question: 'How long have you got?',
     question_el: 'Πόσο χρόνο έχεις;',
     options: ['2–3 days', '4–5 days', 'About a week', '10 days or more'],
@@ -6484,6 +6486,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 'priority',
+    any: "Doesn't matter, a bit of everything", any_el: "Δεν με νοιάζει, λίγο απ’ όλα",
     question: 'What matters most to you?',
     question_el: 'Τι σε ενδιαφέρει περισσότερο;',
     options: ['Beaches & swimming', 'History & culture', 'Nightlife & food', 'Peace & nature'],
@@ -6497,6 +6500,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 'budget',
+    any: "Doesn't matter, leave budget out of it", any_el: "Δεν με νοιάζει το budget",
     question: 'What is your budget level?',
     question_el: 'Ποιος είναι ο προϋπολογισμός σου;',
     options: ['Budget (backpacker)', 'Mid-range', 'Splurge-ready', 'No limit'],
@@ -6510,6 +6514,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 'scene',
+    any: "Doesn't matter, either is fine", any_el: "Δεν με νοιάζει, όλα μου κάνουν",
     question: 'Cosmopolitan or quiet?',
     question_el: 'Κοσμοπολίτικο ή ήσυχο;',
     options: ['Cosmopolitan — bars, boutiques, be seen', 'Lively, but not a scene',
@@ -6525,6 +6530,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 'month',
+    any: "Not decided yet", any_el: "Δεν έχω αποφασίσει",
     question: 'When are you travelling?',
     question_el: 'Πότε ταξιδεύεις;',
     // Four seasons rather than twelve months. Nobody picking a Greek island
@@ -6543,6 +6549,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 'transport',
+    any: "Doesn't matter, whatever works", any_el: "Δεν με νοιάζει, όπως βολεύει",
     question: 'How are you getting there?',
     question_el: 'Πώς φτάνεις στο νησί;',
     options: ['By car', 'Ferry — up to 5 hours', 'Ferry — any length', 'Fly in'],
@@ -6556,6 +6563,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 'car',
+    any: "Not sure yet", any_el: "Δεν ξέρω ακόμα",
     question: 'Will you have a car on the island?',
     question_el: 'Θα έχεις αυτοκίνητο στο νησί;',
     options: ['Yes, I want to rent one', 'No, I prefer walking / public transport'],
@@ -6569,6 +6577,7 @@ const QUIZ_QUESTIONS = [
   },
 ];
 let quizAnswers = {};
+let quizAny = {};      // questions answered with "doesn't matter": no entry in quizAnswers, so they never touch the score
 let quizStep = 0;
 let quizInitialized = false;
 let quizDirection = 1; // 1 = forward, -1 = back
@@ -6598,7 +6607,7 @@ function renderQuizStep() {
     : `<div class="quiz-options">${options.map((opt, i) => `<button class="quiz-option ${quizAnswers[quizStep] === i ? 'selected' : ''}" data-idx="${i}">${q.icons && q.icons[i] ? `<span class="quiz-opt-ic" aria-hidden="true">${q.icons[i]}</span>` : ''}<span class="quiz-opt-tx"><b>${opt}</b>${subs[i] ? `<small>${subs[i]}</small>` : ''}</span></button>`).join('')}</div>`;
 
   const n = QUIZ_QUESTIONS.length, stepLabel = t('quiz.step').replace('{n}', quizStep + 1).replace('{total}', n);
-  container.innerHTML = `<div class="quiz-progress"><span class="quiz-step-label">${stepLabel}</span><span class="quiz-bar"><i style="width:${Math.round((quizStep + 1) / n * 100)}%"></i></span>${QUIZ_QUESTIONS.map((_, i) => `<div class="quiz-dot ${i < quizStep ? 'done' : i === quizStep ? 'current' : ''}"></div>`).join('')}</div><div class="quiz-card quiz-card-entering quiz-card-from-${quizDirection > 0 ? 'right' : 'left'}"><div class="quiz-question">${questionText}</div>${why ? `<p class="quiz-why">${why}</p>` : ''}${optionsHtml}<div class="quiz-nav-back">${quizStep > 0 ? `<button class="quiz-back-btn">← ${backLabel}</button>` : ''}<button class="quiz-skip-btn">${t('quiz.skip')} →</button></div></div>`;
+  container.innerHTML = `<div class="quiz-progress"><span class="quiz-step-label">${stepLabel}</span><span class="quiz-bar"><i style="width:${Math.round((quizStep + 1) / n * 100)}%"></i></span>${QUIZ_QUESTIONS.map((_, i) => `<div class="quiz-dot ${i < quizStep ? 'done' : i === quizStep ? 'current' : ''}"></div>`).join('')}</div><div class="quiz-card quiz-card-entering quiz-card-from-${quizDirection > 0 ? 'right' : 'left'}"><div class="quiz-question">${questionText}</div>${why ? `<p class="quiz-why">${why}</p>` : ''}${optionsHtml}<button type="button" class="quiz-any${quizAny[quizStep] ? ' selected' : ''}"><b>${escapeHtml(pickLang(q, 'any'))}</b> <small>${t('quiz.any')}</small></button><div class="quiz-nav-back">${quizStep > 0 ? `<button class="quiz-back-btn">← ${backLabel}</button>` : ''}</div></div>`;
   setQuizBackdrop(q.photo);
   // Phones: the whole step is one screen — Back/Skip ride on the progress row,
   // the front-runners dock at the bottom (CSS, #view-match.mq-live).
@@ -6614,7 +6623,7 @@ function renderQuizStep() {
 
   container.querySelectorAll('.quiz-option').forEach(btn => {
     btn.addEventListener('click', () => {
-      quizAnswers[quizStep] = parseInt(btn.dataset.idx);
+      quizAnswers[quizStep] = parseInt(btn.dataset.idx); delete quizAny[quizStep];
       if (quizStep < QUIZ_QUESTIONS.length - 1) {
         quizDirection = 1;
         quizStep++;
@@ -6631,10 +6640,9 @@ function renderQuizStep() {
   if (backBtn) backBtn.addEventListener('click', () => {
     if (quizStep > 0) { quizDirection = -1; quizStep--; renderQuizStep(); }
   });
-  // Skip = no answer for this question; the scorer already tolerates gaps.
-  const skipBtn = container.querySelector('.quiz-skip-btn');
-  if (skipBtn) skipBtn.addEventListener('click', () => {
-    delete quizAnswers[quizStep];
+  // "Doesn't matter" = no answer for this question; the scorer leaves it out.
+  container.querySelector('.quiz-any').addEventListener('click', () => {
+    delete quizAnswers[quizStep]; quizAny[quizStep] = true;
     if (quizStep < QUIZ_QUESTIONS.length - 1) { quizDirection = 1; quizStep++; renderQuizStep(); }
     else computeQuizResults();
   });
@@ -7209,7 +7217,7 @@ function quizDecorateOptions() {
     const pct = (arr, p) => { const s = arr.slice().sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(p * (s.length - 1)))]; };
     const day = tier => Object.values(QZC.islands).filter(c => c.room && c.room[tier]).map(c =>
       c.room[tier] * qzSeas(M.season_room, mk) / 2 + c.meal_pp_mid * (tier === 'budget' ? M.meal_budget : tier === 'comfort' ? M.meal_comfort : 1));
-    const pp = qzL(' / day pp', ' / μέρα το άτομο');
+    const pp = qzL(' / day pp', ' /άτομο/μέρα');
     ['budget', 'mid', 'comfort'].forEach((tier, i) => { const d = day(tier); put(i, '≈ ' + qzEur(qzRnd(pct(d, 0.25))) + '–' + fmtEur(qzRnd(pct(d, 0.75))) + pp); });
     const dc = day('comfort'); put(3, qzEur(qzRnd(pct(dc, 0.75))) + '+' + pp);
   }
@@ -7459,7 +7467,7 @@ function computeQuizResults() {
     try { track('quiz_saved', { n: scored.length }); } catch (_) {}
   });
   quizSizeBand();
-  results.querySelector('.quiz-retake-btn').addEventListener('click', () => { quizAnswers = {}; quizStep = 0; quizPrevRanks = null; quizSeenKeys = {};
+  results.querySelector('.quiz-retake-btn').addEventListener('click', () => { quizAnswers = {}; quizAny = {}; quizStep = 0; quizPrevRanks = null; quizSeenKeys = {};
     const cb = document.getElementById('cta-affiliate'); if (cb) cb.style.display = 'none';
     renderQuizStep(); });
 }
@@ -8141,7 +8149,7 @@ function setupMobileHome() {
   // ---- first visit: say what this is (a bare map of numbered circles explained nothing)
   let seen = true;
   try { seen = localStorage.getItem('ab-welcome') === '1'; } catch (_) {}
-  if (!seen) {
+  const welcome = () => {
     const card = document.createElement('div');
     card.className = 'mh-welcome'; card.id = 'mh-welcome';
     card.setAttribute('role', 'dialog'); card.setAttribute('aria-labelledby', 'mh-welcome-h');
@@ -8168,7 +8176,9 @@ function setupMobileHome() {
     // Using anything else on the screen means they've got it.
     [top, bar].forEach(el => el.addEventListener('click', () => bye('other'), true));
     setTimeout(() => { if (typeof mapInstance !== 'undefined' && mapInstance) mapInstance.once('dragstart zoomstart', () => bye('map')); }, 800);
-  }
+  };
+  // One card at a time: the cookie question first, then this.
+  if (!seen) { if (window.abConsent && abConsent.asking()) document.addEventListener('ab-consent', welcome, { once: true }); else welcome(); }
 
   // ---- island list panel (no keyboard until "Type a name" is tapped)
   const groups = {};

@@ -398,7 +398,7 @@ const UI_TEXT = {
   'match.results.sub': { en: 'Matched on your preferences — click any to explore', el: 'Με βάση τις προτιμήσεις σου — πάτα οποιοδήποτε για εξερεύνηση' },
   'match.retake': { en: 'Retake quiz', el: 'Επανάληψη' },
   'quiz.back': { en: 'Back', el: 'Πίσω' },
-  'quiz.skip': { en: 'Skip this question', el: 'Παράλειψη ερώτησης' },
+  'quiz.any': { en: 'won’t affect your match', el: 'δεν επηρεάζει το αποτέλεσμα' },
   'quiz.step': { en: 'Question {n} of {total}', el: 'Ερώτηση {n} από {total}' },
   'quiz.live.foot': { en: 'Answer all 8 to see why each one matches', el: 'Απάντησε και τις 8 για να δεις γιατί ταιριάζει το καθένα' },
   'quiz.next': { en: 'Next →', el: 'Επόμενο →' },
