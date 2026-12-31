@@ -37,5 +37,32 @@
     "folegandros",
     "naxos",
     "skopelos"
-  ]
+  ],
+  "map": {
+    "known": 23,
+    "order": [
+      "santorini", "mykonos", "kastellorizo", "rhodes", "corfu", "heraklion", "chania", "zakynthos", "kos",
+      "milos", "lefkada", "naxos", "paros", "kefalonia", "skiathos", "hydra", "lesvos", "samos",
+      "karpathos", "kythira", "chios", "lemnos", "thasos", "evia-south", "koufonisia", "ikaria",
+      "elafonisos", "folegandros", "ithaca", "symi", "aegina", "tinos", "astypalaia", "skopelos", "amorgos",
+      "evia-north", "patmos", "serifos", "syros", "samothrace", "kalymnos", "leros", "sifnos", "ios",
+      "rethymno", "kythnos", "andros", "evia-central", "antiparos", "lasithi", "kea", "spetses", "alonnisos",
+      "poros", "paxos", "skyros", "agistri", "salamis", "gavdos", "kastos", "kalamos", "ammouliani",
+      "agios-efstratios", "anafi", "nisyros", "tilos", "leipsoi", "meganisi", "erikousa", "kasos",
+      "antikythera", "iraklia", "pserimos", "telendos", "sikinos", "agathonisi", "oinousses", "kimolos",
+      "othonoi", "arki", "mathraki", "psara", "donousa", "thymaina", "fournoi", "therasia", "halki",
+      "schoinoussa"
+    ],
+    "labels": {
+      "heraklion": {"en": "Heraklion", "el": "Ηράκλειο"},
+      "chania": {"en": "Chania", "el": "Χανιά"},
+      "rethymno": {"en": "Rethymno", "el": "Ρέθυμνο"},
+      "lasithi": {"en": "Lasithi", "el": "Λασίθι"},
+      "evia-north": {"en": "North Evia", "el": "Βόρεια Εύβοια"},
+      "evia-central": {"en": "Central Evia", "el": "Κεντρική Εύβοια"},
+      "evia-south": {"en": "South Evia", "el": "Νότια Εύβοια"},
+      "kea": {"en": "Kea", "el": "Κέα"},
+      "agios-efstratios": {"en": "Ag. Efstratios", "el": "Αγ. Ευστράτιος"}
+    }
+  }
 }

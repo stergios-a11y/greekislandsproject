@@ -82,7 +82,9 @@ def clusters():
 
 
 def home():
-    """{"featured": [{key, tagEn, tagEl}], "hero_keys": [...]}"""
+    """{"featured": [{key, tagEn, tagEl}], "hero_keys": [...],
+    "map": {"known": n, "order": [...], "labels": {key: {en, el}}}} — map: who gets a circle first on the
+    homepage map (the first n even when zoomed right out) and shorter names for its labels."""
     return _load('home.json')
 
 
@@ -183,6 +185,7 @@ def render_js():
         f'const ISLAND_CLUSTERS = {json.dumps(clusters(), ensure_ascii=False, indent=2)};\n'
         f'const HOMEPAGE_FEATURED = {json.dumps(h["featured"], ensure_ascii=False, indent=2)};\n'
         f'const HOME_HERO_KEYS = {json.dumps(h["hero_keys"], ensure_ascii=False)};\n'
+        f'const HOME_MAP = {json.dumps(h.get("map", {}), ensure_ascii=False)};\n'
         f'const WTV_TAGS = {_obj_lines(wtv_tags())};\n'
         + _ferry_js()
     )

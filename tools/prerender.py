@@ -2564,8 +2564,8 @@ def render_page(key, data, meta, lang='en'):
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="{asset_prefix}market-data.js?v={_market.version()}"></script>
-<script src="{asset_prefix}i18n.js?v=67"></script>
-<script src="{asset_prefix}script.js?v=222"></script>
+<script src="{asset_prefix}i18n.js?v=68"></script>
+<script src="{asset_prefix}script.js?v=223"></script>
 <script>
   // Static-page hydration handoff: once script.js loads and renderIslandPage
   // populates view-detail, hide the SEO fallback and show view-detail.
@@ -2902,7 +2902,7 @@ def generate_ferries_page(island_keys):
             '  .ferry-nav-label { display: block; font-weight: 700; color: var(--ink-2, #333); margin-bottom: 4px; }\n'
             '  .ferry-nav a { color: var(--primary-dark, #076880); text-decoration: none; font-weight: 600; }\n'
             '  .ferry-nav a:hover { text-decoration: underline; }\n'
-            '  .ferry-port { margin-bottom: 40px; }\n'
+            '  .ferry-port { margin-bottom: 40px; scroll-margin-top: 84px; }\n'
             '  .ferry-port h2 { font-family: var(--font-display, Georgia), serif; font-size: 26px; margin: 0 0 16px; padding-bottom: 6px; border-bottom: 2px solid var(--primary, #0B8FAC); }\n'
             '  .ferry-lead { font-size: 15px; color: var(--ink-1, #444); line-height: 1.6; margin: 0 0 14px; max-width: 760px; }\n'
             '  .ferry-lead a { color: var(--primary-dark, #076880); font-weight: 600; }\n'

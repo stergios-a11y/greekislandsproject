@@ -82,15 +82,7 @@ const SCORE_COLORS = {
   beach: '#1B4F8A', hist: '#5A7A3A', night: '#C0522A', access: '#C4962A', afford: '#7B5EA7', car_need: '#6B7280',
 };
 
-/* Styling for a marker that fails the active filters.
-   These used to be drawn #c8c8c8 with #999 text — grey on grey, about 1.6:1 —
-   and then Leaflet applied opacity 0.22 on top of that. The two effects stacked
-   and the pins became unreadable ghosts, worst on a bright phone screen. One
-   dimming mechanism now, dark enough that white text stays legible. */
-const DIM_FILL = '#6B7683';
-const DIM_TEXT = '#fff';
-const DIM_SHADOW = '0 1px 3px rgba(0,0,0,.18)';
-const DIM_OPACITY = 0.65;
+const DIM_OPACITY = 0.65;   // home map: islands that fail the active filters (small grey dots, .mk-dot)
 
 function scoreToColor(s) {
   if (s >= 4.5) return '#1B5E20'; // deep green (best)
@@ -348,6 +340,8 @@ function addThemeAwareTiles(map, options = {}) {
    Leaflet control would switch; firing baselayerchange keeps the dark-mode
    labels logic in sync. */
 function _syncLayerSeg(isSat) {
+  const hm = document.getElementById('main-map');
+  if (hm) hm.classList.toggle('map-sat', isSat);   // island names turn white over the photo
   document.querySelectorAll('#mf-layer-seg .mf-seg, #mh-layer .mf-seg').forEach(b => {
     const on = (b.dataset.layer === 'sat') === isSat;
     b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -1721,33 +1715,36 @@ function setupMap() {
     }
   }, { passive: false });
   renderMapMarkers();
-  // Re-draw only when the grouped/branched state actually flips — zooming
-  // within a state shouldn't rebuild 88 markers.
-  mapInstance.on('zoomend', () => {
-    const g = clusterGroupingActive();
-    if (g !== _lastGrouped) { _lastGrouped = g; renderMapMarkers(); }
-    else if (!g) drawClusterSpokes();
-  });
-  _lastGrouped = clusterGroupingActive();
+  // Every zoom level has its own layout; markers that keep their place are left alone.
+  mapInstance.on('zoomend', renderMapMarkers);
+  mapInstance.on('zoomstart', () => _mapTip());
+  mapInstance.on('click', e => { if (e.originalEvent && _mapIsTouch(e.originalEvent)) _mapTouch(e.containerPoint); });
+  // Names are measured in the site font: measure again once it has arrived.
+  try {
+    document.fonts.load('800 12px ' + getComputedStyle(document.documentElement).getPropertyValue('--font-ui').trim())
+      .then(() => { _mapTextW = {}; renderMapMarkers(); }).catch(() => {});
+  } catch (_) {}
   const searchInput = document.getElementById('islandSearch');
   if (searchInput) searchInput.addEventListener('input', filterIslands);
 }
 
 /* ============================================================
-   SATELLITE CLUSTERS ON THE MAIN MAP
-   Small islands that aren't worth a trip alone are folded into their gateway
-   island while zoomed out: the gateway keeps its own score and size, and wears
-   a tight orbit carrying one moon per satellite. Each moon sits at the real
-   compass bearing of its island and takes that island's own score colour, so
-   the node says how many / which way / how good before anyone clicks.
-   Past CLUSTER_ZOOM the members reappear as ordinary markers with spokes.
+   HOME MAP: circles, names and dots (Dec 2026)
+   Nothing covers anything. The best-known islands are circles with their score and
+   name; every other island is a dot, and becomes a circle once zooming in makes room
+   for it. (Before: up to 88 circles at every zoom. On a
+   phone 45 of 75 had their score hidden and a tap on Santorini opened Anafi.)
+   Who gets a circle first: HOME_MAP (markets/<market>/home.json), or the scores when
+   the reader ranks the map. Islands that fail a filter are faint dots and take no room.
    ============================================================ */
-const CLUSTER_ZOOM = 8;              // below → grouped, at/above → branched
-let clusterSpokes = [];              // polylines drawn in the branched state
-let _lastGrouped = null;             // so we only re-render when the state flips
+const MAP_FAR_ZOOM = 6;              // zoomed out further than this, only the best-known islands are circles…
+const MAP_TOP_RANKED = 30;           // …or the first 30 of a ranking
+const SPOKE_ZOOM = 8;                // from here dotted lines join small islands to their gateway
+let clusterSpokes = [];
+let _mapLay = null;                  // what is drawn now, in world pixels: { z, R, C: circles, dots, off }
+let _mapPicks = [];                  // this month's picks after 'Show on map': circles first, numbered, with a gold ring
 
-/* Does an island survive the island-group dropdown? Used to keep a cluster's
-   orbit honest — a moon must never represent an island the filter excluded. */
+/* Does an island survive the island-group dropdown? */
 function _passesGroupFilter(key) {
   if (typeof currentGroupFilter === 'undefined' || currentGroupFilter === 'all') return true;
   const isl = (typeof ISLANDS_DATA !== 'undefined') ? ISLANDS_DATA[key] : null;
@@ -1756,70 +1753,7 @@ function _passesGroupFilter(key) {
   if (currentGroupFilter === '__airport_no__') return !isl.has_airport;
   return isl.island_group === currentGroupFilter;
 }
-
-/* Which clusters treat this island as their base.
-   A cluster is only drawn as an orbit when the gateway AND every member pass the
-   active filter. Today all five clusters sit inside a single island group, so
-   group filtering never trips this — but the check keeps the orbit truthful if
-   a future cluster ever straddles two groups. */
-function clustersGatedBy(key) {
-  if (typeof ISLAND_CLUSTERS === 'undefined') return [];
-  return Object.entries(ISLAND_CLUSTERS)
-    .filter(([, c]) => c.gateway === key)
-    .filter(([, c]) => _passesGroupFilter(c.gateway) &&
-                       (c.members || []).every(_passesGroupFilter))
-    .map(([ck, c]) => ({ ck, ...c }));
-}
-
-/* Grouping is a lens, not a filter.
-   It used to switch off for ANY dropdown selection, which killed the clusters
-   exactly when they are most useful — filtering to one island group is how you
-   cut the clutter on a phone. Group filtering is safe because a cluster never
-   spans two groups, and clustersGatedBy() now verifies that per cluster.
-   The airport filters are different: 4 of the 5 gateways have an airport while
-   their members do not, so an orbit there would display islands that fail the
-   filter. Those stay ungrouped, as does an active text search. */
-function clusterGroupingActive() {
-  if (typeof ISLAND_CLUSTERS === 'undefined' || !mapInstance) return false;
-  const term = ((document.getElementById('islandSearch')?.value ||
-                 document.getElementById('bp-hero-search')?.value) || '').trim();
-  if (term) return false;
-  if (typeof currentGroupFilter !== 'undefined' &&
-      (currentGroupFilter === '__airport_yes__' || currentGroupFilter === '__airport_no__')) return false;
-  return mapInstance.getZoom() < CLUSTER_ZOOM;
-}
-/* Bearing of a satellite from its gateway, maths orientation (0 = east,
-   +90° = north). The renderer flips to screen space with y = cy - r*sin(a),
-   so dy must be (member - gateway). Longitude scaled by cos(lat) keeps the
-   bearing true on Mercator instead of stretched. */
-function _satBearing(g, m) {
-  const dx = (m.lng - g.lng) * Math.cos(g.lat * Math.PI / 180);
-  const dy = (m.lat - g.lat);
-  return Math.atan2(dy, dx);
-}
-/* Spread moons that share almost the same bearing just enough to stay legible,
-   preserving their order and re-centring the fan on the true mean bearing. */
-function _spreadMoons(list, minSep) {
-  if (list.length < 2) return list;
-  list.sort((p, q) => p.a - q.a);
-  const meanOf = arr => Math.atan2(
-    arr.reduce((t, o) => t + Math.sin(o.a), 0),
-    arr.reduce((t, o) => t + Math.cos(o.a), 0));
-  const mean = meanOf(list);
-  if (list.length * minSep >= 2 * Math.PI) {
-    list.forEach((o, i) => { o.a = mean + i * (2 * Math.PI / list.length); });
-    return list;
-  }
-  for (let i = 1; i < list.length; i++)
-    if (list[i].a - list[i - 1].a < minSep) list[i].a = list[i - 1].a + minSep;
-  let shift = mean - meanOf(list);
-  while (shift > Math.PI) shift -= 2 * Math.PI;
-  while (shift < -Math.PI) shift += 2 * Math.PI;
-  list.forEach(o => { o.a += shift; });
-  return list;
-}
-/* Does a single island key survive the active vibe filters? Used so each moon
-   in a cluster can be judged on its own merits rather than the gateway's. */
+/* Does a single island key survive the active vibe filters? */
 function satPasses(key) {
   const m = (typeof ISLANDS_DATA !== 'undefined') ? ISLANDS_DATA[key] : null;
   if (!m) return true;
@@ -1827,64 +1761,117 @@ function satPasses(key) {
   catch (_) { return true; }
 }
 
-/* Does anything in this cluster match — the gateway, or any satellite? If so
-   the marker must stay at full opacity, otherwise a matching island would be
-   faded to 0.65 along with the rest of the group. */
-function clusterHasMatch(gatewayKey, clusters) {
-  if (satPasses(gatewayKey)) return true;
-  return (clusters || []).some(c => (c.members || []).some(satPasses));
+/* Islands in the order they get a circle, and how many of them may have one when far out. */
+function _mapOrder(list) {
+  const hm = (typeof HOME_MAP !== 'undefined' && HOME_MAP) || {}, pos = {};
+  (hm.order || []).forEach((k, n) => { pos[k] = n; });
+  const fame = i => (i.key in pos ? pos[i.key] : 999);
+  const ranked = currentMapMode !== 'overall' || !hm.order;
+  const sorted = list.slice().sort(ranked ? (a, b) => (getDisplayScore(b) - getDisplayScore(a)) || (fame(a) - fame(b))
+                                          : (a, b) => (fame(a) - fame(b)) || (b.total - a.total));
+  const picks = _mapPicks.map(k => sorted.find(i => i.key === k)).filter(Boolean);
+  return {
+    top: ranked ? MAP_TOP_RANKED : (hm.known || MAP_TOP_RANKED),
+    list: [...picks, ...sorted.filter(i => !picks.includes(i))],
+  };
+}
+function _mapLabel(key) {
+  const l = ((typeof HOME_MAP !== 'undefined' && HOME_MAP.labels) || {})[key];
+  return (_mapPicks.includes(key) ? _mapPicks.indexOf(key) + 1 + '. ' : '') + ((l && l[CURRENT_LANG]) || islandName(key));
+}
+let _mapTextC = null, _mapTextW = {};   // label widths in the site font; emptied when the web font arrives
+function _mapLabelW(s) {
+  if (!_mapTextC) _mapTextC = document.createElement('canvas').getContext('2d');
+  if (!_mapTextW[s]) {
+    _mapTextC.font = '800 11.5px ' + (getComputedStyle(document.documentElement).getPropertyValue('--font-ui').trim() || 'sans-serif');
+    _mapTextW[s] = Math.ceil(_mapTextC.measureText(s).width) + 3;
+  }
+  return _mapTextW[s];
 }
 
-/* Gateway marker + orbit + moons. Mirrors makeMarkerIcon()'s sizing so the
-   island itself looks identical to every other island on the map. */
-function makeSatelliteIcon(score, dimmed, clusters) {
-  const color = dimmed ? DIM_FILL : scoreToColor(score);
-  // Filtered-out main island: the same small dot as any other filtered island; its matching
-  // satellites grow instead, so the match is what you see (the grey numbered core used to stay full size).
-  const size = dimmed ? 8 : Math.round(20 + score * 2), r = size / 2;
-  const z = mapInstance ? mapInstance.getZoom() : 6;
-  const zf = Math.max(0, Math.min(1, (z - 6) / 2));          // grows a little as you zoom
-  const moon = 3.6 + zf * 1.1, hit = dimmed ? moon * 1.7 : moon;
-  const orbit = r + (dimmed ? hit + 2 : 4.5) + zf * 5;
-  const box = Math.ceil((orbit + hit + 3) * 2), cx = box / 2, cy = box / 2;
-
-  const meta = (typeof ISLANDS_DATA !== 'undefined') ? ISLANDS_DATA : {};
-  const gate = clusters[0];
-  const gm = meta[gate.gateway] || {};
-  let moons = [];
-  clusters.forEach(c => (c.members || []).forEach(k => {
-    if (!meta[k]) return;
-    // Each satellite is judged on its own merits. Previously every moon
-    // inherited the gateway's verdict, so a cluster whose gateway failed the
-    // filter went entirely grey even when a member matched — the island you
-    // were looking for was hidden inside a dead-looking blob.
-    moons.push({ k, a: _satBearing(gm, meta[k]), s: meta[k].total, dim: !satPasses(k) });
-  }));
-  moons = _spreadMoons(moons, (hit * 2 + 2.5) / orbit);
-
-  const dots = moons.map(o => {
-    const x = cx + orbit * Math.cos(o.a), y = cy - orbit * Math.sin(o.a);
-    const mr = (dimmed && !o.dim) ? hit : moon;
-    const ring = (dimmed && !o.dim) ? 'border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);box-sizing:border-box;' : '';
-    return `<i class="sat-moon" style="left:${(x - mr).toFixed(1)}px;top:${(y - mr).toFixed(1)}px;
-      width:${(mr * 2).toFixed(1)}px;height:${(mr * 2).toFixed(1)}px;${ring}
-      background:${o.dim ? DIM_FILL : scoreToColor(o.s)}"></i>`;
-  }).join('');
-
-  return L.divIcon({
-    className: 'custom-marker sat-marker',
-    html: `<div class="sat-wrap" style="width:${box}px;height:${box}px">
-        <svg width="${box}" height="${box}" aria-hidden="true">
-          <circle cx="${cx}" cy="${cy}" r="${orbit.toFixed(1)}" fill="none"
-                  stroke="${color}" stroke-width="1.5" opacity="${dimmed ? '.3' : '.5'}"/>
-        </svg>
-        <span class="sat-core${dimmed ? ' sat-core-dot' : ''}" style="left:${cx - r}px;top:${cy - r}px;width:${size}px;height:${size}px;
-          background:${color};color:${dimmed ? DIM_TEXT : '#fff'}">${dimmed ? '' : fmt(score)}</span>
-        ${dots}
-      </div>`,
-    iconSize: [box, box], iconAnchor: [box / 2, box / 2],
+/* Places every island for the current zoom, in world pixels: panning moves the drawing, it does not redo it.
+   One island at a time, the best known first. A circle needs clear water around it and its name must fit beside
+   it, so nobody's name or circle is ever covered and a circle without a name is rare. */
+function layoutHomeMap() {
+  const z = mapInstance.getZoom(), R = z < 6 ? 13 : z < 7 ? 14 : 15, GAP = z < 6 ? 3 : 5, RIM = R + (z < 6 ? 4 : 5), H = 14, FAMOUS = 24;
+  const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const toBox = (p, b) => Math.hypot(Math.max(b.x - p.x, 0, p.x - b.x - b.w), Math.max(b.y - p.y, 0, p.y - b.y - H));
+  const at = i => { const p = mapInstance.project([i.lat, i.lng], z); return { x: p.x, y: p.y }; };
+  const shown = ISLANDS.filter(i => _shownOnMap(i.key));
+  const on = shown.filter(islandPassesVibeFilters);
+  const off = shown.filter(i => !islandPassesVibeFilters(i)).map(i => { const p = at(i); return { i, kind: 'off', p, t: p }; });
+  // A search, filter or region leaves few islands: all of them may be circles, however far out we are.
+  const all = z >= MAP_FAR_ZOOM || on.length < ISLANDS.length;
+  const { top, list } = _mapOrder(on), view = mapInstance.getPixelBounds();
+  const todo = list.map((i, n) => ({ i, n, p: at(i) }));
+  // Eight places for each name: right, left, under and over (these two slide to stay on the screen), then the corners.
+  // Every place has its price (order of preference, cut off by the edge, dots covered). Who gets in whose way is
+  // worked out here once, so that trying many arrangements below costs next to nothing.
+  todo.forEach(o => {
+    const w = _mapLabelW(_mapLabel(o.i.key)), { x, y } = o.p, r = R * .7;
+    const seen = view.contains([x, y]), lo = view.min.x + 3, hi = view.max.x - 3;   // only names on the screen mind its edges
+    const cx = seen ? Math.min(x - 6, Math.max(lo, x - w + 6, Math.min(x - w / 2, hi - w))) : x - w / 2;
+    const around = todo.filter(q => q !== o && Math.abs(q.p.x - x) < w + 2 * R + 14 && Math.abs(q.p.y - y) < 3 * R + 14);
+    o.near = [];
+    around.forEach(q => { q.d = far(o.p, q.p); if (q.d < 2 * R + GAP) o.near[q.n] = true; });
+    o.spots = [[x + R + 3, y - H / 2, 'r'], [x - R - 3 - w, y - H / 2, 'l'], [cx, y + R + 1], [cx, y - R - 1 - H],
+      [x - w + r, y - R - H + 1], [x - r, y - R - H + 1], [x - w + r, y + R - 1], [x - r, y + R - 1]].map(([bx, by, side], s) => {
+      const b = { x: bx, y: by, w, h: H, side, air: R + (s > 3 ? 4 : 2), hits: [], level: [], bars: [], blocks: [], cost: s + (seen ? Math.max(0, lo - bx, bx + w - hi) * 3 : 0) };
+      around.forEach(q => {
+        const d = toBox(q.p, b), k = q.d && q.d < RIM ? RIM / q.d : 1;   // a dot under this circle will sit on its rim
+        if ((k > 1 ? toBox({ x: x + (q.p.x - x) * k, y: y + (q.p.y - y) * k }, b) : d) < 4) b.cost += 5;
+        if (d >= R + 10) return;
+        if (d < b.air) b.hits[q.n] = true;                                             // a circle there and the name does not fit
+        if (Math.abs(q.p.y - by - H / 2) < 11) b.level[q.n] = true;                    // it would read as that circle's name: '3.8 Rhodes'
+        if (d < R + 2 || b.level[q.n]) { b.bars[q.n] = true; if (q.n > o.n && !o.near[q.n]) b.blocks.push(q); }   // no circle can stand there
+      });
+      return b;
+    });
   });
+  const free = (q, C) => C.every(c => !c.near[q.n] && !(c.box && c.box.bars[q.n]));
+  const place = (o, C, luck) => {
+    if (!(all || o.n < top) || !free(o, C)) return null;
+    let box = null, least = 1e9;
+    o.spots.forEach(b => {
+      const chance = luck();
+      if (b.cost + chance >= least || C.some(c => b.hits[c.n] || (c.box && b.x < c.box.x + c.box.w + 3 && b.x + b.w + 3 > c.box.x && Math.abs(b.y - c.box.y) < H))) return;
+      const price = b.cost + (C.some(c => b.level[c.n]) ? 15 : 0);
+      const harm = b.blocks.reduce((s, q) => s + (free(q, C) ? (q.n < FAMOUS ? 40 - q.n : 12) : 0), 0) + chance;
+      if (price + harm < least) { least = price + harm; box = b; b.price = price; }
+    });
+    return box || o.n < top || z >= 7.5 ? { i: o.i, n: o.n, kind: 'circle', p: o.p, t: o.p, near: o.near, box } : null;
+  };
+  // On a phone's opening view every pixel counts: arrange the best-known in many ways and keep the one that shows
+  // most of them. The 'luck' is the same every time, so the map never changes by itself.
+  let C = [], most = -1e9;
+  for (let s = 0; s < (z < 6 ? 100 : 1); s++) {
+    const a = []; let worth = 0, seed = s * 48271 + 1;
+    const luck = () => s && (seed = seed * 16807 % 2147483647) / 2147483647 * 30;
+    todo.slice(0, FAMOUS).forEach(o => {
+      const c = place(o, a, luck);
+      if (c) { a.push(c); worth += (o.n < 12 ? 100 : 60) - o.n - (c.box ? c.box.price : 35); }
+    });
+    if (worth > most) { most = worth; C = a; }
+  }
+  todo.slice(FAMOUS).forEach(o => { const c = place(o, C, () => 0); if (c) C.push(c); });
+  const circled = new Set(C.map(c => c.i.key));
+  const dots = todo.filter(o => !circled.has(o.i.key)).map(o => ({ i: o.i, kind: 'dot', p: { x: o.p.x, y: o.p.y }, t: o.p }));
+  // A dot that would sit under a circle moves out to its rim, on its real side.
+  dots.forEach(d => {
+    const c = C.find(q => far(q.p, d.p) < RIM);
+    if (c) { d.a = Math.atan2(d.p.y - c.p.y, d.p.x - c.p.x); (c.moons = c.moons || []).push(d); }
+  });
+  C.filter(c => c.moons).forEach(c => {
+    const m = c.moons.sort((a, b) => a.a - b.a), sep = Math.min(11 / RIM, 2 * Math.PI / m.length);
+    for (let r = 0; r < 40 && m.length > 1; r++) m.forEach((a, n) => {
+      const b = m[(n + 1) % m.length], gap = b.a - a.a + (n === m.length - 1 ? 2 * Math.PI : 0);
+      if (gap < sep) { a.a -= (sep - gap) / 2; b.a += (sep - gap) / 2; }
+    });
+    m.forEach(d => { d.p = { x: c.p.x + RIM * Math.cos(d.a), y: c.p.y + RIM * Math.sin(d.a) }; });
+  });
+  return { z, R, C, dots, off };
 }
+
 /* Is this island currently drawn on the home map (search box + island-group filter)?
    Spokes must follow it: searching "kastos" used to leave Lefkada's spokes behind. */
 function _shownOnMap(key) {
@@ -1899,13 +1886,13 @@ function _shownOnMap(key) {
   return _passesGroupFilter(key);
 }
 
-/* Dotted spokes gateway → members, drawn only in the branched state,
+/* Dotted spokes gateway → members, drawn only once zoomed in,
    and only between islands that are both on the map right now. */
 function drawClusterSpokes() {
   clusterSpokes.forEach(l => mapInstance.removeLayer(l));
   clusterSpokes = [];
   if (typeof ISLAND_CLUSTERS === 'undefined' || !mapInstance) return;
-  if (mapInstance.getZoom() < CLUSTER_ZOOM) return;
+  if (mapInstance.getZoom() < SPOKE_ZOOM) return;
   const meta = ISLANDS_DATA || {};
   Object.values(ISLAND_CLUSTERS).forEach(c => {
     const g = meta[c.gateway];
@@ -1924,104 +1911,142 @@ function getDisplayScore(island) {
   return island[modeMap[currentMapMode] || 'total'];
 }
 
-function makeMarkerIcon(score, dimmed) {
+function _mapIcon(o, R) {
   // Filtered out: a small faint dot keeps the archipelago's shape without competing with the matches.
-  if (dimmed) return L.divIcon({ className: 'custom-marker mk-dot', html: '<i class="mk-dot-i"></i>', iconSize: [9, 9], iconAnchor: [4.5, 4.5] });
-  const color = dimmed ? DIM_FILL : scoreToColor(score);
-  const size = Math.round(20 + score * 2);
-  const textColor = dimmed ? DIM_TEXT : '#fff';
-  const shadow = dimmed ? DIM_SHADOW : '0 2px 6px rgba(0,0,0,.3)';
-  return L.divIcon({
-    className: 'custom-marker',
-    html: `<div style="background:${color};width:${size}px;height:${size}px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:${textColor};box-shadow:${shadow};">${fmt(score)}</div>`,
-    iconSize: [size, size], iconAnchor: [size / 2, size / 2],
-  });
+  if (o.kind === 'off') return L.divIcon({ className: 'custom-marker mk-dot', html: '<i class="mk-dot-i"></i>', iconSize: [9, 9], iconAnchor: [4.5, 4.5] });
+  const score = getDisplayScore(o.i), color = scoreToColor(score);
+  if (o.kind === 'dot') {
+    const dx = o.p.x - o.t.x, dy = o.p.y - o.t.y;   // moved out from under a circle
+    return L.divIcon({ className: 'custom-marker mk-spot', html: `<i style="background:${color}"></i>`, iconSize: [14, 14], iconAnchor: [7 - dx, 7 - dy], tooltipAnchor: [dx, dy] });
+  }
+  const b = o.box, pos = b && (b.side === 'l' ? `right:${2 * R + 3}px` : `left:${(b.x - o.p.x + R).toFixed(1)}px`);
+  const name = b ? `<span class="mk-name" style="${pos};top:${(b.y - o.p.y + R).toFixed(1)}px">${escapeHtml(_mapLabel(o.i.key))}</span>` : '';
+  return L.divIcon({ className: 'custom-marker', html: `<b class="mk-c${R < 14 ? ' mk-c-s' : ''}${_mapPicks.includes(o.i.key) ? ' mk-pick' : ''}" style="background:${color}">${fmt(score)}</b>${name}`,
+    iconSize: [2 * R, 2 * R], iconAnchor: [R, R] });
 }
 
 const MAP_MODE_LABEL = { beach: 'dim.beach', hist: 'dim.culture', night: 'dim.night', access: 'dim.access', afford: 'dim.afford', car_need: 'dim.car' };
 function renderMapMarkers() {
+  if (!mapInstance) return;
   drawClusterSpokes();
-  Object.values(mapMarkers).forEach(m => mapInstance.removeLayer(m));
-  mapMarkers = {};
-  const searchTerm = _foldName(((document.getElementById('islandSearch')?.value || document.getElementById('bp-hero-search')?.value) || ''));
-  ISLANDS.forEach(island => {
-    if (searchTerm) {
-        const enName = _foldName(island.name);
-        const elName = (typeof ISLAND_NAMES_EL !== 'undefined' && ISLAND_NAMES_EL[island.key]) ? _foldName(ISLAND_NAMES_EL[island.key]) : '';
-        if (!enName.includes(searchTerm) && !elName.includes(searchTerm)) return;
-      }
-    if (currentGroupFilter === '__airport_yes__') {
-      if (!island.has_airport) return;
-    } else if (currentGroupFilter === '__airport_no__') {
-      if (island.has_airport) return;
-    } else if (currentGroupFilter !== 'all' && island.island_group !== currentGroupFilter) {
-      return;
-    }
-    // Satellite clustering: while zoomed out the members live on their
-    // gateway's orbit, so don't draw them separately.
-    const _grouped = clusterGroupingActive();
-    if (_grouped && typeof CLUSTER_OF !== 'undefined' && CLUSTER_OF[island.key]) return;
-    const _gates = _grouped ? clustersGatedBy(island.key) : [];
-    const vibeMatch = islandPassesVibeFilters(island);
-    const score = getDisplayScore(island);
-    const carWords = ['', t('car.none'), t('car.helpful'), t('car.useful'), t('car.recommended'), t('car.essential')];
-    const carLabel = carWords[Math.round(island.car_need || 0)] || '—';
-    const marker = L.marker([island.lat, island.lng], {
-      icon: (_gates.length && clusterHasMatch(island.key, _gates)) ? makeSatelliteIcon(score, !vibeMatch, _gates) : makeMarkerIcon(score, !vibeMatch),
-      // A cluster stays fully opaque if ANY of its islands matches; the core and
-      // each moon are then dimmed individually inside makeSatelliteIcon().
-      opacity: (_gates.length ? clusterHasMatch(island.key, _gates) : vibeMatch) ? 1 : DIM_OPACITY,
-      zIndexOffset: (_gates.length && clusterHasMatch(island.key, _gates)) ? 400 : (vibeMatch ? 0 : -500) })
-      .addTo(mapInstance)
-      .bindTooltip(`
-        <div class="island-tooltip-inner">
-          <div class="itt-media"><img class="itt-photo" alt="" decoding="async"></div>
-          <div class="itt-name">${islandName(island.key)}</div>
-          <div class="itt-meta">${regionName(island.key)} · ${fmtNum(island.area)} km²</div>
-          <div class="itt-overall">${t('tooltip.overall')}: <strong style="color:${scoreToColor(island.total)}">${fmt(island.total)}</strong></div>
-          <div class="itt-ratings">
-            <div class="itt-rating-row"><span class="itt-rating-label">🏖️ ${t('dim.beach')}</span><span class="itt-rating-bar"><span class="itt-rating-fill itt-fill-beach" style="width:${(island.beach/5)*100}%"></span></span><span class="itt-rating-val">${fmt(island.beach)}</span></div>
-            <div class="itt-rating-row"><span class="itt-rating-label">🏛️ ${t('dim.culture')}</span><span class="itt-rating-bar"><span class="itt-rating-fill itt-fill-hist" style="width:${(island.hist/5)*100}%"></span></span><span class="itt-rating-val">${fmt(island.hist)}</span></div>
-            <div class="itt-rating-row"><span class="itt-rating-label">🍷 ${t('dim.night')}</span><span class="itt-rating-bar"><span class="itt-rating-fill itt-fill-night" style="width:${(island.night/5)*100}%"></span></span><span class="itt-rating-val">${fmt(island.night)}</span></div>
-            <div class="itt-rating-row"><span class="itt-rating-label">🚢 ${t('dim.access')}</span><span class="itt-rating-bar"><span class="itt-rating-fill itt-fill-access" style="width:${(island.access/5)*100}%"></span></span><span class="itt-rating-val">${fmt(island.access)}</span></div>
-            <div class="itt-rating-row"><span class="itt-rating-label">💸 ${t('dim.afford')}</span><span class="itt-rating-bar"><span class="itt-rating-fill itt-fill-afford" style="width:${(island.afford/5)*100}%"></span></span><span class="itt-rating-val">${fmt(island.afford)}</span></div>
-          </div>
-          <div class="itt-car">🚗 ${t('dim.carneed')} <strong>${carLabel}</strong></div>
-          ${_gates.length ? `<div class="itt-sat">🛰 <strong>${_gates.reduce((n, c) => n + (c.members || []).length, 0)}</strong> ${t('cluster.satellites')} — ${t('cluster.zoomin')}</div>` : ''}
-          ${island.has_airport ? `<div class="itt-airport">✈ <strong>${t('tooltip.hasairport')}</strong></div>` : ''}
-          ${island.days ? `<div class="itt-days">⏱ ${daysTxt(island.days)} ${t('tooltip.recommended')}</div>` : ''}
-          <div class="itt-cta">${t('tooltip.click')}</div>
-        </div>
-      `, { sticky: false, opacity: 1, className: 'island-tooltip' });
+  const lay = _mapLay = layoutHomeMap(), drawn = new Set();
+  _mapTip();
+  [...lay.C, ...lay.dots, ...lay.off].forEach(o => {
+    const key = o.i.key, score = getDisplayScore(o.i), b = o.box;
+    drawn.add(key);
+    const m = mapMarkers[key] || (mapMarkers[key] = _makeMapMarker(o, lay.R));
+    // Markers live on between zooms, so keyboard focus and the hover card survive; only what changed is redrawn.
+    const sig = [o.kind, score, lay.R, _mapPicks.indexOf(key), b ? (b.x - o.p.x).toFixed(1) + ',' + (b.y - o.p.y).toFixed(1) : '', (o.p.x - o.t.x).toFixed(1), (o.p.y - o.t.y).toFixed(1)].join('|');
+    if (m._sig === sig) return;
+    const grown = m._kind === 'dot' && o.kind === 'circle';
+    if (m._sig) m.setIcon(_mapIcon(o, lay.R));
+    m._sig = sig; m._kind = o.kind;
+    m.setOpacity(o.kind === 'off' ? DIM_OPACITY : 1);
+    m.setZIndexOffset(o.kind === 'circle' ? 1000 : o.kind === 'dot' ? 0 : -500);
+    const pin = m.getElement();
+    if (!pin) return;
     // Screen readers used to hear only '4.0'. Say the island and which score it is.
-    const pin = marker.getElement();
-    if (pin) {
-      pin.setAttribute('aria-label', `${islandName(island.key)}: ${t(MAP_MODE_LABEL[currentMapMode] || 'tooltip.overall')} ${fmt(score)}`);
-      if (!vibeMatch && !(_gates.length && clusterHasMatch(island.key, _gates))) pin.setAttribute('tabindex', '-1');   // filtered out
-    }
-    marker.on('click', () => navigateTo('island', island.key));
-    // Lazy island photo in the hover tooltip: only load after the pointer
-    // settles (~80ms) so sweeping across markers costs nothing. Reuses the
-    // already-loaded HERO_PHOTOS manifest + a small thumbnail; browser caches.
-    marker.on('tooltipopen', function (e) {
-      const hero = HERO_PHOTOS[island.key];
-      if (!hero || !hero.url) return;
-      const el = e.tooltip && e.tooltip.getElement && e.tooltip.getElement();
-      if (!el) return;
-      clearTimeout(marker._photoTimer);
-      marker._photoTimer = setTimeout(() => {
-        const inner = el.querySelector('.island-tooltip-inner');
-        const img = el.querySelector('.itt-photo');
-        if (!img || img.getAttribute('src')) return;
-        img.onload = () => img.classList.add('loaded');
-        img.onerror = () => { if (inner) inner.classList.remove('has-photo'); };
-        if (inner) inner.classList.add('has-photo');
-        img.src = thumbUrl(hero.url);
-      }, 80);
-    });
-    marker.on('tooltipclose', function () { clearTimeout(marker._photoTimer); });
-    mapMarkers[island.key] = marker;
+    pin.setAttribute('aria-label', `${islandName(key)}: ${t(MAP_MODE_LABEL[currentMapMode] || 'tooltip.overall')} ${fmt(score)}`);
+    pin.setAttribute('tabindex', o.kind === 'off' ? '-1' : '0');
+    pin.classList.toggle('mk-grow', grown);
   });
+  Object.keys(mapMarkers).forEach(k => { if (!drawn.has(k)) { mapInstance.removeLayer(mapMarkers[k]); delete mapMarkers[k]; } });
+}
+
+function _makeMapMarker(o, R) {
+  const island = o.i;
+  const marker = L.marker([island.lat, island.lng], { icon: _mapIcon(o, R) }).addTo(mapInstance);
+  marker.on('click', e => {
+    const oe = e.originalEvent;
+    if (oe && _mapIsTouch(oe)) _mapTouch(mapInstance.mouseEventToContainerPoint(oe));
+    else navigateTo('island', island.key);
+  });
+  const pin = marker.getElement();
+  if (pin) pin.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigateTo('island', island.key); } });
+  if (!window.matchMedia('(hover: hover)').matches) return marker;   // the hover card is for mice; touch has _mapTouch
+  const carWords = ['', t('car.none'), t('car.helpful'), t('car.useful'), t('car.recommended'), t('car.essential')];
+  const carLabel = carWords[Math.round(island.car_need || 0)] || '—';
+  marker.bindTooltip(`
+    <div class="island-tooltip-inner">
+      <div class="itt-media"><img class="itt-photo" alt="" decoding="async"></div>
+      <div class="itt-name">${islandName(island.key)}</div>
+      <div class="itt-meta">${regionName(island.key)} · ${fmtNum(island.area)} km²</div>
+      <div class="itt-overall">${t('tooltip.overall')}: <strong style="color:${scoreToColor(island.total)}">${fmt(island.total)}</strong></div>
+      <div class="itt-ratings">
+        <div class="itt-rating-row"><span class="itt-rating-label">🏖️ ${t('dim.beach')}</span><span class="itt-rating-bar"><span class="itt-rating-fill itt-fill-beach" style="width:${(island.beach/5)*100}%"></span></span><span class="itt-rating-val">${fmt(island.beach)}</span></div>
+        <div class="itt-rating-row"><span class="itt-rating-label">🏛️ ${t('dim.culture')}</span><span class="itt-rating-bar"><span class="itt-rating-fill itt-fill-hist" style="width:${(island.hist/5)*100}%"></span></span><span class="itt-rating-val">${fmt(island.hist)}</span></div>
+        <div class="itt-rating-row"><span class="itt-rating-label">🍷 ${t('dim.night')}</span><span class="itt-rating-bar"><span class="itt-rating-fill itt-fill-night" style="width:${(island.night/5)*100}%"></span></span><span class="itt-rating-val">${fmt(island.night)}</span></div>
+        <div class="itt-rating-row"><span class="itt-rating-label">🚢 ${t('dim.access')}</span><span class="itt-rating-bar"><span class="itt-rating-fill itt-fill-access" style="width:${(island.access/5)*100}%"></span></span><span class="itt-rating-val">${fmt(island.access)}</span></div>
+        <div class="itt-rating-row"><span class="itt-rating-label">💸 ${t('dim.afford')}</span><span class="itt-rating-bar"><span class="itt-rating-fill itt-fill-afford" style="width:${(island.afford/5)*100}%"></span></span><span class="itt-rating-val">${fmt(island.afford)}</span></div>
+      </div>
+      <div class="itt-car">🚗 ${t('dim.carneed')} <strong>${carLabel}</strong></div>
+      ${island.has_airport ? `<div class="itt-airport">✈ <strong>${t('tooltip.hasairport')}</strong></div>` : ''}
+      ${island.days ? `<div class="itt-days">⏱ ${daysTxt(island.days)} ${t('tooltip.recommended')}</div>` : ''}
+      <div class="itt-cta">${t('tooltip.click')}</div>
+    </div>
+  `, { sticky: false, opacity: 1, className: 'island-tooltip' });
+  // Lazy island photo in the hover tooltip: only load after the pointer
+  // settles (~80ms) so sweeping across markers costs nothing. Reuses the
+  // already-loaded HERO_PHOTOS manifest + a small thumbnail; browser caches.
+  marker.on('tooltipopen', function (e) {
+    const hero = HERO_PHOTOS[island.key];
+    if (!hero || !hero.url) return;
+    const el = e.tooltip && e.tooltip.getElement && e.tooltip.getElement();
+    if (!el) return;
+    clearTimeout(marker._photoTimer);
+    marker._photoTimer = setTimeout(() => {
+      const inner = el.querySelector('.island-tooltip-inner');
+      const img = el.querySelector('.itt-photo');
+      if (!img || img.getAttribute('src')) return;
+      img.onload = () => img.classList.add('loaded');
+      img.onerror = () => { if (inner) inner.classList.remove('has-photo'); };
+      if (inner) inner.classList.add('has-photo');
+      img.src = thumbUrl(hero.url);
+    }, 80);
+  });
+  marker.on('tooltipclose', function () { clearTimeout(marker._photoTimer); });
+  return marker;
+}
+
+/* ---- touch: a finger covers several islands at once, so the nearest thing wins, not whatever lay under its centre.
+   A named circle or its name opens the island. A dot (or a circle without a name) says which island it is first; the
+   second tap opens it. Several dots close together: zoom in. */
+function _mapIsTouch(e) {
+  return e.pointerType ? e.pointerType === 'touch' : (e.detail > 0 && window.matchMedia('(pointer: coarse)').matches);
+}
+let _mapTipM = null;
+function _mapTip(o) {
+  if (_mapTipM) { mapInstance.removeLayer(_mapTipM); _mapTipM = null; }
+  if (!o) return;
+  const k = o.i.key, score = getDisplayScore(o.i), pt = mapInstance.latLngToContainerPoint([o.i.lat, o.i.lng]);
+  const top = document.getElementById('mh-top'), clear = top ? top.getBoundingClientRect().bottom - mapInstance.getContainer().getBoundingClientRect().top : 0;
+  const cls = (pt.x < 90 ? ' mk-tip-l' : pt.x > mapInstance.getSize().x - 90 ? ' mk-tip-r' : '') + (pt.y - 56 < clear ? ' mk-tip-b' : '');
+  _mapTipM = L.marker([o.i.lat, o.i.lng], { zIndexOffset: 5000, icon: L.divIcon({ className: 'custom-marker mk-tip' + cls, iconSize: [0, 0], iconAnchor: [o.t.x - o.p.x, o.t.y - o.p.y],
+    html: `<span>${escapeHtml(islandName(k))} <b style="background:${scoreToColor(score)}">${fmt(score)}</b> <i aria-hidden="true">›</i></span>` }) }).addTo(mapInstance);
+  _mapTipM.on('click', () => navigateTo('island', k));
+  const el = _mapTipM.getElement();
+  if (el) el.setAttribute('aria-label', `${islandName(k)} ${fmt(score)}`);
+}
+function _mapTouch(pt) {
+  const l = _mapLay;
+  _mapTip();
+  if (!l || l.z !== mapInstance.getZoom()) return;
+  const o = mapInstance.getPixelBounds().min, x = pt.x + o.x, y = pt.y + o.y;
+  const dist = p => Math.hypot(p.x - x, p.y - y);
+  const onName = (c, m) => c.box && x > c.box.x - m && x < c.box.x + c.box.w + m && y > c.box.y - m && y < c.box.y + c.box.h + m;
+  const near = (list, r) => list.map(d => ({ d, q: dist(d.p) })).filter(n => n.q <= r).sort((a, b) => a.q - b.q);
+  const dots = near(l.dots, 22);
+  const hit = l.C.find(c => dist(c.p) <= l.R + 3) || l.C.find(c => onName(c, 0))
+    || (dots.length ? null : l.C.find(c => onName(c, 8)) || l.C.find(c => dist(c.p) <= l.R + 10));
+  if (hit) { if (hit.box) navigateTo('island', hit.i.key); else _mapTip(hit); return; }
+  if (dots.length > 1 && dots[1].q - dots[0].q < 9 && l.z < 10) {
+    if (document.getElementById('mh-top') && typeof _mhFold === 'function') _mhFold(true);   // exploring: same as a first pan or pinch
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, ll = mapInstance.containerPointToLatLng(pt), z = Math.min(l.z + 1.5, 10);
+    if (still) mapInstance.setView(ll, z, { animate: false }); else mapInstance.flyTo(ll, z, { duration: 0.5 });
+    return;
+  }
+  const one = dots[0] || near(l.off, 14)[0];
+  if (one) _mapTip(one.d);
 }
 
 // ============================================================
@@ -2152,6 +2177,7 @@ function setupVibePanelDismiss() {
 }
 
 function toggleVibeTag(filter) {
+  _mapPicks = [];
   if (activeVibeFilters.has(filter)) {
     activeVibeFilters.delete(filter);
   } else {
@@ -2167,7 +2193,7 @@ function toggleVibeTag(filter) {
   _vibeFitSoon();
 }
 
-/* Few matches: fly the map to them (animated); back out when filters clear or widen.
+/* Few matches, or a region: fly the map to them (animated); back out when filters clear or widen.
    On phones the filter sheet covers the map, so the flight waits for it to close. */
 let _vibeZoomed = false, _vibeFitPending = false;
 const VIBE_FIT_MAX = 15;
@@ -2177,7 +2203,7 @@ function _vibeFit() {
   const hits = _filterCount() ? ISLANDS.filter(i => islandPassesVibeFilters(i) && _shownOnMap(i.key)) : [];
   const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = window.matchMedia('(max-width: 840px)').matches;
-  if (hits.length && hits.length < VIBE_FIT_MAX) {
+  if (hits.length && (hits.length < VIBE_FIT_MAX || _regionOn())) {
     mapInstance.flyToBounds(L.latLngBounds(hits.map(i => [i.lat, i.lng])), Object.assign({ maxZoom: 9, duration: 0.8, animate },
       small ? { paddingTopLeft: [30, 130], paddingBottomRight: [30, 80] } : { paddingTopLeft: [60, 110], paddingBottomRight: [60, 40] }));
     _vibeZoomed = true;
@@ -2194,6 +2220,7 @@ function _vibeFitSoon() {
 }
 
 function clearVibeFilters() {
+  _mapPicks = [];
   activeVibeFilters.clear();
   document.querySelectorAll('.vibe-tag').forEach(btn => btn.classList.remove('active'));
   if (_regionOn()) { currentGroupFilter = 'all'; const gs = document.getElementById('group-select'); if (gs) gs.value = 'all'; }
@@ -2277,6 +2304,7 @@ function _syncFilterBadge() {
   });
 }
 function setRegionFilter(g) {
+  _mapPicks = [];
   const sel = document.getElementById('group-select');
   currentGroupFilter = g || 'all';
   if (sel) sel.value = currentGroupFilter;
@@ -2323,7 +2351,7 @@ function rankModeLabel() {
 }
 
 function updateMapMode(mode) {
-  currentMapMode = mode;
+  currentMapMode = mode; _mapPicks = [];
   renderMapMarkers();
   const sel = document.getElementById('vibe-select');
   if (sel) sel.classList.toggle('active', mode !== 'overall');
@@ -7872,13 +7900,8 @@ function _mhOpenBest() {
     close(false);
     try { track('best_sheet_map', {}); } catch (_) {}
     if (typeof mapInstance === 'undefined' || !mapInstance) return;
-    const ks = keys.filter(k => ISLANDS_DATA[k]);
-    try { railDots.forEach(d => mapInstance.removeLayer(d)); } catch (_) {}
-    railDots = ks.map((k, i) => window.L.circleMarker([ISLANDS_DATA[k].lat, ISLANDS_DATA[k].lng],
-        { radius: 9, color: '#fff', weight: 3, fillColor: '#C4962A', fillOpacity: 1, pane: 'markerPane' })
-      .addTo(mapInstance)
-      .bindTooltip(`${i + 1}. ${islandName(k)}`, { permanent: true, direction: 'top', offset: [0, -8], className: 'mh-best-tip' })
-      .on('click', () => navigateTo('island', k)));
+    const ks = _mapPicks = keys.filter(k => ISLANDS_DATA[k]);
+    renderMapMarkers();
     mapInstance.fitBounds(window.L.latLngBounds(ks.map(k => [ISLANDS_DATA[k].lat, ISLANDS_DATA[k].lng])),
       { paddingTopLeft: [50, 150], paddingBottomRight: [50, 100], maxZoom: 8 });
   });
@@ -8096,15 +8119,14 @@ function setupMobileHome() {
   let seen = true;
   try { seen = localStorage.getItem('ab-welcome') === '1'; } catch (_) {}
   if (!seen) {
-    const sw = [2.8, 3.2, 3.7, 4.2, 4.7].map(v => `<i style="background:${scoreToColor(v)}"></i>`).join('');
     const card = document.createElement('div');
     card.className = 'mh-welcome'; card.id = 'mh-welcome';
     card.setAttribute('role', 'dialog'); card.setAttribute('aria-labelledby', 'mh-welcome-h');
     card.innerHTML = `<button type="button" class="mh-w-x" aria-label="${L('Close', 'Κλείσιμο')}">✕</button>`
       + `<h2 id="mh-welcome-h">${L('Every Greek island, rated.', 'Κάθε ελληνικό νησί, βαθμολογημένο.')}</h2>`
-      + `<p>${L('Each circle is an island, scored on beaches, culture, nightlife, cost and how easy it is to reach. Tap one for its full guide.',
-               'Κάθε κύκλος είναι ένα νησί, με βαθμό για παραλίες, πολιτισμό, νυχτερινή ζωή, κόστος και πρόσβαση. Πάτα ένα για τον πλήρη οδηγό.')}</p>`
-      + `<div class="mh-w-leg"><b style="background:${scoreToColor(4.2)}">4.2</b><span>${L('= an island’s score out of 5', '= ο βαθμός του νησιού στα 5')}</span><span class="mh-w-sw" aria-hidden="true">${sw}</span></div>`
+      + `<p>${L('The best-known islands show their score and name. Every small dot is one more island: tap it, or zoom in, to see it.',
+               'Τα πιο γνωστά νησιά δείχνουν τον βαθμό και το όνομά τους. Κάθε μικρή κουκκίδα είναι ένα ακόμα νησί: πάτα την ή κάνε ζουμ για να το δεις.')}</p>`
+      + `<div class="mh-w-leg"><b style="background:${scoreToColor(4.2)}">4.2</b><span>${L('= score out of 5', '= βαθμός στα 5')}</span><i class="mh-w-dot" style="background:${scoreToColor(4.2)}"></i><span>${L('= another island', '= άλλο νησί')}</span></div>`
       + `<div class="mh-w-btns"><button type="button" class="mh-w-quiz">🎯 ${L('Match me', 'Βρες το νησί σου')}</button>`
       + `<button type="button" class="mh-w-go">${L('Explore the map', 'Εξερεύνησε τον χάρτη')}</button></div>`;
     map.appendChild(card);
@@ -8237,6 +8259,13 @@ function setupMobileHome() {
     if (typeof mapInstance === 'undefined' || !mapInstance) return;
     mapInstance.invalidateSize();
     mapInstance.fitBounds(L_bounds(), { paddingTopLeft: [8, _fold0 ? 104 : 190], paddingBottomRight: [8, 84] });
+    // Those bounds leave out the far ends (Kastellorizo). When they fit at this zoom anyway, centre on the whole country.
+    const xs = ISLANDS.map(i => mapInstance.project([i.lat, i.lng]).x), x0 = Math.min(...xs), x1 = Math.max(...xs);
+    if (x1 - x0 + 30 <= mapInstance.getSize().x) {
+      const c = mapInstance.project(mapInstance.getCenter()); c.x = (x0 + x1) / 2 + 4;   // far west a dot, far east a circle
+      mapInstance.panTo(mapInstance.unproject(c), { animate: false });
+    }
+    renderMapMarkers();   // names keep clear of the screen's edges
     mapInstance.on('dragstart', foldNow);
   }, 60);
   function L_bounds() { return window.L.latLngBounds(window.L.latLng(34.6, 19.4), window.L.latLng(41.1, 28.4)); }

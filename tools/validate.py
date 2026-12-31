@@ -176,6 +176,12 @@ for f in h.get('featured', []):
 for k in h.get('hero_keys', []):
     if k not in dests:
         err(f'home.json: hero key "{k}" is not a destination')
+hm = h.get('map') or {}
+for k in list(hm.get('order', [])) + list(hm.get('labels', {})):
+    if k not in dests:
+        err(f'home.json: map key "{k}" is not a destination')
+if hm.get('order') and set(dests) - set(hm['order']):
+    warn(f'home.json: map order leaves out {", ".join(sorted(set(dests) - set(hm["order"])))} (they come last)')
 
 # ---- theme -----------------------------------------------------------------------------------
 tp = M.MDIR / 'theme.css'

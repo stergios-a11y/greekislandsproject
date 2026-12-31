@@ -18,7 +18,7 @@ Browser mode needs Playwright once: `pip3 install playwright && python3 -m playw
 |---|---|
 | `markets/<m>/market.json` | languages, brand (name, URL, author, analytics, colours, logo), menus, UI strings, **features** on/off |
 | `markets/<m>/destinations.json` | one entry per destination: name, lat/lng, scores 0–5, days, group, flags |
-| `markets/<m>/clusters.json`, `home.json` | map clusters; homepage picks |
+| `markets/<m>/clusters.json`, `home.json` | small islands and their gateway; homepage picks, and `map`: which islands get a circle first on the homepage map |
 | `markets/<m>/theme.css` | palette + fonts (light and dark) — the only CSS a market writes |
 | `markets/<m>/ferries.json` | ferry graph, ports, map lines, booking slugs, international routes, itineraries (feature `ferries`) |
 | `markets/<m>/festivals.json` | festival master list (feature `festivals`) |
